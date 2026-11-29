@@ -1,7 +1,7 @@
 {
   "casablanca": {
-    "collectedAt": "2026-11-28T21:53:04.943Z",
-    "forDate": "2026-11-28",
+    "collectedAt": "2026-11-29T03:13:59.599Z",
+    "forDate": "2026-11-29",
     "entries": [
       {
         "name": "Al Hadika",
@@ -16,7 +16,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Av. Med Bouziane",
@@ -31,7 +31,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Ben Msick",
@@ -46,7 +46,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "de la Prefecture",
@@ -61,7 +61,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "El Jabr",
@@ -76,7 +76,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Hay Al Massira 3",
@@ -91,7 +91,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "La Plage",
@@ -106,7 +106,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Afriquia",
@@ -121,7 +121,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie AlAqsa",
@@ -136,7 +136,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie AlBaïda",
@@ -153,11 +153,11 @@
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -178,7 +178,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -196,7 +196,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Anafé",
@@ -211,7 +211,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Ayour",
@@ -226,7 +226,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Bachkou",
@@ -241,7 +241,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Badr",
@@ -258,7 +258,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -279,11 +279,11 @@
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -304,11 +304,11 @@
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -329,7 +329,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -348,7 +348,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Carnot",
@@ -363,7 +363,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie carrières centrales",
@@ -378,7 +378,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Chaaoub",
@@ -395,11 +395,11 @@
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -417,7 +417,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Choura Al Assil",
@@ -434,11 +434,11 @@
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -457,7 +457,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Clinique Andalouss",
@@ -474,7 +474,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -493,13 +493,14 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Dawdia",
         "address": "hay El Wifak 1 rue 13 n°85 Oulfa Casablanca",
         "phone": "+212522901424",
-        "kind": "jour",
+        "kind": "24h",
+        "district": "Hay Hassani et el Oulfa",
         "sources": [
           {
             "name": "aidoctor.ma",
@@ -507,7 +508,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie de L'Opéra",
@@ -521,7 +522,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie de la commune",
@@ -535,7 +536,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie de la Santé Haddy",
@@ -549,7 +550,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie derb Takadoum",
@@ -563,7 +564,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie des enfants",
@@ -577,13 +578,13 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Diwane",
         "address": "Pharmacie Diwane, 8 Bis, Allée Des Lilas, Hay Castor. Aïn Sebâa. Face Usine Des Ciments Et Terrain De Basket",
         "phone": "+212522661480",
-        "kind": "jour",
+        "kind": "24h",
         "district": "Ain Sebaa",
         "lat": 33.610098,
         "lon": -7.525409,
@@ -594,11 +595,11 @@
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -617,7 +618,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie du Caire",
@@ -630,7 +631,7 @@
         "sources": [
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": false,
@@ -651,11 +652,11 @@
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -673,7 +674,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Du Phare",
@@ -687,7 +688,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie du Quartier industriel",
@@ -702,7 +703,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Du Rond Point Aicha Univers",
@@ -717,7 +718,7 @@
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -738,7 +739,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -759,7 +760,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -780,7 +781,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -798,7 +799,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie ElYousr",
@@ -815,7 +816,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -833,7 +834,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Errahmane",
@@ -847,7 +848,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Erreda",
@@ -862,7 +863,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Essalama",
@@ -877,7 +878,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Extention Anassi",
@@ -894,7 +895,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -912,7 +913,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Farah ElKheir",
@@ -929,7 +930,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -950,11 +951,11 @@
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -972,7 +973,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Garden California",
@@ -989,7 +990,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -1010,7 +1011,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -1029,7 +1030,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Hayfa",
@@ -1043,7 +1044,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Idoudre",
@@ -1060,7 +1061,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -1081,11 +1082,11 @@
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -1106,7 +1107,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -1127,7 +1128,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -1145,7 +1146,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Khlil",
@@ -1159,7 +1160,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Khouloud",
@@ -1176,11 +1177,11 @@
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -1201,11 +1202,11 @@
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -1216,6 +1217,7 @@
         "address": "341 boulevard Panoramique Aïn Chok Casablanca",
         "phone": "+212522527135",
         "kind": "jour",
+        "district": "Ain Chock",
         "sources": [
           {
             "name": "aidoctor.ma",
@@ -1223,7 +1225,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie La Fontaine du Mall",
@@ -1237,7 +1239,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie la Grande Artère",
@@ -1251,7 +1253,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie la Grande Ceinture",
@@ -1268,7 +1270,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -1286,7 +1288,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie la Porte d'Anassi",
@@ -1301,7 +1303,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Le printemps ex: du port",
@@ -1315,7 +1317,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Massira Hassania",
@@ -1329,7 +1331,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Mazola",
@@ -1344,7 +1346,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Médiouna",
@@ -1359,7 +1361,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Merini",
@@ -1374,7 +1376,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Mirabel",
@@ -1391,7 +1393,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -1409,7 +1411,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Nouvelle",
@@ -1422,7 +1424,7 @@
         "sources": [
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": false,
@@ -1440,7 +1442,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Orjouane",
@@ -1453,7 +1455,7 @@
         "sources": [
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": false,
@@ -1474,7 +1476,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -1493,7 +1495,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Résidence ElMouahidine",
@@ -1508,7 +1510,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Riad Sidi Moumen",
@@ -1525,7 +1527,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -1544,7 +1546,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Sakani",
@@ -1559,7 +1561,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Senhaja Health",
@@ -1576,7 +1578,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -1594,7 +1596,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Univers Santé",
@@ -1607,7 +1609,7 @@
         "sources": [
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": false,
@@ -1628,7 +1630,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "confirmed": true,
@@ -1647,7 +1649,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       }
     ]
   }
