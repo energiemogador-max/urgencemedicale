@@ -353,7 +353,7 @@
         soins.urgencemedicale.ma.</p>
     </div>
     <iframe id="soins-frame" title="Soins à domicile" hidden></iframe>
-    <p class="foot"><a href="https://soins.urgencemedicale.ma/" target="_blank" rel="noopener">Ouvrir Soins à domicile en plein écran</a></p>
+    <p class="foot" id="soins-open" hidden><a href="https://soins.urgencemedicale.ma/" target="_blank" rel="noopener">Ouvrir Soins à domicile en plein écran</a></p>
   </section>
 </main>
 
@@ -1153,11 +1153,13 @@ async function loadSoins() {
       soinsUp = true;
     } catch (e) {
       $("soins-off").hidden = false;
+      $("soins-open").hidden = true;
       frame.hidden = true;
       return;
     }
   }
   $("soins-off").hidden = true;
+  $("soins-open").hidden = false;
   frame.hidden = false;
   if (!frame.getAttribute("src")) frame.src = SOINS_URL;
   sizeSoins();
