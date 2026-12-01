@@ -57,7 +57,10 @@ export function QuartierPage({
       />
       <PageHero
         locale={locale}
-        title={t.quartier.heroTitle(quartier.name)}
+        // A short name stays on one line ("Hay Mohammadi" was split as
+        // "Hay / Mohammadi"). Longer ones ("Centre de Dar Bouazza") may wrap:
+        // unbroken, they would overflow the heading on a 320 px phone.
+        title={t.quartier.heroTitle(quartier.name.length <= 14 ? quartier.name.replace(/ /g, " ") : quartier.name)}
         accent={city.name}
         lead={quartier.intro}
         phoneDisplay={content.business.phoneDisplay}

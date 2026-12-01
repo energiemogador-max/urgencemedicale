@@ -375,7 +375,11 @@ const fr: Dict = {
     situationsTitle: (c) => `Motifs de consultation à ${c}`,
   },
   quartier: {
-    heroTitle: (q) => `Médecin à domicile à ${q},`,
+    // "Médecin généraliste" like the page title since 2026-11-12: the
+    // neighbourhood searches that reach these pages are worded that way
+    // ("médecin généraliste ain chock", "generaliste maarif": 890 impressions
+    // at position 11 over Sept–Nov 2026), and the heading should say the same.
+    heroTitle: (q) => `Médecin généraliste à domicile à ${q},`,
     landmarks: (q) => `Repères à ${q}`,
     hospitals: "Hôpitaux et cliniques les plus proches",
     access: (q) => `Accès et circulation à ${q}`,

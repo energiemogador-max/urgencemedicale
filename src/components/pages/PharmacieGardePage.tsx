@@ -47,7 +47,14 @@ import { pageMetadata } from "@/lib/seo";
 
 interface Text {
   title: string;
-  metaTitle: string;
+  /**
+   * Worded like the searches ("pharmacie de garde casablanca", "open pharmacy
+   * near me") and with the day's count, as the directories that rank above
+   * this page do. No phone number: on this page it would read as a
+   * pharmacy's. Over Sept–Nov 2026 "pharmacie de garde casablanca" placed
+   * this page around position 50.
+   */
+  metaTitle: (n: number) => string;
   metaDescription: (n: number) => string;
   lead: (date: string, n: number) => string;
   openAll: string;
@@ -76,9 +83,9 @@ interface Text {
 const TEXT: Record<Locale, Text> = {
   fr: {
     title: "Pharmacie de garde à Casablanca",
-    metaTitle: "Pharmacie de garde à Casablanca aujourd'hui",
+    metaTitle: (n) => `Pharmacie de garde Casablanca aujourd'hui : ${n} officines`,
     metaDescription: (n) =>
-      `Les ${n} pharmacies de garde relevées aujourd'hui à Casablanca : adresse, téléphone, jour ou 24h. Appelez l'officine avant de vous déplacer.`,
+      `Les ${n} pharmacies de garde à Casablanca aujourd'hui, avec adresse et téléphone. Liste recoupée sur plusieurs sources, mise à jour plusieurs fois par jour.`,
     lead: (date, n) =>
       `${n} officines de garde relevées à Casablanca pour le ${date}. Chaque fiche a été recoupée sur plusieurs sources publiques avant d'être publiée ici.`,
     openAll: "24h/24",
@@ -131,9 +138,9 @@ const TEXT: Record<Locale, Text> = {
   },
   en: {
     title: "On-call pharmacy in Casablanca",
-    metaTitle: "On-call pharmacy in Casablanca today",
+    metaTitle: (n) => `Open pharmacies in Casablanca today: ${n} on duty`,
     metaDescription: (n) =>
-      `The ${n} on-call pharmacies recorded in Casablanca today: address, phone, daytime or 24h. Call the pharmacy before travelling.`,
+      `The ${n} on-duty pharmacies in Casablanca today, with address and phone. Cross-checked across several sources, updated several times a day.`,
     lead: (date, n) =>
       `${n} on-call pharmacies recorded in Casablanca for ${date}. Every entry was cross-checked against several public sources before being published here.`,
     openAll: "24h",
@@ -186,9 +193,9 @@ const TEXT: Record<Locale, Text> = {
   },
   ar: {
     title: "صيدلية الحراسة بالدار البيضاء",
-    metaTitle: "صيدلية الحراسة بالدار البيضاء اليوم",
+    metaTitle: (n) => `صيدلية الحراسة بالدار البيضاء اليوم: ${n} صيدلية`,
     metaDescription: (n) =>
-      `${n} صيدلية حراسة مسجلة اليوم بالدار البيضاء: العنوان والهاتف، نهاراً أو 24 ساعة. اتصل بالصيدلية قبل أن تتنقل.`,
+      `${n} صيدلية حراسة بالدار البيضاء اليوم، مع العنوان والهاتف. لائحة مدققة من عدة مصادر وتُحدَّث عدة مرات في اليوم.`,
     lead: (date, n) =>
       `${n} صيدلية حراسة مسجلة بالدار البيضاء ليوم ${date}. وقد جرى التحقق من كل بطاقة عبر عدة مصادر عمومية قبل نشرها هنا.`,
     openAll: "24 ساعة",
@@ -329,7 +336,7 @@ export function pharmacieGardeMetadata(locale: Locale = "fr"): Metadata {
   const t = TEXT[locale];
   const { entries } = garde();
   return pageMetadata({
-    title: t.metaTitle,
+    title: t.metaTitle(entries.length),
     description: t.metaDescription(entries.length),
     path: paths.pharmacieGarde(),
     locale,
