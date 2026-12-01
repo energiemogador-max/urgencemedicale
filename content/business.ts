@@ -47,11 +47,16 @@ export const business: Business = {
   // different listing of the same name. Add Facebook/Instagram here as they
   // are created.
   profiles: ["https://www.google.com/maps?cid=2217991563743483780"],
-  // Opens Google's "write a review" form for the listing above (its Place ID,
-  // ChIJiwP9VGgtpg0RhFe-Z5Pjxx4, read from the listing on 2026-10-14). Turns
-  // on the dashboard's "Demander un avis" WhatsApp button after each finished
-  // visit, and the "leave a review" links on the site.
-  reviewUrl: "https://search.google.com/local/writereview?placeid=ChIJiwP9VGgtpg0RhFe-Z5Pjxx4",
+  // Opens Google's "write a review" form for the listing above. Turns on the
+  // dashboard's "Demander un avis" WhatsApp button after each finished visit,
+  // and the "leave a review" links on the site.
+  //
+  // The official short link from Google Business Profile Manager ("Ask for
+  // reviews"), supplied by the operator on 2026-12-01. It encodes the same
+  // listing (CID 2217991563743483780) and redirects to
+  // search.google.com/local/writereview?placeid=ChIJiwP9VGgtpg0RhFe-Z5Pjxx4,
+  // the link used before; on a phone it opens the review form in Maps.
+  reviewUrl: "https://g.page/r/CYRXvmeT48ceECE/review",
   // Read on the listing by the operator (Maps result pasted 2026-10-14):
   // 5.0 stars, 3 reviews. Update by hand when it changes; null hides the badge.
   googleRating: { value: 5, count: 3, checkedOn: "2026-10-14" },

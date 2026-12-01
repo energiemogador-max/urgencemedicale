@@ -302,7 +302,7 @@ export const DATA = {
     }
   ],
   "currency": "MAD",
-  "reviewUrl": "https://search.google.com/local/writereview?placeid=ChIJiwP9VGgtpg0RhFe-Z5Pjxx4",
+  "reviewUrl": "https://g.page/r/CYRXvmeT48ceECE/review",
   "businessName": "Urgence Médicale Casablanca",
   "situations": [
     {
