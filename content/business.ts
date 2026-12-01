@@ -46,7 +46,14 @@ export const business: Business = {
   // The links used before (share.google/2mBN…, /g/11zfhwtr46) pointed to a
   // different listing of the same name. Add Facebook/Instagram here as they
   // are created.
-  profiles: ["https://www.google.com/maps?cid=2217991563743483780"],
+  // The second entry is the same listing's Knowledge Graph entity
+  // (/g/11p1vxs9c3): Google's own identifier for the business, the strongest
+  // "this site is that business" signal in sameAs (added 2026-12-01). The
+  // first entry stays the Maps link, which the site also shows to visitors.
+  profiles: [
+    "https://www.google.com/maps?cid=2217991563743483780",
+    "https://www.google.com/search?kgmid=/g/11p1vxs9c3",
+  ],
   // Opens Google's "write a review" form for the listing above. Turns on the
   // dashboard's "Demander un avis" WhatsApp button after each finished visit,
   // and the "leave a review" links on the site.
@@ -77,6 +84,7 @@ export const business: Business = {
       region: "Casablanca-Settat",
       geo: { lat: "33.0653", lng: "-7.9077" },
       profileUrl: "https://www.google.com/maps?cid=11053527208191975798",
+      knowledgeGraphUrl: "https://www.google.com/search?kgmid=/g/11zfhwtr46",
       reviewUrl: "https://search.google.com/local/writereview?placeid=ChIJx2vrIuXCJSoRduFlh24EZpk",
     },
   ],

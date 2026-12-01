@@ -391,6 +391,8 @@ export const BusinessSchema = z.object({
       region: z.string().min(1),
       geo: z.object({ lat: z.string(), lng: z.string() }),
       profileUrl: z.string().url(),
+      /** The listing's Knowledge Graph entity (google.com/search?kgmid=/g/…), added to its sameAs. */
+      knowledgeGraphUrl: z.string().url().optional(),
       reviewUrl: z.string(),
     })
   ),

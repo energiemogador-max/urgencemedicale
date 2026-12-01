@@ -96,6 +96,8 @@ export function buildMedicalBusiness(): WithContext<MedicalBusinessNode> {
     // Ties this site's business entity to its Google Business Profile, so the
     // two are understood as one business rather than two similar ones.
     ...(business.profiles.length ? { sameAs: business.profiles } : {}),
+    // The listing's map, schema.org's own property for it (Place.hasMap).
+    ...(business.profiles[0] ? { hasMap: business.profiles[0] } : {}),
     // The other establishments, each tied to its own Google listing, as
     // branches of this business rather than separate businesses.
     ...(business.otherLocations.length
@@ -112,7 +114,8 @@ export function buildMedicalBusiness(): WithContext<MedicalBusinessNode> {
               addressCountry: "MA",
             },
             geo: { "@type": "GeoCoordinates" as const, latitude: Number(l.geo.lat), longitude: Number(l.geo.lng) },
-            sameAs: [l.profileUrl],
+            sameAs: [l.profileUrl, ...(l.knowledgeGraphUrl ? [l.knowledgeGraphUrl] : [])],
+            hasMap: l.profileUrl,
           })),
         }
       : {}),
