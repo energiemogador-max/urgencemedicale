@@ -29,13 +29,13 @@
   someone in an emergency. Nothing here is bundled into the public pages.
 
   Jobs:
-    1. Visiteurs   — who is on the site, and did they press the number.
-    2. Interventions — dispatch: every answered call becomes a record with a
-       status flow, so an open call cannot be silently forgotten.
-    3. Médecins & caisse — the cash ledger. Doctors collect 500/700 MAD at the
-       door and remit later; this tracks acts, collected, remitted, and the
-       balance still in each doctor's pocket.
-    4. The site's phone number, shown in the header, with a "Modifier" button
+    1. Visiteurs — who is on the site, and did they press the number.
+    2. Soins à domicile — the patient follow-up app (SCAMEDICAL), a separate
+       Worker at soins.urgencemedicale.ma with its own database and accounts,
+       shown in a frame. It replaced the Interventions, Patients, Médecins &
+       caisse and Utilisateurs tabs on 2026-12-01 at the operator's request;
+       their data is still in the Firebase database, untouched.
+    3. The site's phone number, shown in the header, with a "Modifier" button
        for administrators (see the "Numéro du site" section of the script).
 -->
 <style>
@@ -144,7 +144,7 @@
   .verdict b{font-size:16px}
   .verdict .up{color:var(--ok)}.verdict .down{color:var(--bad)}.verdict .flat{color:var(--navy)}
   .chart svg{display:block;width:100%;height:auto}
-  .funnel{display:grid;gap:8px;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .funnel{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
   @media (max-width:860px){.funnel{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .funnel div{background:var(--sunk);border:1px solid var(--line-soft);border-radius:10px;padding:10px 12px}
   .funnel span{display:block;font-size:12px;font-weight:700;color:var(--muted)}
@@ -164,6 +164,10 @@
   .bars .bar{grid-column:1/-1;height:5px;border-radius:3px;background:#e6edf3;overflow:hidden}
   .bars .bar i{display:block;height:100%;background:var(--navy);border-radius:3px}
   .bars .none{color:var(--muted)}
+  .grid2 .full{grid-column:1/-1}
+  .soins iframe{display:block;width:100%;min-height:480px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+  .soins .foot{margin-top:10px}
+  .soins .foot a{color:var(--navy);font-weight:700;text-underline-offset:2px}
 
   /* ── tables ── */
   .wrap{overflow-x:auto}
@@ -242,10 +246,7 @@
 
 <nav class="tabs" id="nav" hidden>
   <button data-t="dash" class="on">Visiteurs</button>
-  <button data-t="ops">Interventions</button>
-  <button data-t="patients">Patients</button>
-  <button data-t="cash">Médecins &amp; caisse</button>
-  <button data-t="admin" id="tab-admin" hidden>Utilisateurs</button>
+  <button data-t="soins">Soins à domicile</button>
 </nav>
 
 <main>
@@ -319,23 +320,15 @@
     </div>
 
     <div class="card">
-      <h2>Du visiteur à l'intervention</h2>
+      <h2>Du visiteur à l'appel</h2>
       <div class="funnel" id="funnel"></div>
     </div>
 
     <div class="grid2">
       <section class="card"><h2>Pages d'arrivée qui font appeler</h2><div id="t-landing"></div></section>
       <section class="card"><h2>Provenance et appels</h2><div id="t-source"></div></section>
-      <section class="card"><h2>Heures des appels</h2><div id="hours" class="hours"></div>
+      <section class="card full"><h2>Heures des appels</h2><div id="hours" class="hours"></div>
         <p class="note">Appels et WhatsApp par heure, heure du Maroc : utile pour organiser les gardes.</p></section>
-      <section class="card"><h2>Appels et interventions</h2>
-        <div class="minis">
-          <div><b id="r-taps">–</b><span>appels depuis le site</span></div>
-          <div><b id="r-int">–</b><span>interventions saisies</span></div>
-          <div><b id="r-gap">–</b><span>non réconciliés</span></div>
-        </div>
-        <p class="note">« Non réconciliés » : appuis sur le numéro sans intervention saisie dans les 15 minutes. C'est un
-          <b>maximum</b> d'appels manqués (on peut appuyer sans composer) ; un écart régulier est un signal.</p></section>
     </div>
 
     <div class="grid4">
@@ -352,128 +345,15 @@
     <p class="foot"><span id="s-bots">Robots exclus</span><button id="selfex" class="linkbtn" type="button"></button></p>
   </section>
 
-  <!-- ── Interventions ─────────────────────────────────────────────────── -->
-  <section id="t-ops" class="stack" hidden>
-    <div class="card">
-      <h2>Nouvel appel</h2>
-      <div id="opsmsg" class="msg okmsg" hidden></div>
-      <div class="fields">
-        <div class="f"><label for="f-nom">Malade</label><input id="f-nom" autocomplete="off"></div>
-        <div class="f"><label for="f-tel">Téléphone</label><input id="f-tel" type="tel" inputmode="tel" autocomplete="off"></div>
-        <div class="f"><label for="f-ville">Ville</label><select id="f-ville"></select></div>
-        <div class="f"><label for="f-quartier">Quartier</label><select id="f-quartier"></select></div>
-        <div class="f wide"><label for="f-adresse">Adresse</label><input id="f-adresse" placeholder="Rue, immeuble, étage, code" autocomplete="off"></div>
-        <div class="f"><label for="f-motif">Motif</label><select id="f-motif"></select></div>
-        <div class="f"><label for="f-medecin">Médecin</label><select id="f-medecin"></select></div>
-        <div class="f"><label for="f-montant">Montant (MAD)</label><input id="f-montant" type="number" inputmode="numeric"></div>
-        <div class="f rest"><label for="f-notes">Notes</label><textarea id="f-notes" rows="1"></textarea></div>
-      </div>
-      <div class="actions"><button id="f-save" class="btn primary" type="button">Enregistrer l'intervention</button></div>
+  <!-- ── Soins à domicile ─────────────────────────────────────────────── -->
+  <section id="t-soins" class="soins" hidden>
+    <div id="soins-off" class="card" hidden>
+      <h2>Soins à domicile n'est pas encore en ligne</h2>
+      <p class="note">L'application de suivi des patients s'affichera ici dès sa mise en ligne à l'adresse
+        soins.urgencemedicale.ma.</p>
     </div>
-    <div class="card flush">
-      <div class="card-h"><h2>Interventions</h2><span id="ops-count" class="note"></span></div>
-      <div class="wrap"><table class="t">
-        <thead><tr><th>Réf</th><th>Heure</th><th>Malade</th><th>Lieu</th><th>Médecin</th>
-        <th class="num">Montant</th><th>Statut</th><th>Prise par</th><th>Action</th></tr></thead>
-        <tbody id="ops-rows"></tbody></table></div>
-    </div>
-  </section>
-
-  <!-- ── Patients ──────────────────────────────────────────────────────── -->
-  <section id="t-patients" class="stack" hidden>
-    <div class="kpis">
-      <div class="kpi"><span class="k">Patients</span><b id="pt-total">–</b></div>
-      <div class="kpi"><span class="k">Patients revenus</span><b id="pt-repeat">–</b></div>
-      <div class="kpi"><span class="k">Visites par patient</span><b id="pt-avg">–</b></div>
-      <div class="kpi"><span class="k">Chiffre d'affaires</span><b id="pt-ca">–</b></div>
-    </div>
-    <div class="card flush">
-      <div class="card-h"><h2>Fichier patients</h2>
-        <input id="pt-search" class="search" type="search" placeholder="Nom, téléphone, ville, quartier…" aria-label="Rechercher un patient">
-        <button id="pt-csv" class="btn sm" type="button">Télécharger (CSV)</button></div>
-      <p class="note pad">Construit à partir des interventions, regroupées par numéro de téléphone : rien à saisir deux fois,
-        et un patient qui rappelle est reconnu même si son nom a été écrit autrement.</p>
-      <div class="wrap"><table class="t">
-        <thead><tr><th>Patient</th><th>Ville / quartier</th><th class="num">Visites</th><th class="num">Total</th>
-          <th>Dernière visite</th><th>Médecin habituel</th><th></th></tr></thead>
-        <tbody id="pt-rows"></tbody></table></div>
-    </div>
-  </section>
-
-  <!-- ── Médecins & caisse ─────────────────────────────────────────────── -->
-  <section id="t-cash" class="stack" hidden>
-    <div class="card flush">
-      <div class="card-h"><h2>Encaissements par médecin</h2></div>
-      <p class="note pad">Le médecin encaisse chez le patient, garde sa part (300 sur 500, 400 sur 700) et reverse le reste.
-        <b>Solde dû</b> : ce qu'il doit encore à la société, une fois déduits les versements confirmés.</p>
-      <div class="wrap"><table class="t">
-        <thead><tr><th>Médecin</th><th class="num">Actes</th><th class="num">Encaissé</th>
-        <th class="num">Part médecin</th><th class="num">Dû société</th><th class="num">Reversé</th>
-        <th class="num">Solde dû</th><th>Dernier versement</th></tr></thead>
-        <tbody id="cash-rows"></tbody></table></div>
-    </div>
-    <div class="grid2">
-      <div class="card">
-        <h2>Déclarer un versement</h2>
-        <div id="paymsg" class="msg okmsg" hidden></div>
-        <div class="form">
-          <div class="f"><label for="p-medecin">Médecin</label><select id="p-medecin"></select></div>
-          <div class="f"><label for="p-montant">Montant reversé (MAD)</label><input id="p-montant" type="number" inputmode="numeric"></div>
-          <div class="f"><label for="p-note">Note</label><input id="p-note" placeholder="Espèces, virement…"></div>
-        </div>
-        <p class="note">Il ne réduit le solde dû qu'une fois <b>confirmé</b> par un administrateur, à réception de l'argent.</p>
-        <div class="actions"><button id="p-save" class="btn primary" type="button">Déclarer le versement</button></div>
-      </div>
-      <div class="card" id="doc-admin" hidden>
-        <h2>Ajouter un médecin</h2>
-        <div id="docmsg" class="msg okmsg" hidden></div>
-        <div class="form">
-          <div class="f"><label for="d-nom">Nom</label><input id="d-nom" placeholder="Docteur Prénom Nom"></div>
-          <div class="f"><label for="d-spec">Spécialité</label><input id="d-spec" placeholder="Médecin urgentiste"></div>
-          <div class="f"><label for="d-tel">Téléphone</label><input id="d-tel" type="tel"></div>
-        </div>
-        <p class="note">Il peut recevoir des interventions tout de suite, mais n'apparaît sur le site public qu'une fois ajouté
-          à <code>content/doctors.ts</code> avec son numéro d'Ordre.</p>
-        <div class="actions"><button id="d-save" class="btn primary" type="button">Ajouter</button></div>
-      </div>
-    </div>
-    <div class="card flush">
-      <div class="card-h"><h2>Historique des versements</h2></div>
-      <div class="wrap"><table class="t">
-        <thead><tr><th>Date</th><th>Médecin</th><th class="num">Montant</th><th>Statut</th><th>Note</th><th>Déclaré par</th><th>Confirmé par</th><th>Action</th></tr></thead>
-        <tbody id="pay-rows"></tbody></table></div>
-    </div>
-  </section>
-
-  <!-- ── Utilisateurs (administrateurs) ───────────────────────────────── -->
-  <section id="t-admin" class="stack" hidden>
-    <div class="grid2">
-      <div class="card">
-        <h2>Ajouter ou modifier un compte</h2>
-        <div id="usrmsg" class="msg okmsg" hidden></div>
-        <p class="note" style="margin-bottom:12px">Créez d'abord le compte dans <b>Firebase → Authentication → Users</b>,
-          puis collez son UID ici. Le nom est celui qui apparaît dans « Prise par » des interventions.</p>
-        <div class="form">
-          <div class="f"><label for="u-uid">UID Firebase</label><input id="u-uid" placeholder="ex. 3kf9..." autocomplete="off"></div>
-          <div class="f"><label for="u-nom">Nom</label><input id="u-nom" autocomplete="off"></div>
-          <div class="f"><label for="u-email">E-mail</label><input id="u-email" type="email" autocomplete="off"></div>
-          <div class="f"><label for="u-role">Rôle</label>
-            <select id="u-role">
-              <option value="standard">Standard — prend les appels, crée les interventions</option>
-              <option value="medecin">Médecin — voit ses interventions, déclare ses versements</option>
-              <option value="admin">Administrateur — médecins, comptes, versements, numéro du site</option>
-            </select></div>
-          <div class="f"><label for="u-doc">Médecin associé (rôle « médecin »)</label><select id="u-doc"><option value="">—</option></select></div>
-        </div>
-        <div class="actions"><button id="u-save" class="btn primary" type="button">Enregistrer</button></div>
-      </div>
-      <div class="card flush">
-        <div class="card-h"><h2>Comptes</h2></div>
-        <div class="wrap"><table class="t">
-          <thead><tr><th>Nom</th><th>Rôle</th><th>Médecin</th><th></th></tr></thead>
-          <tbody id="usr-rows"></tbody></table></div>
-      </div>
-    </div>
+    <iframe id="soins-frame" title="Soins à domicile" hidden></iframe>
+    <p class="foot"><a href="https://soins.urgencemedicale.ma/" target="_blank" rel="noopener">Ouvrir Soins à domicile en plein écran</a></p>
   </section>
 </main>
 
@@ -512,12 +392,11 @@ import { DATA } from "./data.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence }
   from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-import { getDatabase, ref, query, limitToLast, onValue, push, set, update, runTransaction, get, serverTimestamp }
+import { getDatabase, ref, query, limitToLast, onValue, push, set, update, get, serverTimestamp }
   from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v == null ? "" : v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const mad = (n) => (Number(n) || 0).toLocaleString("fr-FR") + " MAD";
 const fmt = (t) => { try { return new Date(t).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" }); } catch (e) { return String(t); } };
 const DAY = 86400000;
 /* Days of visits kept live; older days come from the cached history. */
@@ -543,47 +422,16 @@ const langOf = (s) => s.lang || ((s.landing || s.page || "").startsWith("/ar") ?
 let hist = {};     // older days: { "YYYY-MM-DD": { v: visitors, s: visits } }
 let hMode = "30";  // span of the trend chart: "today", "24h", or a number of days
 
-const STATUS = [
-  ["recu", "Reçu", "st-recu"],
-  ["assigne", "Assigné", "st-assigne"],
-  ["route", "En route", "st-route"],
-  ["termine", "Terminé", "st-termine"],
-  ["annule", "Annulé", "st-annule"],
-];
-const stLabel = (k) => (STATUS.find((s) => s[0] === k) || ["", k, ""])[1];
-const stClass = (k) => (STATUS.find((s) => s[0] === k) || ["", "", "st-recu"])[2];
 const ROLE = { admin: "Administrateur", standard: "Standard", medecin: "Médecin" };
 /* The call surfaces, as the tracker names them (data-tap on the buttons). */
 const CTA = { entete: "En-tête", hero: "Haut de page", banniere: "Bannière d'appel", pied: "Pied de page",
   "barre-mobile": "Barre du bas (mobile)", chat: "Assistant" };
 const DEVICE = { mobile: "Mobile", desktop: "Ordinateur", tablet: "Tablette" };
 
-/* The tariff whose amount matches, so the split follows the price the operator
-   actually charged rather than a number typed twice. An off-tariff amount
-   (a discount, a special case) falls back to the nearest tier's ratio. */
-function splitFor(amount) {
-  const exact = DATA.tariffs.find((t) => t.amount === Number(amount));
-  if (exact) return { doctor: exact.doctorShare, company: exact.companyShare };
-  const base = DATA.tariffs[0];
-  const ratio = base ? base.companyShare / base.amount : 0.4;
-  const company = Math.round(Number(amount || 0) * ratio);
-  return { doctor: Number(amount || 0) - company, company };
-}
-
-/* Night tariff between 20h and 7h, matching the published windows. */
-function suggestedAmount() {
-  const h = new Date().getHours();
-  const night = h >= 20 || h < 7;
-  const t = DATA.tariffs[night ? 1 : 0] || DATA.tariffs[0];
-  return t ? t.amount : "";
-}
-
-/* `staff` is the name every record carries: the account's name from users/,
-   or its e-mail until one is set. */
-let staff = null, taps = [], sessions = [], live = {}, interventions = [], payments = [], range = "24h", db = null;
-let me = null;            // users/{uid} — role, name, doctor link
-let extraDoctors = [];    // doctors added from this dashboard, on top of the site's list
-let users = [];
+/* `staff` is the name a phone-number change carries in site_config_log: the
+   account's name from users/, or its e-mail until one is set. */
+let staff = null, taps = [], sessions = [], live = {}, range = "24h", db = null;
+let me = null;            // users/{uid} — role and name
 let rowsAll = false;      // "Afficher tous les appuis"
 /* The site's number: the request from this dashboard (site_config/phone),
    what this build of the site shows, and the form in progress. See
@@ -597,45 +445,24 @@ let phoneDraft = null;
 let fastPublish = null;
 let lastNudge = 0;
 
-/* Roles.
- *   admin    — manage doctors and users, confirm payments, change the site's number
- *   standard — take calls, create and advance interventions
- *   medecin  — see own interventions, declare a payment sent
- *
- * The UI hides what a role cannot do, but hiding is not enforcement: the
- * database rules decide. Both are needed — the UI so people are not offered
- * actions that will fail, the rules so a hidden button cannot be bypassed.
+/* Roles live in users/{uid}.role (firebase-database-rules.json). Only
+ * "admin" matters to this page now: it may change the site's number. Hiding
+ * the button is not enforcement; the database rules are.
  */
 /* The tab ids, in one place. They were previously written out at each use
    site and one copy omitted "admin", so clicking Utilisateurs hid every other
    section and unhid nothing — a blank page. A list repeated three times is a
    list that will disagree with itself. */
-const TABS = ["dash", "ops", "patients", "cash", "admin"];
+const TABS = ["dash", "soins"];
 const showTab = (name) => TABS.forEach((t) => { $("t-" + t).hidden = t !== name; });
 function openTab(name) {
   [...$("nav").children].forEach((c) => c.classList.toggle("on", c.dataset.t === name));
   showTab(name);
   if (name === "dash") renderTrend();   // the chart is drawn at its real width
+  if (name === "soins") loadSoins();
 }
 
 const isAdmin = () => me?.role === "admin";
-const isDoctor = () => me?.role === "medecin";
-
-/* The dispatch list is the site's doctors plus any added here. The site's are
-   the published ones (named, with an Ordre number); these extras can take
-   calls before they appear publicly. */
-const allDoctors = () => [...DATA.doctors, ...extraDoctors];
-
-/* A form's confirmation or error line. Success fades after 4 s; an error
-   stays until the next attempt, so it cannot be missed. */
-function flash(id, text, ok = true) {
-  const el = $(id);
-  el.className = ok ? "msg okmsg" : "msg";
-  el.textContent = text;
-  el.hidden = false;
-  clearTimeout(el._t);
-  if (ok) el._t = setTimeout(() => { el.hidden = true; }, 4000);
-}
 function toast(text) {
   const t = document.createElement("div");
   t.className = "toast"; t.setAttribute("role", "status"); t.textContent = text;
@@ -732,153 +559,6 @@ else {
   };
   refreshSelfEx();
 
-  // ── form options ───────────────────────────────────────────────────────
-  $("f-ville").innerHTML = DATA.cities.map((c) => `<option value="${c.slug}">${esc(c.name)}</option>`).join("");
-  $("f-motif").innerHTML = `<option value="">—</option>` +
-    DATA.situations.map((s) => `<option value="${esc(s.title)}">${esc(s.title)}</option>`).join("") +
-    `<option value="Autre">Autre</option>`;
-  function refreshDoctorOptions() {
-    const opts = allDoctors().map((d) => `<option value="${d.slug}">${esc(d.name)} — ${esc(d.specialty || "")}</option>`).join("");
-    const keep = [$("f-medecin").value, $("p-medecin").value, $("u-doc").value];
-    $("f-medecin").innerHTML = opts;
-    $("p-medecin").innerHTML = opts;
-    $("u-doc").innerHTML = `<option value="">—</option>` + opts;
-    [$("f-medecin"), $("p-medecin"), $("u-doc")].forEach((el, i) => { if (keep[i]) el.value = keep[i]; });
-  }
-  refreshDoctorOptions();
-  function fillQuartiers() {
-    const city = $("f-ville").value;
-    const qs = DATA.quartiers.filter((q) => q.city === city);
-    $("f-quartier").innerHTML = `<option value="">—</option>` +
-      qs.map((q) => `<option value="${esc(q.name)}">${esc(q.name)}</option>`).join("");
-    $("f-quartier").disabled = qs.length === 0;
-  }
-  $("f-ville").onchange = fillQuartiers;
-  fillQuartiers();
-  $("f-montant").value = suggestedAmount();
-
-  // ── create intervention ────────────────────────────────────────────────
-  $("f-save").onclick = async () => {
-    const amount = Number($("f-montant").value) || 0;
-    const sp = splitFor(amount);
-    const now = Date.now();
-    /* Sequential reference, allocated atomically. A transaction rather than a
-       read-then-write: two people answering calls at once would otherwise both
-       read the same counter and issue duplicate refs. */
-    let ref_ = null;
-    try {
-      const res = await runTransaction(ref(db, "counters/interventions"), (cur) =>
-        (cur && typeof cur.next === "number") ? { ...cur, next: cur.next + 1 } : { next: 2002, startTs: now });
-      ref_ = (res.snapshot.val()?.next ?? 2002) - 1;
-    } catch (e) { ref_ = null; }
-
-    const rec = {
-      ref: ref_, createdAt: now, createdBy: staff, createdByUid: me?.uid || null, status: "recu",
-      statusAt: { recu: now },
-      patient_name: $("f-nom").value.trim(),
-      patient_phone: $("f-tel").value.trim(),
-      city: DATA.cities.find((c) => c.slug === $("f-ville").value)?.name || "",
-      quartier: $("f-quartier").value,
-      address: $("f-adresse").value.trim(),
-      motif: $("f-motif").value,
-      doctor: $("f-medecin").value,
-      doctorName: allDoctors().find((d) => d.slug === $("f-medecin").value)?.name || "",
-      amount, doctorShare: sp.doctor, companyShare: sp.company,
-      notes: $("f-notes").value.trim(),
-    };
-    try {
-      await push(ref(db, "interventions"), rec);
-      ["f-nom","f-tel","f-adresse","f-notes"].forEach((i) => { $(i).value = ""; });
-      $("f-montant").value = suggestedAmount();
-      flash("opsmsg", `Intervention ${ref_ ?? ""} enregistrée.`);
-    } catch (e) {
-      flash("opsmsg", "Échec de l'enregistrement : vérifiez la connexion et réessayez.", false);
-    }
-  };
-
-  // ── record a payment ───────────────────────────────────────────────────
-  $("p-save").onclick = async () => {
-    const amount = Number($("p-montant").value) || 0;
-    if (amount <= 0) { flash("paymsg", "Indiquez le montant reversé.", false); return; }
-    try {
-      await push(ref(db, "payments"), {
-        at: Date.now(), doctor: $("p-medecin").value,
-        doctorName: allDoctors().find((d) => d.slug === $("p-medecin").value)?.name || "",
-        amount, note: $("p-note").value.trim(),
-        declaredBy: staff, declaredByUid: me?.uid || null,
-        // Declared only. It reduces nothing until an admin confirms the cash
-        // actually arrived — otherwise saying "I sent it" would clear a debt.
-        status: "declare",
-      });
-      $("p-montant").value = ""; $("p-note").value = "";
-      flash("paymsg", "Versement déclaré. Il sera déduit une fois confirmé.");
-    } catch (e) {
-      flash("paymsg", "Échec de l'enregistrement : vérifiez la connexion et réessayez.", false);
-    }
-  };
-
-  // ── status advance ─────────────────────────────────────────────────────
-  $("ops-rows").addEventListener("click", async (ev) => {
-    const b = ev.target.closest("button[data-id]"); if (!b) return;
-    const next = b.dataset.next;
-    await update(ref(db, "interventions/" + b.dataset.id), {
-      status: next, [`statusAt/${next}`]: Date.now(), [`statusBy/${next}`]: staff,
-    });
-  });
-
-  // ── add a doctor (admin) ───────────────────────────────────────────────
-  $("d-save").onclick = async () => {
-    const name = $("d-nom").value.trim();
-    if (!name) { flash("docmsg", "Indiquez le nom du médecin.", false); return; }
-    const slug = "x_" + name.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
-      .replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "").slice(0, 40);
-    try {
-      await update(ref(db, "doctors/" + slug), {
-        slug, name, specialty: $("d-spec").value.trim(), phone: $("d-tel").value.trim(),
-        active: true, createdAt: Date.now(), createdBy: staff,
-      });
-      ["d-nom","d-spec","d-tel"].forEach((i) => { $(i).value = ""; });
-      flash("docmsg", "Médecin ajouté.");
-    } catch (e) {
-      flash("docmsg", "Refusé : réservé aux administrateurs.", false);
-    }
-  };
-
-  // ── add / update a user role (admin) ───────────────────────────────────
-  $("u-save").onclick = async () => {
-    const uid = $("u-uid").value.trim();
-    if (!uid) { flash("usrmsg", "Collez l'UID du compte (Firebase → Authentication → Users).", false); return; }
-    try {
-      await update(ref(db, "users/" + uid), {
-        name: $("u-nom").value.trim(), email: $("u-email").value.trim(),
-        role: $("u-role").value, doctor: $("u-doc").value || null,
-        updatedAt: Date.now(), updatedBy: staff,
-      });
-      ["u-uid","u-nom","u-email"].forEach((i) => { $(i).value = ""; });
-      flash("usrmsg", "Compte enregistré.");
-    } catch (e) {
-      flash("usrmsg", "Refusé : réservé aux administrateurs.", false);
-    }
-  };
-  /* "Modifier" on a row fills the form with that account. */
-  $("usr-rows").addEventListener("click", (ev) => {
-    const b = ev.target.closest("button[data-uid]"); if (!b) return;
-    const u = users.find((x) => x.uid === b.dataset.uid); if (!u) return;
-    $("u-uid").value = u.uid; $("u-nom").value = u.name || ""; $("u-email").value = u.email || "";
-    $("u-role").value = u.role || "standard"; $("u-doc").value = u.doctor || "";
-    $("u-nom").focus();
-  });
-
-  // ── confirm / reject a declared payment (admin) ────────────────────────
-  $("pay-rows").addEventListener("click", async (ev) => {
-    const b = ev.target.closest("button[data-pay]"); if (!b) return;
-    try {
-      await update(ref(db, "payments/" + b.dataset.pay), {
-        status: b.dataset.act, confirmedBy: staff, confirmedAt: Date.now(),
-      });
-    } catch (e) {}
-  });
-
   // ── the site's phone number (admin) ────────────────────────────────────
   $("ph-edit").onclick = openPhoneDialog;
   $("ph-cancel").onclick = () => $("ph-dialog").close();
@@ -892,8 +572,8 @@ else {
     $("nav").hidden = false;
     $("phonebar").hidden = false;
     const want = location.hash.slice(1);
-    openTab(TABS.includes(want) && want !== "admin" ? want : "dash");
-    renderAll();
+    openTab(TABS.includes(want) ? want : "dash");
+    renderDash();
     renderPhone();
     checkFastPublish();
   }
@@ -903,22 +583,9 @@ else {
   function subscribe() {
     if (unsubs.length) return;
     const on = (q, fn, err) => unsubs.push(onValue(q, fn, err || (() => {})));
-    on(query(ref(db, "taps"), limitToLast(5000)), (s) => { taps = Object.values(s.val() || {}); renderAll(); },
+    on(query(ref(db, "taps"), limitToLast(5000)), (s) => { taps = Object.values(s.val() || {}); renderDash(); },
       () => { $("dberr").textContent = "Lecture refusée par la base : vérifiez les règles Firebase."; $("dberr").hidden = false; });
     on(ref(db, "online_visitors"), (s) => { live = s.val() || {}; renderDash(); });
-    on(query(ref(db, "interventions"), limitToLast(2000)), (s) => {
-      interventions = Object.entries(s.val() || {}).map(([id, v]) => ({ id, ...v })); renderAll();
-    });
-    on(query(ref(db, "payments"), limitToLast(1000)), (s) => {
-      payments = Object.entries(s.val() || {}).map(([id, v]) => ({ id, ...v })); renderCash();
-    });
-    on(ref(db, "doctors"), (s) => {
-      extraDoctors = Object.values(s.val() || {}).filter((d) => d && d.active !== false);
-      refreshDoctorOptions(); renderCash();
-    });
-    on(ref(db, "users"), (s) => {
-      users = Object.entries(s.val() || {}).map(([uid, v]) => ({ uid, ...v })); renderUsers();
-    });
     /* The number requested from this dashboard. Unreadable until the rules
        that add site_config are published: then there is simply no request. */
     on(ref(db, "site_config/phone"), (s) => { phoneReq = s.val(); renderPhone(); }, () => { phoneReq = null; renderPhone(); });
@@ -1229,7 +896,6 @@ function renderDash() {
   const cur = periodStats(w.from, w.to);
   const prev = periodStats(w.pFrom, w.pTo);
   const { ses, tp, calls, wa, visitors } = cur;
-  const ints = interventions.filter((r) => (r.createdAt||0) >= w.from);
 
   $("s-vis").textContent = visitors; $("s-ses").textContent = cur.visits; $("s-pv").textContent = cur.pageviews;
   $("s-call").textContent = calls; $("s-wa").textContent = wa;
@@ -1240,27 +906,13 @@ function renderDash() {
 
   /* From a visit to money: each step with its share of the step before. */
   const engaged = ses.filter((s) => Number(s.duration) >= 30 || Number(s.pageviews) > 1 || Number(s.scroll) >= 50).length;
-  const done = ints.filter((r) => r.status === "termine").length;
   const steps = [
     ["Visites", cur.visits, "Visites de personnes réelles (robots exclus)"],
     ["Visites engagées", engaged, "30 secondes, 2 pages ou la moitié de la page"],
     ["Appels + WhatsApp", calls + wa, "Appuis sur les boutons du site"],
-    ["Interventions saisies", ints.length, "Tous canaux : site, Google, bouche-à-oreille"],
-    ["Terminées", done, "Visite du médecin effectuée"],
   ];
   $("funnel").innerHTML = steps.map(([lab, n, hint], i) =>
     `<div title="${esc(hint)}"><span>${lab}</span><b>${n}</b><i>${i ? pct(n, steps[i - 1][1]) + " de l'étape précédente" : "sur la période"}</i></div>`).join("");
-
-  /* Reconciliation: a tap counts as answered if an intervention was created
-     within 15 minutes of it. Taps are anonymous, so time is the only link. */
-  const WINDOW = 15 * 60 * 1000;
-  const times = ints.map((i) => i.createdAt || 0);
-  const unmatched = tp.filter((t) => t.event === "call")
-    .filter((t) => { const ts = tapTime(t); return !times.some((c) => c >= ts && c - ts <= WINDOW); });
-  $("r-taps").textContent = calls;
-  $("r-int").textContent = ints.length;
-  $("r-gap").textContent = unmatched.length;
-  $("r-gap").style.color = unmatched.length ? "var(--bad)" : "";
 
   convTable("t-landing", ses, tp, (s) => s.landing || s.page, (t) => t.landingPage || t.page, "Page");
   convTable("t-source", ses, tp, (s) => s.source, (t) => t.source, "Source");
@@ -1473,212 +1125,50 @@ function renderTrend() {
   $("h-chart").innerHTML = svg + "</svg>";
 }
 
-function renderOps() {
-  const list = [...interventions].sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
-  const open = list.filter((r) => r.status !== "termine" && r.status !== "annule").length;
-  $("ops-count").textContent = list.length ? `${list.length} au total · ${open} en cours` : "";
-  $("ops-rows").innerHTML = list.length ? list.map((r) => {
-    const i = STATUS.findIndex((s) => s[0] === r.status);
-    const next = (r.status === "termine" || r.status === "annule") ? null : STATUS[i+1];
-    const btn = next ? `<button class="mini" type="button" data-id="${r.id}" data-next="${next[0]}">${esc(next[1])}</button>` : "";
-
-    /* Ask for the review at the only moment it works: right after the visit,
-       while the relief is fresh. The patient's number is already on the
-       record, so this is one tap in WhatsApp rather than a task nobody
-       remembers. Hidden entirely when no review link is configured — sending
-       staff to a dead link is worse than not offering the button. */
-    const review = (r.status === "termine" && DATA.reviewUrl && r.patient_phone)
-      ? `<a class="mini ok" target="_blank" rel="noopener"
-           href="https://wa.me/${esc(phoneKey(r.patient_phone))}?text=${
-             encodeURIComponent(
-               `Bonjour, merci de votre confiance. Si la visite du médecin vous a été utile, votre avis aiderait beaucoup d'autres familles à nous trouver : ${DATA.reviewUrl}`
-             )}">Demander un avis</a>`
-      : "";
-    const cancel = (r.status === "termine" || r.status === "annule") ? "" :
-      `<button class="mini warn" type="button" data-id="${r.id}" data-next="annule">Annuler</button>`;
-    return `<tr><td><b>${esc(r.ref ?? "")}</b></td><td>${esc(fmt(r.createdAt))}</td>` +
-      `<td>${esc(r.patient_name)}<span class="sub">${esc(r.patient_phone)}</span></td>` +
-      `<td>${esc([r.quartier, r.city].filter(Boolean).join(", "))}<span class="sub">${esc(r.address)}</span></td>` +
-      `<td>${esc(r.doctorName)}</td><td class="num">${esc(mad(r.amount))}</td>` +
-      `<td><span class="tag ${stClass(r.status)}">${esc(stLabel(r.status))}</span></td>` +
-      `<td>${esc(r.createdBy)}</td><td><div class="row-actions">${btn}${cancel}${review}</div></td></tr>`;
-  }).join("") : `<tr><td colspan="9" class="empty">Aucune intervention pour l'instant.</td></tr>`;
-}
-
-function renderCash() {
-  /* Only completed interventions count as money collected. A cancelled or
-     still-open call has not produced cash and must not appear as a debt. */
-  const done = interventions.filter((r) => r.status === "termine");
-  const rows = allDoctors().map((d) => {
-    const mine = done.filter((r) => r.doctor === d.slug);
-    /* Only CONFIRMED payments reduce the balance. A declaration is a claim;
-       the balance must reflect money actually received. */
-    const paid = payments.filter((p) => p.doctor === d.slug && p.status === "confirme");
-    const collected = mine.reduce((s,r) => s + (Number(r.amount)||0), 0);
-    const share = mine.reduce((s,r) => s + (Number(r.doctorShare)||0), 0);
-    const owed = mine.reduce((s,r) => s + (Number(r.companyShare)||0), 0);
-    const remitted = paid.reduce((s,p) => s + (Number(p.amount)||0), 0);
-    const last = paid.sort((a,b) => (b.at||0)-(a.at||0))[0];
-    return { d, acts: mine.length, collected, share, owed, remitted, balance: owed - remitted, last };
-  });
-  $("cash-rows").innerHTML = rows.map((r) =>
-    `<tr><td>${esc(r.d.name)}</td><td class="num">${r.acts}</td><td class="num">${esc(mad(r.collected))}</td>` +
-    `<td class="num">${esc(mad(r.share))}</td><td class="num">${esc(mad(r.owed))}</td>` +
-    `<td class="num">${esc(mad(r.remitted))}</td>` +
-    `<td class="num ${r.balance > 0 ? "due" : ""}">${esc(mad(r.balance))}</td>` +
-    `<td>${r.last ? esc(fmt(r.last.at)) : '<span class="sub">—</span>'}</td></tr>`).join("");
-
-  const stTag = { declare: ["st-recu","Déclaré"], confirme: ["st-termine","Confirmé"], rejete: ["st-annule","Rejeté"] };
-  const list = [...payments].sort((a,b) => (b.at||0)-(a.at||0));
-  $("pay-rows").innerHTML = list.length ? list.map((p) => {
-    const [cls, lab] = stTag[p.status || "declare"] || ["st-recu","Déclaré"];
-    const act = (isAdmin() && (p.status || "declare") === "declare")
-      ? `<div class="row-actions"><button class="mini" type="button" data-pay="${p.id}" data-act="confirme">Confirmer</button>` +
-        `<button class="mini warn" type="button" data-pay="${p.id}" data-act="rejete">Rejeter</button></div>`
-      : "";
-    return `<tr><td>${esc(fmt(p.at))}</td><td>${esc(p.doctorName)}</td><td class="num">${esc(mad(p.amount))}</td>` +
-      `<td><span class="tag ${cls}">${lab}</span></td><td>${esc(p.note)}</td>` +
-      `<td>${esc(p.declaredBy || p.recordedBy)}</td><td>${esc(p.confirmedBy || "")}</td><td>${act}</td></tr>`;
-  }).join("") : `<tr><td colspan="8" class="empty">Aucun versement enregistré.</td></tr>`;
-}
-
 function applyRole() {
-  const admin = isAdmin();
-  $("tab-admin").hidden = !admin;
-  $("doc-admin").hidden = !admin;
   $("who").textContent = (staff || "") + (me?.role ? " · " + (ROLE[me.role] || me.role) : "");
-  renderAll();
+  renderDash();
   renderPhone();
 }
 
-function renderUsers() {
-  $("usr-rows").innerHTML = users.length ? users.map((u) =>
-    `<tr><td>${esc(u.name)}<span class="sub">${esc(u.email)}</span></td>` +
-    `<td><span class="tag st-assigne">${esc(ROLE[u.role] || u.role)}</span></td>` +
-    `<td>${esc(allDoctors().find((d) => d.slug === u.doctor)?.name || "")}</td>` +
-    `<td><button class="mini ghost" type="button" data-uid="${esc(u.uid)}" title="UID ${esc(u.uid)}">Modifier</button></td></tr>`).join("")
-    : `<tr><td colspan="4" class="empty">Aucun compte.</td></tr>`;
-}
-
-
-/* ── Fichier patients ───────────────────────────────────────────────────────
+/* ── Soins à domicile ───────────────────────────────────────────────────────
  *
- * Derived from interventions rather than entered separately, exactly as the
- * Nova Style dashboard derives its client list from orders. Nothing is typed
- * twice, and the file cannot drift from what actually happened.
+ * The patient follow-up app (SCAMEDICAL, moved from Hercules): a separate
+ * Cloudflare Worker with its own D1 database (EU), accounts and activity log,
+ * at soins.urgencemedicale.ma. Shown in a frame, loaded the first time the tab
+ * is opened; its own sign-in applies. Its CSP lets only urgencemedicale.ma
+ * frame it, and ADMIN_CSP in worker/index.js allows this page to.
  *
- * Grouped by PHONE NUMBER, not name: the same person is spelled three
- * different ways across three calls at 2am, but the number they call from is
- * stable. Digits only, and a leading 0 normalised to 212, so "0612345678" and
- * "+212612345678" are one patient rather than two.
- *
- * The number that matters here is "patients revenus". A home-visit service
- * lives on the family that calls again — for a second child, for a
- * grandparent, the following winter. Acquisition cost is zero on that call,
- * and nothing else in this dashboard shows it.
+ * Before framing it, one request checks that it answers: until it is deployed
+ * the tab says so instead of showing the browser's error page.
  */
-const phoneKey = (p) => {
-  const d = String(p || "").replace(/[^0-9]/g, "");
-  if (!d) return "";
-  /* Order matters, and getting it wrong is silent. Chaining
-     .replace(/^0/,"212").replace(/^00/,"") turns "00212612345678" into
-     "2120212612345678", because ^0 matches the first zero before ^00 is ever
-     tried — and the patient then appears twice in the file under two keys.
-     Test each prefix explicitly instead. */
-  if (d.startsWith("00")) return d.slice(2);      // 00212… international
-  if (d.startsWith("0")) return "212" + d.slice(1); // 06…, 05… national
-  return d;                                         // already 212…
-};
-
-function patientFile() {
-  const map = {};
-  for (const r of interventions) {
-    if (r.status === "annule") continue;          // a cancelled call is not a patient
-    const key = phoneKey(r.patient_phone) || (r.patient_name || "").toLowerCase().trim();
-    if (!key) continue;
-    if (!map[key]) {
-      map[key] = {
-        name: r.patient_name || "—", phone: r.patient_phone || "—",
-        city: r.city || "", quartier: r.quartier || "",
-        visits: 0, total: 0, lastAt: 0, doctors: {},
-      };
+const SOINS_URL = "https://soins.urgencemedicale.ma/";
+let soinsUp = false;
+async function loadSoins() {
+  const frame = $("soins-frame");
+  if (!soinsUp) {
+    try {
+      // An opaque answer is enough to know the app is online; DNS or TLS failure throws.
+      await fetch(SOINS_URL + "api/health", { mode: "no-cors", cache: "no-store" });
+      soinsUp = true;
+    } catch (e) {
+      $("soins-off").hidden = false;
+      frame.hidden = true;
+      return;
     }
-    const p = map[key];
-    p.visits += 1;
-    p.total += Number(r.amount) || 0;
-    if ((r.createdAt || 0) > p.lastAt) {
-      p.lastAt = r.createdAt || 0;
-      /* Keep the most recent spelling and address: people move, and the last
-         call is the one worth calling back. */
-      p.name = r.patient_name || p.name;
-      p.city = r.city || p.city;
-      p.quartier = r.quartier || p.quartier;
-    }
-    if (r.doctorName) p.doctors[r.doctorName] = (p.doctors[r.doctorName] || 0) + 1;
   }
-  return Object.values(map).sort((a, b) => b.lastAt - a.lastAt);
+  $("soins-off").hidden = true;
+  frame.hidden = false;
+  if (!frame.getAttribute("src")) frame.src = SOINS_URL;
+  sizeSoins();
 }
-
-function renderPatients() {
-  const all = patientFile();
-  const repeat = all.filter((p) => p.visits > 1);
-  const visits = all.reduce((s, p) => s + p.visits, 0);
-  const ca = all.reduce((s, p) => s + p.total, 0);
-
-  $("pt-total").textContent = all.length;
-  $("pt-repeat").textContent = all.length ? repeat.length + " (" + Math.round(repeat.length / all.length * 100) + " %)" : "0";
-  $("pt-avg").textContent = all.length ? (visits / all.length).toFixed(1) : "–";
-  $("pt-ca").textContent = ca.toLocaleString("fr-MA") + " " + DATA.currency;
-
-  const q = ($("pt-search").value || "").toLowerCase().trim();
-  const rows = q
-    ? all.filter((p) => [p.name, p.phone, p.city, p.quartier].join(" ").toLowerCase().includes(q))
-    : all;
-
-  $("pt-rows").innerHTML = rows.length
-    ? rows.map((p) => {
-        const usual = Object.entries(p.doctors).sort((a, b) => b[1] - a[1])[0];
-        const wa = phoneKey(p.phone);
-        return `<tr>
-          <td>${esc(p.name)}${p.visits > 1 ? ' <span class="tag call">fidèle</span>' : ""}
-              <span class="sub">${esc(p.phone)}</span></td>
-          <td>${esc([p.city, p.quartier].filter(Boolean).join(" · ") || "—")}</td>
-          <td class="num">${p.visits}</td>
-          <td class="num">${p.total.toLocaleString("fr-MA")} ${esc(DATA.currency)}</td>
-          <td>${p.lastAt ? esc(fmt(p.lastAt)) : "—"}</td>
-          <td>${esc(usual ? usual[0] : "—")}</td>
-          <td>${wa ? `<a class="mini ok" target="_blank" rel="noopener" href="https://wa.me/${wa}">WhatsApp</a>` : ""}</td>
-        </tr>`;
-      }).join("")
-    : `<tr><td colspan="7" class="empty">Aucun patient${q ? " pour cette recherche" : " : le fichier se remplit à mesure que les interventions sont saisies"}.</td></tr>`;
+/* The frame fills the screen below the tabs; the app scrolls inside it. */
+function sizeSoins() {
+  const frame = $("soins-frame");
+  if (frame.hidden) return;
+  frame.style.height = Math.max(480, Math.round(window.innerHeight - frame.getBoundingClientRect().top - 56)) + "px";
 }
-
-/* Export so the file is usable outside this dashboard — that is the whole
-   point of keeping it. Built from the same aggregation the table shows, with
-   a BOM so Excel opens the accents correctly rather than as mojibake. */
-function patientsCsv() {
-  const head = ["Nom", "Telephone", "Ville", "Quartier", "Visites", "Total", "Derniere visite", "Medecin habituel"];
-  const esc2 = (v) => '"' + String(v ?? "").replace(/"/g, '""') + '"';
-  const lines = [head.map(esc2).join(",")];
-  for (const p of patientFile()) {
-    const usual = Object.entries(p.doctors).sort((a, b) => b[1] - a[1])[0];
-    lines.push([p.name, p.phone, p.city, p.quartier, p.visits, p.total,
-      p.lastAt ? new Date(p.lastAt).toISOString().slice(0, 10) : "", usual ? usual[0] : ""].map(esc2).join(","));
-  }
-  return "﻿" + lines.join("\r\n");
-}
-
-function renderAll() { renderDash(); renderOps(); renderPatients(); renderCash(); renderUsers(); }
-
-$("pt-search").addEventListener("input", renderPatients);
-$("pt-csv").addEventListener("click", () => {
-  const url = URL.createObjectURL(new Blob([patientsCsv()], { type: "text/csv;charset=utf-8" }));
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "patients-" + new Date().toISOString().slice(0, 10) + ".csv";
-  a.click();
-  URL.revokeObjectURL(url);
-});
+window.addEventListener("resize", () => { if (!$("t-soins").hidden) sizeSoins(); });
 
 /* Installable, like the Nova Style admin. Scope is /admin/ so the worker can
    never serve a stale page of the public site — a cached wrong phone number

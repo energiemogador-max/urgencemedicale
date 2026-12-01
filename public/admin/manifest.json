@@ -2,11 +2,14 @@
   "id": "/admin/",
   "name": "Urgence Médicale — Tableau de bord",
   "short_name": "UM Admin",
-  "description": "Interventions, médecins et caisse — Urgence Médicale Casablanca",
+  "description": "Visiteurs du site et suivi des patients à domicile — Urgence Médicale Casablanca",
   "start_url": "/admin/",
   "scope": "/admin/",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait",
   "background_color": "#eef3f7",
   "theme_color": "#002454",
@@ -14,15 +17,53 @@
   "dir": "ltr",
   "prefer_related_applications": false,
   "icons": [
-    { "src": "/admin/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/admin/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/admin/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "/admin/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/admin/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/admin/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "Nouvel appel", "short_name": "Appel", "url": "/admin/#ops",
-      "icons": [{ "src": "/admin/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
-    { "name": "Médecins & caisse", "short_name": "Caisse", "url": "/admin/#cash",
-      "icons": [{ "src": "/admin/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+    {
+      "name": "Soins à domicile",
+      "short_name": "Patients",
+      "url": "/admin/#soins",
+      "icons": [
+        {
+          "src": "/admin/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Visiteurs",
+      "short_name": "Visiteurs",
+      "url": "/admin/#dash",
+      "icons": [
+        {
+          "src": "/admin/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ],
-  "categories": ["business", "productivity"]
+  "categories": [
+    "business",
+    "productivity"
+  ]
 }

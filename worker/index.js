@@ -292,7 +292,9 @@ const ADMIN_CSP = [
     "wss://*.firebasedatabase.app wss://*.firebaseio.com " +
     "https://*.firebasedatabase.app https://*.firebaseio.com " +
     "https://identitytoolkit.googleapis.com https://securetoken.googleapis.com " +
-    "https://cloudflareinsights.com https://www.gstatic.com",
+    "https://cloudflareinsights.com https://www.gstatic.com " +
+    // The "Soins à domicile" tab checks that the patient app answers before framing it.
+    "https://soins.urgencemedicale.ma",
 
   // Realtime Database opens a hidden iframe to a regional shard host
   // (s-gke-euw1-*.firebasedatabase.app) during its connection handshake, and
@@ -300,7 +302,9 @@ const ADMIN_CSP = [
   // fall back to default-src 'self' and are blocked, which shows up as
   // reconnect churn even when the socket itself is fine.
   "frame-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com " +
-    "https://urgencemedicale-8b903.firebaseapp.com",
+    "https://urgencemedicale-8b903.firebaseapp.com " +
+    // The "Soins à domicile" tab: the patient app (separate Worker), in a frame.
+    "https://soins.urgencemedicale.ma",
 
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",

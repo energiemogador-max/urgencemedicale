@@ -31,3 +31,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# The "Soins à domicile" patient app (SCAMEDICAL) — its own Worker, deployed
+# separately to soins.urgencemedicale.ma. Kept out of this public repository.
+soins-domicile-source/
