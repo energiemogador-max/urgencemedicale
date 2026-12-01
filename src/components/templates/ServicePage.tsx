@@ -46,7 +46,7 @@ export function ServicePage({
       <Breadcrumbs locale={locale} trail={[{ href: L(paths.home()), label: t.nav.home }, { label: service.name }]} />
       <PageHero
         locale={locale}
-        title={service.name}
+        title={t.meta.serviceHero[service.slug] ?? service.name}
         lead={service.intro}
         phoneDisplay={content.business.phoneDisplay}
         phoneHref={content.business.phoneHref}

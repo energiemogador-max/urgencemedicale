@@ -62,8 +62,8 @@ Visits can be arranged at a regular time, which matters for a treatment whose ti
     },
     "ambulance/casablanca": {
       intro:
-        "Road medical transport in Casablanca, to or from a health facility, with a vehicle suited to the patient's condition. The fee depends on the journey and the type of transport, and is given before departure.",
-      body: `Medical transport answers a specific need: moving someone who cannot travel in an ordinary vehicle. A discharge from hospital with a patient who cannot sit up, a transfer between two facilities for a test, a planned admission, a return home after an operation — these are journeys where lying down, having a trained attendant and an equipped vehicle change everything.
+        "An ambulance in Casablanca 24/7, urgent calls and nights included, to or from a health facility, with a vehicle suited to the patient's condition. The waiting time and the fee are given on the phone, before departure.",
+      body: `Medical transport answers a specific need: moving someone who cannot travel in an ordinary vehicle. A patient who has to reach an emergency department in the middle of the night, a discharge from hospital with a patient who cannot sit up, a transfer between two facilities for a test, a planned admission, a return home after an operation — these are journeys where lying down, having a trained attendant and an equipped vehicle change everything.
 
 Casablanca sets its own constraints. The conurbation stretches over tens of kilometres and a journey between Ain Sebaâ and Sidi Maarouf is nothing like the same distance elsewhere in duration. At peak times the route matters as much as the distance, which is why the exact destination is asked for when you call rather than at departure.
 
@@ -71,12 +71,12 @@ Access to the home is the other variable. Many buildings in the centre and the o
 
 The useful details when you call are always the same: the full address with the floor, the destination facility, whether the patient can sit up, whether they are on oxygen or have an infusion running, and a number you can be reached on.
 
-This service does not replace the emergency services. Faced with a life-threatening situation — chest pain, difficulty breathing, loss of consciousness, heavy bleeding, the aftermath of an accident — call them directly: they have resuscitation equipment and priority on the road.`,
+For an urgent transport, the ambulance leaves at any hour, day or night. Only one situation calls for the emergency services first: a life-threatening one — chest pain, difficulty breathing, loss of consciousness, heavy bleeding, the aftermath of a serious accident. Then call 141 (SAMU) or 15 (Civil Protection) straight away: they have resuscitation equipment and priority on the road.`,
     },
     "ambulance/rabat": {
       intro:
-        "Road medical transport in Rabat, between home and a health facility or between two facilities. The fee depends on the journey and the type of transport, and is given before departure.",
-      body: `In Rabat, medical transport usually concerns planned situations rather than emergencies: an arranged admission, a test at another facility, a return home after a hospital stay, the transfer of an older patient to a follow-up facility. These are journeys that are prepared, and that benefit from being organised in advance rather than on the morning itself.
+        "An ambulance in Rabat 24/7, urgent calls included, between home and a health facility or between two facilities. The waiting time and the fee are given on the phone, before departure.",
+      body: `In Rabat, medical transport often concerns planned situations: an arranged admission, a test at another facility, a return home after a hospital stay, the transfer of an older patient to a follow-up facility. These are journeys that are prepared, and that benefit from being organised in advance rather than on the morning itself. Urgent transport, for its part, is provided at any hour, day or night.
 
 The geography of the area has a practical consequence. Rabat and Salé form one place to live but remain separated by the Bouregreg, and the number of crossings is limited: a journey that is short as the crow flies can require a long detour depending on the hour. For a tired or uncomfortable patient that difference is not theoretical, and it is taken into account in the time given.
 
@@ -84,11 +84,11 @@ The residential districts — Agdal, Souissi, Hassan, Yacoub El Mansour — have
 
 Transfers between Rabat and Casablanca are frequent, particularly to specialist facilities in the economic capital. That intercity journey is part of the same service and is prepared the same way: exact destination, the patient's condition, any equipment needed during the journey.
 
-This service does not replace the emergency services. In a life-threatening situation, call them directly rather than waiting for scheduled transport.`,
+For an urgent transport, the ambulance leaves at any hour. In a life-threatening situation, however, call 141 (SAMU) or 15 (Civil Protection) straight away: they have resuscitation equipment.`,
     },
     "ambulance/mohammedia": {
       intro:
-        "Road medical transport from or to Mohammedia, between home and a health facility or between two facilities, for a patient who cannot use an ordinary vehicle. The fee depends on the journey and the type of transport, and is given before departure.",
+        "A 24/7 ambulance from or to Mohammedia, urgent calls included, between home and a health facility or between two facilities, for a patient who cannot use an ordinary vehicle. The waiting time and the fee are given on the phone, before departure.",
       body: `Mohammedia has a particular position for medical transport: the city is on the coast, between Casablanca and Rabat. Depending on the facility involved, the journey stays within Mohammedia or goes to one of the two neighbouring conurbations. That is why the exact destination is asked for when you call: it determines the route, the duration and the fee.
 
 Within the city, traffic generally flows better than in Casablanca, and most residential districts can be reached directly. At weekends and in summer, the beach and the marina draw people and make the seafront area busier at times, which is taken into account for a departure at a fixed hour.
@@ -97,11 +97,11 @@ Access to the home is what varies most from district to district. In the centre 
 
 On the phone, give the address with a landmark — the name of the block, a nearby shop, the colour of the gate — the floor and whether there is a lift, the destination facility, the person's condition and, where relevant, any oxygen or infusion under way. Staying reachable while the vehicle is approaching often saves more time than a detailed address.
 
-This service does not replace the emergency services. Faced with a life-threatening situation, call them directly: they have resuscitation equipment and priority on the road.`,
+For an urgent transport, the ambulance leaves at any hour, day or night. Faced with a life-threatening situation, however, call 141 (SAMU) or 15 (Civil Protection) straight away: they have resuscitation equipment and priority on the road.`,
     },
     "ambulance/bouskoura": {
       intro:
-        "Road medical transport from or to Bouskoura, south of Casablanca, for a patient who has to travel lying down or accompanied: a hospital discharge, a test, a transfer between facilities. The fee depends on the journey and the type of transport, and is given before departure.",
+        "A 24/7 ambulance from or to Bouskoura, south of Casablanca, urgent calls included, for a patient who has to travel lying down or accompanied: an emergency department, a hospital discharge, a test, a transfer between facilities. The waiting time and the fee are given on the phone, before departure.",
       body: `Bouskoura has grown over a few decades as a residential extension of Casablanca, and several routes cross the commune, between Casablanca and the Nouaceur road. That position leaves room to avoid a congested road, provided the exact destination is known when you call.
 
 The timing factor specific to Bouskoura is the closeness of Mohammed V airport. The roads linking the airport to Casablanca carry particular traffic, heavier early in the morning and at the end of the day. For a scheduled test or an admission at a fixed hour, that is the most concrete reason to book in advance: the departure time is decided around that traffic, not only the distance.
@@ -110,11 +110,11 @@ Access to the home depends a great deal on the area. In the Ville Verte the aven
 
 So that the transport is organised correctly first time, give on the phone the exact name of the residence, the building or villa number, the floor and whether there is a lift, the destination facility, and the person's condition: whether they can sit up, whether they are on oxygen or have an infusion. When the residence has a guard, tell them the vehicle is coming: the minute saved at the barrier is often what counts most.
 
-This service does not replace the emergency services. Faced with a life-threatening situation, call them directly: they have resuscitation equipment and priority on the road.`,
+For an urgent transport, the ambulance leaves at any hour, day or night. Faced with a life-threatening situation, however, call 141 (SAMU) or 15 (Civil Protection) straight away: they have resuscitation equipment and priority on the road.`,
     },
     "ambulance/dar-bouazza": {
       intro:
-        "Road medical transport from or to Dar Bouazza, for a patient who cannot use an ordinary vehicle: a hospital discharge, a scheduled test, a transfer between two facilities. The fee depends on the journey and the type of transport, and is given before departure.",
+        "A 24/7 ambulance from or to Dar Bouazza, urgent calls included, for a patient who cannot use an ordinary vehicle: an emergency department, a hospital discharge, a scheduled test, a transfer between two facilities. The waiting time and the fee are given on the phone, before departure.",
       body: `Dar Bouazza has a geography that matters for medical transport. The commune is not organised around a single centre: it stretches along the coast road from Casablanca to El Jadida, in a succession of residences, villas and housing estates. Two addresses carrying the same area name can therefore be a long way apart, which is why you are asked on the phone not only for the address but for the exact point at which to leave the main road.
 
 The direction of travel and the hour genuinely change the duration. The coast road gets busy in summer when people leave the beach, while it flows freely the rest of the year. For an appointment at a fixed hour or a scheduled admission, booking in advance means the departure can be set accordingly rather than the traffic being discovered on the way.
@@ -123,7 +123,7 @@ The last kilometre is often the real difficulty. Many residences have a guard or
 
 When you call, have ready the address with the name of the residence, the destination facility, the person's condition — can they sit up, are they on oxygen or is an infusion running — and a number you can be reached on. Keep to hand as well the letter explaining the journey and any recent reports: the receiving facility will ask for them.
 
-This service does not replace the emergency services. Faced with a life-threatening situation, an accident or a loss of consciousness, call them directly: they have resuscitation equipment and priority on the road.`,
+For an urgent transport, the ambulance leaves at any hour, day or night. Faced with a life-threatening situation, a serious accident or a loss of consciousness, however, call 141 (SAMU) or 15 (Civil Protection) straight away: they have resuscitation equipment and priority on the road.`,
     },
   },
 };

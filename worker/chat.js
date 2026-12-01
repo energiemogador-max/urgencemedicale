@@ -291,6 +291,8 @@ function systemPrompt(locale) {
     `- Le tarif est annoncé au téléphone avant que le patient confirme, et ne change pas à l'arrivée.`,
     `- Délai d'intervention habituel : ${FACTS.delay}`,
     `- Service disponible 24h/24 et 7j/7.`,
+    // Confirmed by the operator on 2026-12-01.
+    `- Ambulance privée disponible 24h/24, y compris en urgence : patient assis ou allongé, vers l'hôpital, entre deux établissements ou à domicile. Le délai et le tarif sont annoncés au téléphone. Pour une détresse vitale, la règle URGENCE VITALE ci-dessous s'applique.`,
     `- Les médecins sont inscrits à l'Ordre National des Médecins.`,
     `- Si on te demande une information que tu n'as pas, dis-le et invite à appeler.`,
     ``,

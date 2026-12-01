@@ -19,6 +19,7 @@ export const TRANSPORT_POSTS: BlogPost[] = [
     description:
       "Distance, patient assis ou allongé, transport simple ou médicalisé : ce qui fixe le prix d'une ambulance privée au Maroc, et quoi demander.",
     published: "2026-10-07",
+    updated: "2026-12-01",
     category: "transport",
     intro:
       "Il n'existe pas de prix unique pour une ambulance privée au Maroc : le montant dépend de la distance, du type de transport, du matériel nécessaire et des conditions d'accès. Un service sérieux vous l'annonce au téléphone, avant le départ, une fois qu'il connaît le trajet et l'état du patient. Ce guide explique ce qui fait varier le tarif — et rappelle qu'en cas d'urgence vitale, la question du prix ne se pose pas : on appelle le 141 ou le 15.",
@@ -83,12 +84,12 @@ L'ambulance intervient à [Casablanca](/ambulance/casablanca), [Rabat](/ambulanc
       {
         question: "Faut-il payer une ambulance en cas d'urgence vitale ?",
         answer:
-          "En cas d'urgence vitale, appelez le 141 (SAMU) ou le 15 (Protection civile) sans vous poser la question du prix. L'ambulance privée s'adresse aux transports de patients dont l'état est stable.",
+          "En cas d'urgence vitale, appelez le 141 (SAMU) ou le 15 (Protection civile) sans vous poser la question du prix. Pour toute autre urgence, notre ambulance part à toute heure, et son tarif vous est annoncé au téléphone avant le départ.",
       },
       {
         question: "Peut-on réserver une ambulance à l'avance ?",
         answer:
-          "Oui, pour un transport programmé il vaut mieux réserver la veille ou plus tôt, afin que le trajet soit organisé autour de l'heure du rendez-vous.",
+          "Oui, pour un transport programmé il vaut mieux réserver la veille ou plus tôt, afin que le trajet soit organisé autour de l'heure du rendez-vous. En urgence, appelez directement : l'ambulance part à toute heure, de jour comme de nuit.",
       },
     ],
     links: [
@@ -104,6 +105,7 @@ L'ambulance intervient à [Casablanca](/ambulance/casablanca), [Rabat](/ambulanc
     description:
       "Ambulance, transport sanitaire, transport médicalisé, évacuation : à quoi correspond chaque terme, et lequel demander selon le patient.",
     published: "2026-10-07",
+    updated: "2026-12-01",
     category: "transport",
     intro:
       "On parle d'ambulance, de transport sanitaire, de transport médicalisé ou d'évacuation sanitaire comme si c'était la même chose. Ce n'est pas tout à fait le cas : ces termes décrivent des niveaux d'accompagnement différents, adaptés à l'état du patient et au trajet. Bien décrire la situation au téléphone suffit en général à obtenir le bon transport — ce guide aide à savoir quoi dire.",
@@ -154,7 +156,7 @@ Pour une personne qui marche, s'assoit sans difficulté et n'a besoin d'aucune s
 
 **Programmé ou dans la journée ?**
 
-Pour un rendez-vous fixe — un examen, une séance, une sortie d'hospitalisation prévue — réservez la veille ou plus tôt : le trajet est organisé autour de l'heure du rendez-vous. Un transport non programmé reste possible ; le délai vous est annoncé au téléphone en fonction de l'heure et de la destination.
+Pour un rendez-vous fixe — un examen, une séance, une sortie d'hospitalisation prévue — réservez la veille ou plus tôt : le trajet est organisé autour de l'heure du rendez-vous. En urgence, l'ambulance part à toute heure, de jour comme de nuit ; le délai vous est annoncé au téléphone en fonction de l'heure et de la destination.
 
 **Le prix**
 
@@ -173,7 +175,7 @@ Il dépend du type de transport, de la distance et des conditions d'accès : voi
       {
         question: "Ces transports remplacent-ils le SAMU ?",
         answer:
-          "Non. En cas d'urgence vitale, appelez le 141 (SAMU) ou le 15 (Protection civile). Ces transports concernent des patients dont l'état est stable.",
+          "Non. En cas d'urgence vitale, appelez le 141 (SAMU) ou le 15 (Protection civile). Pour les autres urgences, notre ambulance part à toute heure, de jour comme de nuit.",
       },
     ],
     links: [

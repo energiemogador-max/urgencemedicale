@@ -58,7 +58,7 @@ export function ServiceCityPage({
       />
       <PageHero
         locale={locale}
-        title={t.inCity(service.name, "").trim()}
+        title={t.meta.serviceCityHero[service.slug] ?? t.inCity(service.name, "").trim()}
         accent={city.name}
         lead={serviceCity.intro}
         phoneDisplay={content.business.phoneDisplay}

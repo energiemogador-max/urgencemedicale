@@ -270,9 +270,10 @@ export function serviceMetadata(serviceSlug: ServiceSlug, locale: Locale = "fr")
   const service = a.getServiceBySlug(serviceSlug);
   if (!service) return {};
   const spokes = a.getCitiesForService(service.slug).map((sc) => sc.citySlug);
+  const t = dict(locale);
   return pageMetadata({
-    title: withCityScope(service.name, locale, spokes),
-    description: service.intro,
+    title: t.meta.serviceTitle[service.slug] ?? withCityScope(service.name, locale, spokes),
+    description: t.meta.serviceDescription[service.slug] ?? service.intro,
     path: paths.service(service.slug),
     locale,
   });
@@ -313,7 +314,7 @@ export function serviceCityMetadata(serviceSlug: ServiceSlug, citySlug: string, 
   const t = dict(locale);
   const snippet = t.meta.serviceCityDescription[service.slug];
   return pageMetadata({
-    title: t.meta.serviceCity(service.name, city.name),
+    title: t.meta.serviceCityTitle[service.slug]?.(city.name) ?? t.meta.serviceCity(service.name, city.name),
     description: snippet ? snippet(city.name) : sc.intro,
     path: paths.serviceCity(service.slug, city.slug),
     locale,

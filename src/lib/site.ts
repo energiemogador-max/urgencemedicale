@@ -38,4 +38,4 @@ export const SITE_NAME = "Urgence Médicale";
  * by hand when an edit changes what the pages say; the pharmacy page and the
  * guides carry their own dates (see app/sitemap.ts).
  */
-export const CONTENT_UPDATED = "2026-11-12";
+export const CONTENT_UPDATED = "2026-12-01";

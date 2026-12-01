@@ -223,6 +223,20 @@ export interface Dict {
     >;
     serviceCityDescription: Partial<Record<ServiceSlug, (city: string) => string>>;
     /**
+     * Ambulance pages, worded the way people look for one: urgently. The
+     * operator confirmed on 2026-12-01 that the ambulance takes urgent calls
+     * 24/7, at short notice. The pages had presented it as booked transport
+     * only, while "ambulance urgence" alone drew 422 impressions at position
+     * 11 (Search Console, Sept–Nov 2026). No delay is promised: it is given on
+     * the phone. A slug with no entry uses the service name and intro.
+     */
+    serviceTitle: Partial<Record<ServiceSlug, string>>;
+    serviceHero: Partial<Record<ServiceSlug, string>>;
+    serviceDescription: Partial<Record<ServiceSlug, string>>;
+    serviceCityTitle: Partial<Record<ServiceSlug, (city: string) => string>>;
+    /** The words before the city in the spoke's H1: "Ambulance 24h/24 et en urgence à" + "Casablanca". */
+    serviceCityHero: Partial<Record<ServiceSlug, string>>;
+    /**
      * Snippets for the national situation pages whose intro makes a poor one.
      * "Certificat médical" is the site's first page for clicks, and its intro
      * opens on a definition ("Un certificat médical s'obtient auprès d'un
@@ -427,10 +441,18 @@ const fr: Dict = {
     },
     serviceCityDescription: {
       ambulance: (c) =>
-        `Ambulance à ${c} : transport sanitaire d'un patient assis ou allongé, vers ou depuis un établissement de santé. Tarif annoncé avant le départ.`,
+        `Ambulance à ${c} 24h/24, y compris en urgence : patient assis ou allongé, vers l'hôpital ou à domicile. Délai et tarif annoncés au téléphone.`,
       "soins-infirmiers-a-domicile": (c) =>
         `Infirmier à domicile à ${c} : un infirmier vient chez vous pour les injections, perfusions et pansements prescrits. Tarif annoncé à l'avance.`,
     },
+    serviceTitle: { ambulance: "Ambulance privée en urgence 24h/24" },
+    serviceHero: { ambulance: "Ambulance privée 24h/24, y compris en urgence" },
+    serviceDescription: {
+      ambulance:
+        "Ambulance privée 24h/24, y compris en urgence : patient assis ou allongé, vers l'hôpital ou entre deux cliniques. Délai et tarif annoncés au téléphone.",
+    },
+    serviceCityTitle: { ambulance: (c) => `Ambulance en urgence à ${c}, 24h/24` },
+    serviceCityHero: { ambulance: "Ambulance 24h/24 et en urgence à" },
     /*
      * "Généraliste", because that is the word people use: Search Console
      * (3 months to 2026-10-04) shows "generaliste ain chock", "generaliste
@@ -631,10 +653,18 @@ const en: Dict = {
     },
     serviceCityDescription: {
       ambulance: (c) =>
-        `Ambulance in ${c}: medical transport for a patient sitting or lying down, to or from a health facility. Fee quoted before departure.`,
+        `Ambulance in ${c} 24/7, urgent calls included: patient sitting or lying down, to hospital or home. Waiting time and fee given by phone.`,
       "soins-infirmiers-a-domicile": (c) =>
         `Home nurse in ${c}: a nurse comes to your home for prescribed injections, infusions and dressings. Fee quoted in advance.`,
     },
+    serviceTitle: { ambulance: "Private ambulance, 24/7 and at short notice" },
+    serviceHero: { ambulance: "Private ambulance, 24/7, urgent calls included" },
+    serviceDescription: {
+      ambulance:
+        "Private ambulance 24/7, urgent calls included: patient sitting or lying down, to hospital or between clinics. Waiting time and fee given by phone.",
+    },
+    serviceCityTitle: { ambulance: (c) => `Ambulance in ${c}, 24/7 and at short notice` },
+    serviceCityHero: { ambulance: "24/7 ambulance, urgent calls included, in" },
     situationDescription: {
       "certificat-medical": (r, p) =>
         `Medical certificate at home in Casablanca (work, sport, school, insurance): a doctor comes to examine you within ${r} min, 24/7, from ${p}.`,
@@ -820,10 +850,18 @@ const ar: Dict = {
     },
     serviceCityDescription: {
       ambulance: (c) =>
-        `سيارة إسعاف في ${c}: نقل صحي لمريض جالس أو ممدد، من مؤسسة صحية أو إليها. ونعلن السعر قبل الانطلاق.`,
+        `سيارة إسعاف في ${c} على مدار الساعة، حتى في الحالات المستعجلة: مريض جالس أو ممدد، نحو المستشفى أو المنزل. تُعلن لك المدة والسعر عبر الهاتف.`,
       "soins-infirmiers-a-domicile": (c) =>
         `ممرض في المنزل في ${c}: يأتي ممرض إلى منزلك للحقن والمحاليل الوريدية والضمادات الموصوفة. ونعلن السعر مسبقًا.`,
     },
+    serviceTitle: { ambulance: "إسعاف خاص على مدار الساعة، حتى في الحالات المستعجلة" },
+    serviceHero: { ambulance: "إسعاف خاص على مدار الساعة، حتى في الحالات المستعجلة" },
+    serviceDescription: {
+      ambulance:
+        "إسعاف خاص على مدار الساعة، حتى في الحالات المستعجلة وفي الليل: مريض جالس أو ممدد، نحو المستشفى أو بين مصحتين. تُعلن لك المدة والسعر عبر الهاتف.",
+    },
+    serviceCityTitle: { ambulance: (c) => `إسعاف مستعجل في ${c} على مدار الساعة` },
+    serviceCityHero: { ambulance: "إسعاف على مدار الساعة وفي الحالات المستعجلة في" },
     situationDescription: {
       "certificat-medical": (r, p) =>
         `شهادة طبية في المنزل بالدار البيضاء (العمل، الرياضة، المدرسة، التأمين): يأتي طبيب لفحصك خلال ${r} دقيقة، 24/7، ابتداءً من ${p}.`,

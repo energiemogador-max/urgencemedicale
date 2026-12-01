@@ -14,11 +14,17 @@ export const SERVICE_CITY_DRAFTS: Partial<Record<string, { intro: string; body: 
    * position 62, because the only ambulance page on the site named no city at
    * all. Two spokes, for the two cities that already carry spokes; no quartier
    * split, which would be thin.
+   *
+   * 2026-12-01: the operator confirmed the ambulance takes urgent calls 24/7,
+   * at short notice. The intros and closing paragraphs said "booked transport,
+   * not an emergency service"; they now say it leaves at any hour, with no
+   * delay promised (it is given on the phone). A life-threatening emergency
+   * still goes to 141/15 first: nothing confirms resuscitation equipment.
    */
   "ambulance:casablanca": {
     intro:
-      "Un transport sanitaire par la route à Casablanca, vers ou depuis un établissement de santé, avec un véhicule adapté à l'état du patient. Le tarif dépend du trajet et du type de transport, et vous est annoncé avant le départ.",
-    body: `Le transport sanitaire répond à un besoin précis : déplacer une personne qui ne peut pas prendre un véhicule ordinaire. Une sortie d'hospitalisation avec un patient qui ne tient pas assis, un transfert entre deux établissements pour un examen, une admission programmée, un retour à domicile après une intervention — ce sont des trajets où la position allongée, la présence d'un accompagnant formé et un véhicule équipé changent tout.
+      "Une ambulance à Casablanca 24h/24, y compris en urgence et la nuit, vers ou depuis un établissement de santé, avec un véhicule adapté à l'état du patient. Le délai et le tarif vous sont annoncés au téléphone, avant le départ.",
+    body: `Le transport sanitaire répond à un besoin précis : déplacer une personne qui ne peut pas prendre un véhicule ordinaire. Un patient à conduire aux urgences en pleine nuit, une sortie d'hospitalisation avec un patient qui ne tient pas assis, un transfert entre deux établissements pour un examen, une admission programmée, un retour à domicile après une intervention — ce sont des trajets où la position allongée, la présence d'un accompagnant formé et un véhicule équipé changent tout.
 
 Casablanca pose ses propres contraintes. L'agglomération s'étend sur des dizaines de kilomètres et un trajet entre Ain Sebaâ et Sidi Maarouf n'a rien à voir, en durée, avec la même distance ailleurs. Aux heures de pointe, l'itinéraire compte autant que la distance, et c'est pourquoi la destination exacte est demandée dès l'appel plutôt qu'au moment du départ.
 
@@ -26,12 +32,12 @@ L'accès au domicile est l'autre variable. Beaucoup d'immeubles du centre et des
 
 Les informations utiles au moment de l'appel sont toujours les mêmes : l'adresse complète avec l'étage, l'établissement de destination, si le patient peut se tenir assis, s'il est sous oxygène ou porteur d'une perfusion, et un numéro joignable.
 
-Ce service ne remplace pas les secours. Devant une détresse vitale — douleur thoracique, difficulté à respirer, perte de connaissance, saignement important, suites d'un accident — il faut appeler directement les secours, qui disposent des moyens de réanimation et de la priorité de circulation.`,
+En urgence, l'ambulance part à toute heure, de jour comme de nuit. Une seule situation demande d'appeler d'abord les secours : la détresse vitale — douleur thoracique, difficulté à respirer, perte de connaissance, saignement important, suites d'un accident grave. Appelez alors immédiatement le 141 (SAMU) ou le 15 (Protection civile), qui disposent des moyens de réanimation et de la priorité de circulation.`,
   },
   "ambulance:rabat": {
     intro:
-      "Un transport sanitaire par la route à Rabat, entre le domicile et un établissement de santé ou entre deux établissements. Le tarif dépend du trajet et du type de transport, et il est communiqué avant le départ.",
-    body: `À Rabat, les transports sanitaires relèvent souvent de situations programmées plutôt que d'urgences : une admission prévue, un examen dans un autre établissement, un retour à domicile après une hospitalisation, le transfert d'un patient âgé vers une structure de suivi. Ce sont des trajets qui se préparent, et qui gagnent à être organisés à l'avance plutôt que le matin même.
+      "Une ambulance à Rabat 24h/24, y compris en urgence, entre le domicile et un établissement de santé ou entre deux établissements. Le délai et le tarif sont communiqués au téléphone, avant le départ.",
+    body: `À Rabat, les transports sanitaires relèvent souvent de situations programmées : une admission prévue, un examen dans un autre établissement, un retour à domicile après une hospitalisation, le transfert d'un patient âgé vers une structure de suivi. Ce sont des trajets qui se préparent, et qui gagnent à être organisés à l'avance plutôt que le matin même. Les transports urgents, eux, sont assurés à toute heure, de jour comme de nuit.
 
 La géographie de l'agglomération a une conséquence pratique. Rabat et Salé forment un même bassin de vie mais restent séparées par le Bouregreg, et le nombre de franchissements est limité : un trajet court à vol d'oiseau peut demander un large détour selon l'heure. Pour un patient fatigué ou douloureux, cette différence n'est pas théorique, et elle est prise en compte dans le délai annoncé.
 
@@ -39,7 +45,7 @@ Les quartiers résidentiels — Agdal, Souissi, Hassan, Yacoub El Mansour — pr
 
 Les transferts entre Rabat et Casablanca sont fréquents, notamment vers des structures spécialisées de la capitale économique. Ce trajet interurbain relève du même service et se prépare de la même façon : destination exacte, état du patient, matériel éventuellement nécessaire pendant le trajet.
 
-Ce service ne remplace pas les secours. En cas de détresse vitale, il faut les appeler directement plutôt que d'attendre un transport programmé.`,
+En urgence, l'ambulance part à toute heure. Devant une détresse vitale, en revanche, appelez immédiatement le 141 (SAMU) ou le 15 (Protection civile), qui disposent des moyens de réanimation.`,
   },
   "soins-infirmiers-a-domicile:casablanca": {
     intro:
@@ -128,7 +134,7 @@ Pour les patients qui rentrent d'une hospitalisation, le compte-rendu de sortie 
    */
   "ambulance:dar-bouazza": {
     intro:
-      "Un transport sanitaire par la route depuis ou vers Dar Bouazza, pour un patient qui ne peut pas utiliser un véhicule ordinaire : sortie d'hospitalisation, examen programmé, transfert entre deux établissements. Le tarif dépend du trajet et du type de transport, et il vous est annoncé avant le départ.",
+      "Une ambulance 24h/24 depuis ou vers Dar Bouazza, y compris en urgence, pour un patient qui ne peut pas utiliser un véhicule ordinaire : urgences, sortie d'hospitalisation, examen programmé, transfert entre deux établissements. Le délai et le tarif vous sont annoncés au téléphone, avant le départ.",
     body: `Dar Bouazza a une géographie qui compte pour un transport sanitaire. La commune ne s'organise pas autour d'un centre unique : elle s'étire le long de la route côtière qui relie Casablanca à El Jadida, en une succession de résidences, de villas et de lotissements. Deux adresses qui portent le même nom de secteur peuvent donc être séparées par une distance importante, et c'est pourquoi on vous demande au téléphone non seulement l'adresse, mais le point précis où quitter la route principale.
 
 Le sens du trajet et l'heure changent réellement la durée. La route côtière se charge l'été aux heures de sortie de plage, alors qu'elle reste fluide le reste de l'année. Pour un rendez-vous à heure fixe ou une admission programmée, réserver à l'avance permet de caler le départ en conséquence plutôt que de découvrir le trafic en route.
@@ -137,11 +143,11 @@ Le dernier kilomètre est souvent la vraie difficulté. Beaucoup de résidences 
 
 Au moment de l'appel, préparez l'adresse avec le nom de la résidence, l'établissement de destination, l'état de la personne — peut-elle se tenir assise, est-elle sous oxygène ou porteuse d'une perfusion — et un numéro joignable. Gardez aussi à portée de main le courrier qui motive le déplacement et les comptes-rendus récents : l'établissement d'accueil les demandera.
 
-Ce service ne remplace pas les secours. Devant une détresse vitale, un accident ou une perte de connaissance, appelez directement les services d'urgence, qui disposent des moyens de réanimation et de la priorité de circulation.`,
+En urgence, l'ambulance part à toute heure, de jour comme de nuit. Devant une détresse vitale, un accident grave ou une perte de connaissance, en revanche, appelez immédiatement le 141 (SAMU) ou le 15 (Protection civile), qui disposent des moyens de réanimation et de la priorité de circulation.`,
   },
   "ambulance:bouskoura": {
     intro:
-      "Un transport sanitaire par la route depuis ou vers Bouskoura, au sud de Casablanca, pour un patient qui doit être transporté allongé ou accompagné : sortie d'hospitalisation, examen, transfert entre établissements. Le tarif dépend du trajet et du type de transport, et il vous est annoncé avant le départ.",
+      "Une ambulance 24h/24 depuis ou vers Bouskoura, au sud de Casablanca, y compris en urgence, pour un patient qui doit être transporté allongé ou accompagné : urgences, sortie d'hospitalisation, examen, transfert entre établissements. Le délai et le tarif vous sont annoncés au téléphone, avant le départ.",
     body: `Bouskoura s'est construite en quelques décennies comme une extension résidentielle de Casablanca, et la commune est traversée par plusieurs itinéraires, entre Casablanca et l'axe de Nouaceur. Cette position laisse de la marge pour éviter un axe chargé, à condition de connaître la destination exacte dès l'appel.
 
 Le facteur de temps propre à Bouskoura est la proximité de l'aéroport Mohammed V. Les routes qui relient l'aéroport à Casablanca portent un trafic particulier, plus dense tôt le matin et en fin de journée. Pour un examen programmé ou une admission à heure fixe, c'est la raison la plus concrète de réserver à l'avance : l'heure de départ se décide en fonction de ce trafic, pas seulement de la distance.
@@ -150,11 +156,11 @@ L'accès au domicile dépend beaucoup du secteur. À la Ville Verte, les avenues
 
 Pour que le transport soit organisé correctement du premier coup, donnez au téléphone le nom exact de la résidence, le numéro de bâtiment ou de villa, l'étage et la présence d'un ascenseur, l'établissement de destination, et l'état de la personne : si elle peut tenir assise, si elle est sous oxygène ou porteuse d'une perfusion. Quand la résidence a un gardien, prévenez-le de l'arrivée du véhicule : c'est souvent la minute gagnée à la barrière qui compte le plus.
 
-Ce service ne remplace pas les secours. Devant une détresse vitale, appelez directement les services d'urgence, qui disposent des moyens de réanimation et de la priorité de circulation.`,
+En urgence, l'ambulance part à toute heure, de jour comme de nuit. Devant une détresse vitale, en revanche, appelez immédiatement le 141 (SAMU) ou le 15 (Protection civile), qui disposent des moyens de réanimation et de la priorité de circulation.`,
   },
   "ambulance:mohammedia": {
     intro:
-      "Un transport sanitaire par la route depuis ou vers Mohammedia, entre le domicile et un établissement de santé ou entre deux établissements, pour un patient qui ne peut pas utiliser un véhicule ordinaire. Le tarif dépend du trajet et du type de transport, et il vous est annoncé avant le départ.",
+      "Une ambulance 24h/24 depuis ou vers Mohammedia, y compris en urgence, entre le domicile et un établissement de santé ou entre deux établissements, pour un patient qui ne peut pas utiliser un véhicule ordinaire. Le délai et le tarif vous sont annoncés au téléphone, avant le départ.",
     body: `Mohammedia a une position particulière pour un transport sanitaire : la ville est sur la côte, entre Casablanca et Rabat. Selon l'établissement concerné, le trajet reste à l'intérieur de Mohammedia ou se fait vers l'une des deux agglomérations voisines. C'est pourquoi la destination exacte est demandée dès l'appel : elle détermine l'itinéraire, la durée et le tarif.
 
 À l'intérieur de la ville, la circulation reste en général plus fluide qu'à Casablanca, et les quartiers résidentiels sont pour la plupart d'accès direct. Le week-end et l'été, la plage et la marina attirent du monde et densifient ponctuellement les abords du front de mer, ce dont on tient compte pour un départ à heure fixe.
@@ -163,7 +169,7 @@ L'accès au logement est ce qui varie le plus d'un quartier à l'autre. Au centr
 
 Au téléphone, indiquez l'adresse avec un repère — le nom de l'ensemble, un commerce proche, la couleur du portail —, l'étage et la présence ou non d'un ascenseur, l'établissement de destination, l'état de la personne et, s'il y a lieu, l'oxygène ou la perfusion en cours. Rester joignable pendant l'approche fait souvent gagner plus de temps qu'une adresse détaillée.
 
-Ce service ne remplace pas les secours. Devant une détresse vitale, appelez directement les services d'urgence, qui disposent des moyens de réanimation et de la priorité de circulation.`,
+En urgence, l'ambulance part à toute heure, de jour comme de nuit. Devant une détresse vitale, en revanche, appelez immédiatement le 141 (SAMU) ou le 15 (Protection civile), qui disposent des moyens de réanimation et de la priorité de circulation.`,
   },
   "soins-infirmiers-a-domicile:dar-bouazza": {
     intro:

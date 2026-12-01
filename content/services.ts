@@ -27,18 +27,24 @@ import type { Service } from "./schema";
  * would misprice a different service.
  */
 const SERVICE_ENTRIES: Service[] = [
+  /*
+   * Ambulance: urgent calls 24/7, at short notice, as confirmed by the
+   * operator on 2026-12-01 (it used to be presented as booked transport
+   * only). No delay is promised: it is given on the phone. A life-threatening
+   * emergency still goes to 141/15 first, as everywhere on the site.
+   */
   {
     slug: "ambulance",
     name: "Ambulance et transport médicalisé",
     shortDescription: "Service ambulancier et transport sanitaire par la route, vers ou depuis un établissement de santé.",
     geoMultiplied: false,
     intro:
-      "Une ambulance transporte par la route une personne dont l'état ne permet pas un véhicule ordinaire. Elle est utilisée vers un hôpital ou une clinique, entre deux établissements, ou pour un retour au domicile ; la demande se fait par téléphone.",
-    body: `On cherche un service ambulancier dans deux situations très différentes, et il vaut mieux les distinguer tout de suite.
+      "Une ambulance 24h/24 et 7j/7, y compris en urgence et la nuit, pour une personne dont l'état ne permet pas un véhicule ordinaire : vers les urgences d'un hôpital ou d'une clinique, entre deux établissements, ou pour un retour au domicile. La demande se fait par téléphone, et le délai vous est annoncé avant le départ.",
+    body: `Notre ambulance roule 24h/24 et 7j/7, y compris en urgence : de jour comme de nuit, le week-end et les jours fériés, un appel suffit pour qu'un véhicule parte, et le délai vous est annoncé au téléphone selon l'heure et la destination.
 
-La première est l'urgence vitale : quelqu'un ne respire plus normalement, a perdu connaissance, saigne abondamment, ou vient d'avoir un accident. Dans ce cas, ce ne sont pas ces pages qu'il faut lire : il faut contacter immédiatement les services d'urgence, qui disposent des moyens de réanimation et de la priorité de circulation nécessaires. Aucun transport programmé ne remplace cela, et perdre cinq minutes à chercher un numéro privé est exactement ce qu'il ne faut pas faire.
+Elle transporte une personne qui ne peut pas prendre un véhicule ordinaire, que le trajet soit pressant ou prévu : un patient à conduire aux urgences d'un hôpital ou d'une clinique, une personne âgée qui a chuté et ne peut plus se relever, un transfert urgent entre deux établissements, mais aussi un examen à heure fixe, un retour au domicile après une hospitalisation, ou le transfert vers une clinique qui dispose d'un plateau technique dont la première ne dispose pas. Le trajet se fait par la route, à l'intérieur du territoire marocain.
 
-La seconde est le transport d'un patient dont l'état est connu et stable, mais qui ne peut pas se déplacer normalement : une personne âgée qui doit se rendre à un examen, un patient qui rentre chez lui après une hospitalisation, un transfert d'une clinique vers une autre pour un plateau technique dont elle ne dispose pas. C'est ce que couvre ce service. Le trajet se fait par la route, à l'intérieur du territoire marocain.
+Une seule situation demande d'appeler d'abord les secours publics : l'urgence vitale. Si quelqu'un ne respire plus normalement, a perdu connaissance, saigne abondamment ou vient d'avoir un accident grave, appelez immédiatement le 141 (SAMU) ou le 15 (Protection civile) : leurs équipes disposent des moyens de réanimation et de la priorité de circulation nécessaires.
 
 Au moment de l'appel, on vous demande l'adresse ou l'établissement de départ, la destination exacte, l'état général de la personne, si elle peut marcher ou tenir assise, et les conditions d'accès aux deux extrémités. Ce dernier point compte plus qu'on ne le croit : un étage sans ascenseur, un escalier étroit, une rue où un véhicule ne peut pas s'arrêter changent complètement l'organisation du transport, et il vaut mieux le savoir avant de partir.
 
@@ -46,7 +52,7 @@ Préparez les documents avant l'arrivée du véhicule : le courrier ou la convoc
 
 Un proche peut en général accompagner la personne transportée. C'est souvent souhaitable, en particulier pour quelqu'un d'âgé, désorienté ou anxieux à l'idée du déplacement — signalez-le en réservant plutôt qu'au moment du départ, pour que la place soit prévue.
 
-Pour un transport programmé — un examen à heure fixe, une sortie d'hospitalisation annoncée — réservez à l'avance : cela permet de caler le départ sur l'heure de rendez-vous et sur la circulation, qui reste un facteur réel à Casablanca comme sur les axes entre les grandes villes. Un transport non programmé reste possible, et le délai vous est annoncé au téléphone selon l'heure et la destination. Le tarif dépend de la distance et des conditions du transport ; il vous est communiqué avant le départ.
+Pour un transport programmé — un examen à heure fixe, une sortie d'hospitalisation annoncée — réservez à l'avance : cela permet de caler le départ sur l'heure de rendez-vous et sur la circulation, qui reste un facteur réel à Casablanca comme sur les axes entre les grandes villes. En urgence, appelez directement, à toute heure : le délai vous est annoncé au téléphone selon l'heure et la destination. Le tarif dépend de la distance et des conditions du transport ; il vous est communiqué avant le départ.
 
 **Combien coûte une ambulance privée ?**
 

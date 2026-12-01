@@ -7,12 +7,12 @@ export const services: TranslationPart = {
       name: "Ambulance and medical transport",
       shortDescription: "Ambulance service and road medical transport, to or from a health facility.",
       intro:
-        "An ambulance carries someone by road whose condition does not allow an ordinary vehicle — to a hospital or clinic, between two facilities, or home again. Requests are made by phone.",
-      body: `People look for an ambulance service in two very different situations, and it is worth separating them straight away.
+        "A 24/7 ambulance, urgent calls and nights included, for someone whose condition does not allow an ordinary vehicle — to a hospital or clinic emergency department, between two facilities, or home again. Requests are made by phone, and the waiting time is given before departure.",
+      body: `Our ambulance runs 24/7, urgent calls included: day or night, at weekends and on public holidays, one call is enough for a vehicle to leave, and the waiting time is given on the phone according to the hour and the destination.
 
-The first is a life-threatening emergency: someone is no longer breathing normally, has lost consciousness, is bleeding heavily, or has just had an accident. In that case these pages are not what you should be reading: contact the emergency services immediately, as they have the resuscitation equipment and the priority on the road that are needed. No scheduled transport replaces that, and losing five minutes looking for a private number is exactly what not to do.
+It carries someone who cannot travel in an ordinary vehicle, whether the journey is pressing or planned: a patient who has to get to a hospital or clinic emergency department, an older person who has fallen and cannot get up, an urgent transfer between two facilities, but also a test at a set time, a return home after a hospital stay, or a transfer to a clinic with equipment the first one does not have. The journey is by road, within Morocco.
 
-The second is transporting a patient whose condition is known and stable, but who cannot travel normally: an older person who has to get to a test, a patient going home after a hospital stay, a transfer from one clinic to another for equipment the first does not have. That is what this service covers. The journey is by road, within Morocco.
+Only one situation calls for the public emergency services first: a life-threatening emergency. If someone is no longer breathing normally, has lost consciousness, is bleeding heavily or has just had a serious accident, call 141 (SAMU) or 15 (Civil Protection) straight away: their teams have the resuscitation equipment and the priority on the road that are needed.
 
 When you call, you are asked for the address or facility you are leaving from, the exact destination, the person's general condition, whether they can walk or sit up, and the access conditions at both ends. That last point matters more than people think: a floor with no lift, a narrow staircase, a street where a vehicle cannot stop change how the transport is organised entirely, and it is better to know beforehand.
 
@@ -20,7 +20,7 @@ Have the documents ready before the vehicle arrives: the letter or appointment n
 
 A relative can usually travel with the person. That is often a good idea, particularly for someone elderly, disoriented or anxious about the journey — say so when booking rather than at the moment of departure, so that the seat is planned for.
 
-For scheduled transport — a test at a set time, a discharge from hospital that is already arranged — book in advance: that allows the departure to be set around the appointment time and the traffic, which is a real factor in Casablanca as it is on the roads between the main cities. Unscheduled transport is still possible, and the waiting time is given on the phone according to the hour and the destination. The fee depends on the distance and the conditions of the journey; it is given before departure.
+For scheduled transport — a test at a set time, a discharge from hospital that is already arranged — book in advance: that allows the departure to be set around the appointment time and the traffic, which is a real factor in Casablanca as it is on the roads between the main cities. In an emergency, call directly, at any hour: the waiting time is given on the phone according to the hour and the destination. The fee depends on the distance and the conditions of the journey; it is given before departure.
 
 **How much does a private ambulance cost?**
 
