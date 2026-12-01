@@ -557,31 +557,59 @@ async function main() {
   }
 
   /**
-   * Garde-fou : si les sources tombent, sont bloquées ou changent de balisage,
-   * la collecte rend une liste vide ou minuscule. Écraser le jeu de données
-   * avec ça viderait la page en silence. On refuse, on sort en erreur pour que
-   * la tâche planifiée échoue visiblement, et le site continue de servir le
-   * dernier relevé valide — daté, donc signalé comme tel au lecteur.
+   * Garde-fous.
+   *
+   * Moins de MIN_PUBLISH officines confirmées : la collecte a échoué (sources
+   * bloquées, balisage changé). Rien n'est écrit, la tâche échoue visiblement,
+   * et le site garde le dernier relevé, signalé au lecteur s'il n'est pas du
+   * jour.
+   *
+   * Au-dessus, la liste est publiée, même courte : la page la présente alors
+   * comme partielle. Le seuil était de 20 jusqu'au 2026-12-01. Quand une
+   * source refusait les serveurs de GitHub, ou quand deux sources n'étaient
+   * pas encore passées à la même journée (le 1er décembre à 8h, aidoctor.ma
+   * affichait encore la garde de nuit du 30 et telecontact.ma celle du 1er),
+   * rien n'était publié : la page a gardé deux jours la liste du 29, dont la
+   * plupart des officines n'étaient plus de garde. Huit pharmacies confirmées
+   * pour le jour valent mieux que trente-trois d'avant-hier.
+   *
+   * Une liste du jour n'est jamais remplacée par une liste du même jour qui en
+   * confirme moins : une source bloquée l'après-midi ne doit pas amputer la
+   * liste plus complète publiée le matin.
    */
-  const publishable = Object.values(result).reduce(
-    (n, c) => n + c.entries.filter((e) => e.confirmed).length,
-    0,
-  );
-  const FLOOR = 20;
-  if (publishable < FLOOR && !args.includes("--force")) {
-    annotate("error", `${publishable} officine(s) confirmée(s) par deux sources, seuil ${FLOOR} : liste non mise à jour.`);
+  const MIN_PUBLISH = 5;
+  const confirmedIn = (c: { entries: MergedEntry[] }) => c.entries.filter((e) => e.confirmed).length;
+  const publishable = Object.values(result).reduce((n, c) => n + confirmedIn(c), 0);
+  if (publishable < MIN_PUBLISH && !args.includes("--force")) {
+    annotate("error", `${publishable} officine(s) confirmée(s) par deux sources, minimum ${MIN_PUBLISH} : liste non mise à jour.`);
     console.error(
       `
-ÉCHEC : ${publishable} officine(s) publiable(s), seuil ${FLOOR}. ` +
+ÉCHEC : ${publishable} officine(s) publiable(s), minimum ${MIN_PUBLISH}. ` +
         `Le jeu de données n'est PAS réécrit. Les sources sont probablement ` +
         `indisponibles ou ont changé de balisage.`,
     );
     process.exit(1);
   }
 
+  const { existsSync, readFileSync, writeFileSync } = await import("node:fs");
+  if (outPath && existsSync(outPath)) {
+    const previous = JSON.parse(readFileSync(outPath, "utf8")) as typeof result;
+    for (const city of cities) {
+      const before = previous[city];
+      const now = result[city];
+      if (before && now && before.forDate === today && confirmedIn(before) > confirmedIn(now)) {
+        console.log(
+          `  ${city} : la liste du jour déjà publiée confirme ${confirmedIn(before)} officines, celle-ci ${confirmedIn(now)} : conservée.`,
+        );
+        result[city] = before;
+      }
+    }
+  }
+  const kept = Object.values(result).reduce((n, c) => n + confirmedIn(c), 0);
+  if (kept < 20) annotate("warning", `${kept} officine(s) confirmée(s) seulement : liste publiée comme partielle.`);
+
   const json = JSON.stringify(result, null, 2);
   if (outPath) {
-    const { writeFileSync } = await import("node:fs");
     writeFileSync(outPath, json, "utf8");
     console.log(`écrit -> ${outPath}`);
   } else {

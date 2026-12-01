@@ -57,6 +57,8 @@ interface Text {
   metaTitle: (n: number) => string;
   metaDescription: (n: number) => string;
   lead: (date: string, n: number) => string;
+  /** Shown when fewer than PARTIAL_BELOW pharmacies could be confirmed by two sources. */
+  partial: (n: number) => string;
   openAll: string;
   openDay: string;
   openNight: string;
@@ -80,14 +82,25 @@ interface Text {
   faq: { q: string; a: string }[];
 }
 
+/**
+ * A normal day has 30 to 40 pharmacies on duty in Casablanca. Below 20, the
+ * collection could not confirm them all (a source refused the collector, or
+ * two sources were not yet on the same day), and the page says the list is
+ * partial rather than let it read as complete. scripts/scrape-pharmacies.ts
+ * publishes from 5 confirmed pharmacies.
+ */
+const PARTIAL_BELOW = 20;
+
 const TEXT: Record<Locale, Text> = {
   fr: {
     title: "Pharmacie de garde à Casablanca",
-    metaTitle: (n) => `Pharmacie de garde Casablanca aujourd'hui : ${n} officines`,
+    metaTitle: (n) => (n >= PARTIAL_BELOW ? `Pharmacie de garde Casablanca aujourd'hui : ${n} officines` : "Pharmacie de garde Casablanca aujourd'hui"),
     metaDescription: (n) =>
       `Les ${n} pharmacies de garde à Casablanca aujourd'hui, avec adresse et téléphone. Liste recoupée sur plusieurs sources, mise à jour plusieurs fois par jour.`,
     lead: (date, n) =>
       `${n} officines de garde relevées à Casablanca pour le ${date}. Chaque fiche a été recoupée sur plusieurs sources publiques avant d'être publiée ici.`,
+    partial: (n) =>
+      `Liste partielle : aujourd'hui, ${n} officines seulement ont pu être confirmées par deux sources. D'autres pharmacies peuvent être de garde près de chez vous : appelez avant de vous déplacer.`,
     openAll: "24h/24",
     openDay: "Garde de jour",
     openNight: "Garde de nuit",
@@ -138,11 +151,13 @@ const TEXT: Record<Locale, Text> = {
   },
   en: {
     title: "On-call pharmacy in Casablanca",
-    metaTitle: (n) => `Open pharmacies in Casablanca today: ${n} on duty`,
+    metaTitle: (n) => (n >= PARTIAL_BELOW ? `Open pharmacies in Casablanca today: ${n} on duty` : "Open pharmacies in Casablanca today"),
     metaDescription: (n) =>
       `The ${n} on-duty pharmacies in Casablanca today, with address and phone. Cross-checked across several sources, updated several times a day.`,
     lead: (date, n) =>
       `${n} on-call pharmacies recorded in Casablanca for ${date}. Every entry was cross-checked against several public sources before being published here.`,
+    partial: (n) =>
+      `Partial list: today, only ${n} pharmacies could be confirmed by two sources. Other pharmacies may be on duty near you: call before you travel.`,
     openAll: "24h",
     openDay: "Daytime duty",
     openNight: "Night duty",
@@ -193,11 +208,13 @@ const TEXT: Record<Locale, Text> = {
   },
   ar: {
     title: "صيدلية الحراسة بالدار البيضاء",
-    metaTitle: (n) => `صيدلية الحراسة بالدار البيضاء اليوم: ${n} صيدلية`,
+    metaTitle: (n) => (n >= PARTIAL_BELOW ? `صيدلية الحراسة بالدار البيضاء اليوم: ${n} صيدلية` : "صيدلية الحراسة بالدار البيضاء اليوم"),
     metaDescription: (n) =>
       `${n} صيدلية حراسة بالدار البيضاء اليوم، مع العنوان والهاتف. لائحة مدققة من عدة مصادر وتُحدَّث عدة مرات في اليوم.`,
     lead: (date, n) =>
       `${n} صيدلية حراسة مسجلة بالدار البيضاء ليوم ${date}. وقد جرى التحقق من كل بطاقة عبر عدة مصادر عمومية قبل نشرها هنا.`,
+    partial: (n) =>
+      `لائحة جزئية: اليوم، لم يتسنَّ تأكيد سوى ${n} صيدليات من مصدرين. وقد تكون صيدليات أخرى في الحراسة قرب منزلك: اتصل قبل أن تتنقل.`,
     openAll: "24 ساعة",
     openDay: "حراسة نهارية",
     openNight: "حراسة ليلية",
@@ -366,6 +383,11 @@ export function PharmacieGardePage({ locale = "fr" }: { locale?: Locale }) {
 
       <h1 className="mt-2 text-3xl font-bold text-ink">{t.title}</h1>
       <Lead>{t.lead(dateLabel, entries.length)}</Lead>
+      {entries.length < PARTIAL_BELOW && (
+        <p className="mt-5 rounded-xl border border-border bg-surface-2 px-4 py-3 text-sm font-semibold text-ink">
+          {t.partial(entries.length)}
+        </p>
+      )}
 
       <p
         id="garde-stale"
