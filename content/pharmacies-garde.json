@@ -1,7 +1,7 @@
 {
   "casablanca": {
-    "collectedAt": "2026-12-05T20:51:22.573Z",
-    "forDate": "2026-12-05",
+    "collectedAt": "2026-12-06T03:27:55.574Z",
+    "forDate": "2026-12-06",
     "entries": [
       {
         "name": "Aya Anassi",
@@ -16,22 +16,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
-      },
-      {
-        "name": "MARJANE CALIFORNIE",
-        "address": "CENTRE COMERCIAL MARJANE -ROUTE DE NOUASSEUR",
-        "phone": "+212522211973",
-        "kind": "jour",
-        "district": "Ain Chock",
-        "sources": [
-          {
-            "name": "aidoctor.ma",
-            "date": "2026-12-05"
-          }
-        ],
-        "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Ain Chock",
@@ -44,11 +29,11 @@
         "sources": [
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           }
         ],
         "confirmed": true,
@@ -56,7 +41,7 @@
       },
       {
         "name": "Pharmacie Al Fatiha",
-        "address": "N3 KHALIL 2 - RUE SENHAJA - HAY MOHAMMADI",
+        "address": "3 rue Senhaja (la Villette) khalil II",
         "phone": "+212522630723",
         "kind": "jour",
         "district": "Hay Mohammadi",
@@ -68,12 +53,8 @@
             "date": "2026-12-05"
           },
           {
-            "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-05"
-          },
-          {
             "name": "telecontact.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           }
         ],
         "confirmed": true,
@@ -94,7 +75,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           }
         ],
         "confirmed": true,
@@ -112,7 +93,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Benjdia",
@@ -129,7 +110,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           }
         ],
         "confirmed": true,
@@ -147,7 +128,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Chaoui",
@@ -164,11 +145,11 @@
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           }
         ],
         "confirmed": true,
@@ -189,11 +170,11 @@
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           }
         ],
         "confirmed": true,
@@ -211,7 +192,7 @@
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           }
         ],
         "confirmed": true,
@@ -219,9 +200,10 @@
       },
       {
         "name": "Pharmacie Dawdia",
-        "address": "hay El Wifak 1 rue 13 n°85 Oulfa Casablanca",
+        "address": "hay El Wifak 1, rue 13 n°85",
         "phone": "+212522901424",
-        "kind": "jour",
+        "kind": "24h",
+        "district": "Hay Hassani et el Oulfa",
         "sources": [
           {
             "name": "aidoctor.ma",
@@ -229,7 +211,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie de l'Atlantique",
@@ -244,7 +226,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie du Marché Central",
@@ -261,11 +243,11 @@
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           }
         ],
         "confirmed": true,
@@ -273,7 +255,7 @@
       },
       {
         "name": "Pharmacie Essaada",
-        "address": "2, BD. ALI YATA (EX. BD. FOUM LAHCEN)",
+        "address": "N°2, Avenue Ali Yata -ex Foum Lahsan",
         "phone": "+212522620353",
         "kind": "jour",
         "district": "Hay Mohammadi",
@@ -285,12 +267,8 @@
             "date": "2026-12-05"
           },
           {
-            "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-05"
-          },
-          {
             "name": "telecontact.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           }
         ],
         "confirmed": true,
@@ -308,11 +286,11 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Ghizlane",
-        "address": "120 BIS, BOULEVARD FOUARAT - HAY JAMAL",
+        "address": "120 Bis, bd du Fouarat, hay Jamal",
         "phone": "+212522620050",
         "kind": "jour",
         "district": "Hay Mohammadi",
@@ -324,12 +302,8 @@
             "date": "2026-12-05"
           },
           {
-            "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-05"
-          },
-          {
             "name": "telecontact.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           }
         ],
         "confirmed": true,
@@ -348,7 +322,7 @@
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           }
         ],
         "confirmed": true,
@@ -369,11 +343,11 @@
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           }
         ],
         "confirmed": true,
@@ -390,7 +364,7 @@
         "sources": [
           {
             "name": "telecontact.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           }
         ],
         "confirmed": false,
@@ -398,7 +372,7 @@
       },
       {
         "name": "Pharmacie Jihane",
-        "address": "Rte des Oulad Ziane C.com. Cité Ouled Ziane n°28",
+        "address": "bd Abdelkrim Al Khatib ex Oulad Ziane, C.com. Cité Ouled Ziane n°28",
         "phone": "+212522605515",
         "kind": "24h",
         "district": "Hay Mohammadi",
@@ -410,12 +384,8 @@
             "date": "2026-12-05"
           },
           {
-            "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-05"
-          },
-          {
             "name": "telecontact.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           }
         ],
         "confirmed": true,
@@ -436,11 +406,11 @@
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           }
         ],
         "confirmed": true,
@@ -459,7 +429,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie l'olivier (Ghandi)",
@@ -476,7 +446,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           }
         ],
         "confirmed": true,
@@ -496,8 +466,12 @@
             "date": "2026-12-05"
           },
           {
+            "name": "pharmacieenpermanence.ma",
+            "date": "2026-12-06"
+          },
+          {
             "name": "telecontact.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           }
         ],
         "confirmed": true,
@@ -516,6 +490,25 @@
           }
         ],
         "confirmed": false,
+        "stale": true
+      },
+      {
+        "name": "Pharmacie Marjane Californie",
+        "address": "Route De Bouskoura(c.t.1029)par S.maarouf C.com. Marjane Mag.13",
+        "phone": "+212522211973",
+        "kind": "jour",
+        "district": "Ain Chock",
+        "sources": [
+          {
+            "name": "aidoctor.ma",
+            "date": "2026-12-05"
+          },
+          {
+            "name": "pharmacieenpermanence.ma",
+            "date": "2026-12-06"
+          }
+        ],
+        "confirmed": true,
         "stale": false
       },
       {
@@ -532,8 +525,12 @@
             "date": "2026-12-05"
           },
           {
+            "name": "pharmacieenpermanence.ma",
+            "date": "2026-12-06"
+          },
+          {
             "name": "telecontact.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           }
         ],
         "confirmed": true,
@@ -551,26 +548,30 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Moulay Ismaïl",
-        "address": "286, boulevard Moulay Ismaïl, Quartier Roches Noires",
+        "address": "286, bd Moulay Ismaïl",
         "phone": "+212522404827",
         "kind": "jour",
-        "district": "Belvedere Roches Noires",
+        "district": "Belvédère et Roches Noires",
         "sources": [
           {
             "name": "aidoctor.ma",
             "date": "2026-12-05"
+          },
+          {
+            "name": "pharmacieenpermanence.ma",
+            "date": "2026-12-06"
           }
         ],
-        "confirmed": false,
+        "confirmed": true,
         "stale": false
       },
       {
         "name": "Pharmacie Nagjir",
-        "address": "Lotissement El Mouahidine, lot 334, boulevard de la Grande Ceinture",
+        "address": "lot. El Mouahidine (hay Mohammadi) lot.334 bd la Grande Ceinture Hay Mohammadi",
         "phone": "+212522663643",
         "kind": "jour",
         "district": "Hay Mohammadi",
@@ -583,7 +584,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           }
         ],
         "confirmed": true,
@@ -604,7 +605,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           }
         ],
         "confirmed": true,
@@ -623,7 +624,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Nouvelle",
@@ -636,7 +637,7 @@
         "sources": [
           {
             "name": "telecontact.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           }
         ],
         "confirmed": false,
@@ -657,7 +658,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           }
         ],
         "confirmed": true,
@@ -665,7 +666,7 @@
       },
       {
         "name": "Pharmacie Okba Ibn Nafii",
-        "address": "Hay Adil, rue 5 n 11, Ain Borja",
+        "address": "hay Adil rue 5 n°11 Ain Borja",
         "phone": "+212522636895",
         "kind": "jour",
         "district": "Hay Mohammadi",
@@ -678,7 +679,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           }
         ],
         "confirmed": true,
@@ -699,7 +700,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           }
         ],
         "confirmed": true,
@@ -716,7 +717,7 @@
         "sources": [
           {
             "name": "telecontact.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           }
         ],
         "confirmed": false,
@@ -724,7 +725,7 @@
       },
       {
         "name": "Pharmacie Route de Rabat",
-        "address": "route de Rabat (r.p. 1) résid. Al Manare n°4 El Gantour",
+        "address": "Route de Rabat (rond-point1), Résidence. Al Manare N°4. Bloc B. Bernoussi.",
         "phone": "+212522663278",
         "kind": "24h",
         "district": "Ain Sebaa",
@@ -737,7 +738,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           }
         ],
         "confirmed": true,
@@ -756,7 +757,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Sevam",
@@ -771,7 +772,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Sun Square Almaz",
@@ -785,7 +786,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Wilaya Moulouya",
@@ -802,7 +803,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-05"
+            "date": "2026-12-06"
           }
         ],
         "confirmed": true,
@@ -821,7 +822,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       }
     ]
   }
