@@ -1,7 +1,7 @@
 {
   "casablanca": {
-    "collectedAt": "2026-12-09T05:01:43.932Z",
-    "forDate": "2026-12-09",
+    "collectedAt": "2026-12-10T10:46:07.402Z",
+    "forDate": "2026-12-10",
     "entries": [
       {
         "name": "Pharmacie Ahl Albadr",
@@ -12,7 +12,7 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": false,
@@ -27,7 +27,7 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": false,
@@ -44,11 +44,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -65,11 +65,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -86,11 +86,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -107,11 +107,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -128,15 +128,15 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -153,15 +153,15 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -176,7 +176,7 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": false,
@@ -190,7 +190,7 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": false,
@@ -207,11 +207,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -228,11 +228,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -246,7 +246,7 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": false,
@@ -263,11 +263,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -284,11 +284,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -305,11 +305,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -324,7 +324,7 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": false,
@@ -341,7 +341,7 @@
         "sources": [
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": false,
@@ -358,11 +358,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -379,11 +379,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -397,7 +397,7 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": false,
@@ -412,7 +412,7 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": false,
@@ -429,15 +429,15 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -454,11 +454,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -475,15 +475,15 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -500,15 +500,15 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -525,11 +525,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -546,11 +546,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -567,11 +567,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -588,15 +588,15 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -613,15 +613,15 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -638,11 +638,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -659,11 +659,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -677,7 +677,7 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": false,
@@ -694,15 +694,15 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -717,7 +717,7 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": false,
@@ -734,15 +734,15 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -757,11 +757,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -776,11 +776,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -797,15 +797,15 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -822,11 +822,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -843,11 +843,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -864,11 +864,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -882,7 +882,7 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": false,
@@ -899,11 +899,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -918,7 +918,7 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": false,
@@ -935,11 +935,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -953,7 +953,7 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": false,
@@ -970,11 +970,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
@@ -991,11 +991,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-09"
+            "date": "2026-12-10"
           }
         ],
         "confirmed": true,
