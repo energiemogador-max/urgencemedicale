@@ -1,11 +1,11 @@
 {
   "casablanca": {
-    "collectedAt": "2026-12-18T05:51:47.051Z",
+    "collectedAt": "2026-12-18T13:18:02.312Z",
     "forDate": "2026-12-18",
     "entries": [
       {
         "name": "Pharmacie Abdelmoumen",
-        "address": "116 bd Abdelmoumen",
+        "address": "116 Bd Abdelmoumen Derb Ghalef",
         "phone": "+212522255897",
         "kind": "24h",
         "district": "Ville Bourgogne Maarif",
@@ -13,11 +13,15 @@
         "lon": -7.6259,
         "sources": [
           {
+            "name": "pharmacieenpermanence.ma",
+            "date": "2026-12-18"
+          },
+          {
             "name": "telecontact.ma",
             "date": "2026-12-18"
           }
         ],
-        "confirmed": false,
+        "confirmed": true,
         "stale": false
       },
       {
@@ -97,6 +101,10 @@
             "date": "2026-12-18"
           },
           {
+            "name": "pharmacieenpermanence.ma",
+            "date": "2026-12-18"
+          },
+          {
             "name": "telecontact.ma",
             "date": "2026-12-18"
           }
@@ -139,6 +147,10 @@
             "date": "2026-12-18"
           },
           {
+            "name": "pharmacieenpermanence.ma",
+            "date": "2026-12-18"
+          },
+          {
             "name": "telecontact.ma",
             "date": "2026-12-18"
           }
@@ -163,7 +175,7 @@
       },
       {
         "name": "Pharmacie Annia",
-        "address": "lotiss. Assafa imm. 18 n° 4 A hay El Oulfa",
+        "address": "Pharmacie Annia, Lotiss. Assafa, Imm. 18 N° 4 A Hay El Oulfa",
         "phone": "+212522934633",
         "kind": "24h",
         "district": "Lissasfa",
@@ -172,6 +184,10 @@
         "sources": [
           {
             "name": "aidoctor.ma",
+            "date": "2026-12-18"
+          },
+          {
+            "name": "pharmacieenpermanence.ma",
             "date": "2026-12-18"
           },
           {
@@ -458,6 +474,10 @@
             "date": "2026-12-18"
           },
           {
+            "name": "pharmacieenpermanence.ma",
+            "date": "2026-12-18"
+          },
+          {
             "name": "telecontact.ma",
             "date": "2026-12-18"
           }
@@ -476,6 +496,10 @@
         "sources": [
           {
             "name": "aidoctor.ma",
+            "date": "2026-12-18"
+          },
+          {
+            "name": "pharmacieenpermanence.ma",
             "date": "2026-12-18"
           },
           {
@@ -529,6 +553,10 @@
             "date": "2026-12-18"
           },
           {
+            "name": "pharmacieenpermanence.ma",
+            "date": "2026-12-18"
+          },
+          {
             "name": "telecontact.ma",
             "date": "2026-12-18"
           }
@@ -568,6 +596,10 @@
         "sources": [
           {
             "name": "aidoctor.ma",
+            "date": "2026-12-18"
+          },
+          {
+            "name": "pharmacieenpermanence.ma",
             "date": "2026-12-18"
           },
           {
@@ -630,9 +662,13 @@
           {
             "name": "aidoctor.ma",
             "date": "2026-12-18"
+          },
+          {
+            "name": "pharmacieenpermanence.ma",
+            "date": "2026-12-18"
           }
         ],
-        "confirmed": false,
+        "confirmed": true,
         "stale": false
       },
       {
@@ -705,6 +741,10 @@
             "date": "2026-12-18"
           },
           {
+            "name": "pharmacieenpermanence.ma",
+            "date": "2026-12-18"
+          },
+          {
             "name": "telecontact.ma",
             "date": "2026-12-18"
           }
@@ -744,7 +784,7 @@
       },
       {
         "name": "Pharmacie Oumnia",
-        "address": "439 bd Aba Chouaïb Doukali hay Elfarah",
+        "address": "439 Bd Aba Chouaïb Doukali Hay Elfarah",
         "phone": "+212522811738",
         "kind": "24h",
         "district": "el Fida Mers Sultan",
@@ -752,11 +792,15 @@
         "lon": -7.587021,
         "sources": [
           {
+            "name": "pharmacieenpermanence.ma",
+            "date": "2026-12-18"
+          },
+          {
             "name": "telecontact.ma",
             "date": "2026-12-18"
           }
         ],
-        "confirmed": false,
+        "confirmed": true,
         "stale": false
       },
       {
