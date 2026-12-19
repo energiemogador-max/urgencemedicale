@@ -1,11 +1,11 @@
 {
   "casablanca": {
-    "collectedAt": "2026-12-18T13:18:02.312Z",
-    "forDate": "2026-12-18",
+    "collectedAt": "2026-12-19T05:42:01.885Z",
+    "forDate": "2026-12-19",
     "entries": [
       {
         "name": "Pharmacie Abdelmoumen",
-        "address": "116 Bd Abdelmoumen Derb Ghalef",
+        "address": "116 bd Abdelmoumen",
         "phone": "+212522255897",
         "kind": "24h",
         "district": "Ville Bourgogne Maarif",
@@ -13,15 +13,11 @@
         "lon": -7.6259,
         "sources": [
           {
-            "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-18"
-          },
-          {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
-        "confirmed": true,
+        "confirmed": false,
         "stale": false
       },
       {
@@ -35,11 +31,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
@@ -56,11 +52,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
@@ -77,14 +73,29 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
+        "stale": false
+      },
+      {
+        "name": "Pharmacie Al Kawtar",
+        "address": "AV ABDELKADER SAHRAOUI RESID HIND - GROUPE 2 IMMEUBLE 9 N 56",
+        "phone": "+212522702641",
+        "kind": "jour",
+        "district": "Sidi Othman Moulay Rachid",
+        "sources": [
+          {
+            "name": "aidoctor.ma",
+            "date": "2026-12-19"
+          }
+        ],
+        "confirmed": false,
         "stale": false
       },
       {
@@ -98,15 +109,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
-          },
-          {
-            "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
@@ -123,11 +130,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
@@ -144,15 +151,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
-          },
-          {
-            "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
@@ -167,7 +170,7 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": false,
@@ -175,7 +178,7 @@
       },
       {
         "name": "Pharmacie Annia",
-        "address": "Pharmacie Annia, Lotiss. Assafa, Imm. 18 N° 4 A Hay El Oulfa",
+        "address": "lotiss. Assafa imm. 18 n° 4 A hay El Oulfa",
         "phone": "+212522934633",
         "kind": "24h",
         "district": "Lissasfa",
@@ -184,18 +187,29 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
-          },
-          {
-            "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
+        "stale": false
+      },
+      {
+        "name": "Pharmacie Arrahma",
+        "address": "N 49-50, Centre Commercial N 2, Cité Errahma, Rue 23 - Sidi Othmane",
+        "phone": "+212522700195",
+        "kind": "jour",
+        "district": "Sidi Othman Moulay Rachid",
+        "sources": [
+          {
+            "name": "aidoctor.ma",
+            "date": "2026-12-19"
+          }
+        ],
+        "confirmed": false,
         "stale": false
       },
       {
@@ -209,11 +223,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
@@ -230,7 +244,7 @@
         "sources": [
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": false,
@@ -247,11 +261,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
@@ -259,21 +273,17 @@
       },
       {
         "name": "Pharmacie Centre Commercial",
-        "address": "Pharmacie Centre Commercial, Quartier Lissasfa (route d'el Jadida), Cplxe Artisanal N°346",
+        "address": "quartier Lissasfa (route d'El Jadida) , cplxe Artisanal n 346",
         "phone": "+212522650660",
         "kind": "jour",
         "district": "Lissasfa",
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
-          },
-          {
-            "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
-        "confirmed": true,
+        "confirmed": false,
         "stale": false
       },
       {
@@ -284,7 +294,7 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": false,
@@ -298,7 +308,7 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": false,
@@ -315,11 +325,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
@@ -336,11 +346,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
@@ -357,44 +367,14 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
-        "stale": false
-      },
-      {
-        "name": "Pharmacie Doukkala",
-        "address": "N 33, Hay Massira I, Boulevard Abdelkader Sahraoui - Sidi Othmane",
-        "phone": "+212522709111",
-        "kind": "jour",
-        "district": "Sidi Othman Moulay Rachid",
-        "sources": [
-          {
-            "name": "aidoctor.ma",
-            "date": "2026-12-18"
-          }
-        ],
-        "confirmed": false,
-        "stale": false
-      },
-      {
-        "name": "Pharmacie Dyar Al Wafaa",
-        "address": "N 46 bd Okba Bnou Nafiaa lotiss. Ouled Haress Yassir mag. 2",
-        "phone": "+212522700716",
-        "kind": "jour",
-        "district": "Sidi Othman Moulay Rachid",
-        "sources": [
-          {
-            "name": "aidoctor.ma",
-            "date": "2026-12-18"
-          }
-        ],
-        "confirmed": false,
         "stale": false
       },
       {
@@ -408,11 +388,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
@@ -429,11 +409,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
@@ -450,11 +430,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
@@ -471,15 +451,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
-          },
-          {
-            "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
@@ -496,33 +472,14 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
-          },
-          {
-            "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
-        "stale": false
-      },
-      {
-        "name": "Pharmacie Esseha",
-        "address": "rue 108, n 1, hay Essalama I",
-        "phone": "+212522373266",
-        "kind": "jour",
-        "district": "Sidi Othman Moulay Rachid",
-        "sources": [
-          {
-            "name": "aidoctor.ma",
-            "date": "2026-12-18"
-          }
-        ],
-        "confirmed": false,
         "stale": false
       },
       {
@@ -533,7 +490,7 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": false,
@@ -550,15 +507,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
-          },
-          {
-            "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
@@ -575,11 +528,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
@@ -596,15 +549,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
-          },
-          {
-            "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
@@ -621,11 +570,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
@@ -642,11 +591,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
@@ -661,14 +610,10 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
-          },
-          {
-            "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
-        "confirmed": true,
+        "confirmed": false,
         "stale": false
       },
       {
@@ -682,11 +627,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
@@ -700,7 +645,7 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": false,
@@ -717,11 +662,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
@@ -738,15 +683,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
-          },
-          {
-            "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
@@ -761,7 +702,7 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": false,
@@ -776,7 +717,7 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": false,
@@ -784,7 +725,7 @@
       },
       {
         "name": "Pharmacie Oumnia",
-        "address": "439 Bd Aba Chouaïb Doukali Hay Elfarah",
+        "address": "439 bd Aba Chouaïb Doukali hay Elfarah",
         "phone": "+212522811738",
         "kind": "24h",
         "district": "el Fida Mers Sultan",
@@ -792,15 +733,11 @@
         "lon": -7.587021,
         "sources": [
           {
-            "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-18"
-          },
-          {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
-        "confirmed": true,
+        "confirmed": false,
         "stale": false
       },
       {
@@ -814,11 +751,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
@@ -835,18 +772,18 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
         "stale": false
       },
       {
-        "name": "Pharmacie Résidence Al Yakine",
+        "name": "Pharmacie Residence Al Yakine",
         "address": "N 2 Immeuble GH4 Résidence Al Yakine (A COTE DE JAWHARA ET ALAA) - Sidi Moumen",
         "phone": "+212522700056",
         "kind": "jour",
@@ -856,11 +793,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
@@ -877,11 +814,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
@@ -898,11 +835,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
@@ -916,7 +853,7 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": false,
@@ -933,11 +870,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
@@ -954,11 +891,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
@@ -972,7 +909,7 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": false,
@@ -987,7 +924,7 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": false,
@@ -1004,11 +941,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-18"
+            "date": "2026-12-19"
           }
         ],
         "confirmed": true,
