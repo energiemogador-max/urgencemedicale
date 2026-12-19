@@ -1,11 +1,11 @@
 {
   "casablanca": {
-    "collectedAt": "2026-12-19T05:42:01.885Z",
+    "collectedAt": "2026-12-19T12:44:07.554Z",
     "forDate": "2026-12-19",
     "entries": [
       {
         "name": "Pharmacie Abdelmoumen",
-        "address": "116 bd Abdelmoumen",
+        "address": "116 Bd Abdelmoumen Derb Ghalef",
         "phone": "+212522255897",
         "kind": "24h",
         "district": "Ville Bourgogne Maarif",
@@ -13,11 +13,15 @@
         "lon": -7.6259,
         "sources": [
           {
+            "name": "pharmacieenpermanence.ma",
+            "date": "2026-12-19"
+          },
+          {
             "name": "telecontact.ma",
             "date": "2026-12-19"
           }
         ],
-        "confirmed": false,
+        "confirmed": true,
         "stale": false
       },
       {
@@ -178,7 +182,7 @@
       },
       {
         "name": "Pharmacie Annia",
-        "address": "lotiss. Assafa imm. 18 n° 4 A hay El Oulfa",
+        "address": "Pharmacie Annia, Lotiss. Assafa, Imm. 18 N° 4 A Hay El Oulfa",
         "phone": "+212522934633",
         "kind": "24h",
         "district": "Lissasfa",
@@ -187,6 +191,10 @@
         "sources": [
           {
             "name": "aidoctor.ma",
+            "date": "2026-12-19"
+          },
+          {
+            "name": "pharmacieenpermanence.ma",
             "date": "2026-12-19"
           },
           {
@@ -273,7 +281,7 @@
       },
       {
         "name": "Pharmacie Centre Commercial",
-        "address": "quartier Lissasfa (route d'El Jadida) , cplxe Artisanal n 346",
+        "address": "Pharmacie Centre Commercial, Quartier Lissasfa (route d'el Jadida), Cplxe Artisanal N°346",
         "phone": "+212522650660",
         "kind": "jour",
         "district": "Lissasfa",
@@ -281,9 +289,13 @@
           {
             "name": "aidoctor.ma",
             "date": "2026-12-19"
+          },
+          {
+            "name": "pharmacieenpermanence.ma",
+            "date": "2026-12-19"
           }
         ],
-        "confirmed": false,
+        "confirmed": true,
         "stale": false
       },
       {
@@ -454,6 +466,10 @@
             "date": "2026-12-19"
           },
           {
+            "name": "pharmacieenpermanence.ma",
+            "date": "2026-12-19"
+          },
+          {
             "name": "telecontact.ma",
             "date": "2026-12-19"
           }
@@ -472,6 +488,10 @@
         "sources": [
           {
             "name": "aidoctor.ma",
+            "date": "2026-12-19"
+          },
+          {
+            "name": "pharmacieenpermanence.ma",
             "date": "2026-12-19"
           },
           {
@@ -507,6 +527,10 @@
         "sources": [
           {
             "name": "aidoctor.ma",
+            "date": "2026-12-19"
+          },
+          {
+            "name": "pharmacieenpermanence.ma",
             "date": "2026-12-19"
           },
           {
@@ -552,6 +576,10 @@
             "date": "2026-12-19"
           },
           {
+            "name": "pharmacieenpermanence.ma",
+            "date": "2026-12-19"
+          },
+          {
             "name": "telecontact.ma",
             "date": "2026-12-19"
           }
@@ -594,6 +622,10 @@
             "date": "2026-12-19"
           },
           {
+            "name": "pharmacieenpermanence.ma",
+            "date": "2026-12-19"
+          },
+          {
             "name": "telecontact.ma",
             "date": "2026-12-19"
           }
@@ -611,9 +643,13 @@
           {
             "name": "aidoctor.ma",
             "date": "2026-12-19"
+          },
+          {
+            "name": "pharmacieenpermanence.ma",
+            "date": "2026-12-19"
           }
         ],
-        "confirmed": false,
+        "confirmed": true,
         "stale": false
       },
       {
@@ -686,6 +722,10 @@
             "date": "2026-12-19"
           },
           {
+            "name": "pharmacieenpermanence.ma",
+            "date": "2026-12-19"
+          },
+          {
             "name": "telecontact.ma",
             "date": "2026-12-19"
           }
@@ -725,7 +765,7 @@
       },
       {
         "name": "Pharmacie Oumnia",
-        "address": "439 bd Aba Chouaïb Doukali hay Elfarah",
+        "address": "439 Bd Aba Chouaïb Doukali Hay Elfarah",
         "phone": "+212522811738",
         "kind": "24h",
         "district": "el Fida Mers Sultan",
@@ -733,11 +773,15 @@
         "lon": -7.587021,
         "sources": [
           {
+            "name": "pharmacieenpermanence.ma",
+            "date": "2026-12-19"
+          },
+          {
             "name": "telecontact.ma",
             "date": "2026-12-19"
           }
         ],
-        "confirmed": false,
+        "confirmed": true,
         "stale": false
       },
       {
@@ -826,7 +870,7 @@
       },
       {
         "name": "Pharmacie Roudani",
-        "address": "26, bd Brahim Roudani",
+        "address": "26 Bd Brahim Roudani Gautier",
         "phone": "+212522271224",
         "kind": "24h",
         "district": "Ville Bourgogne Maarif",
@@ -835,6 +879,10 @@
         "sources": [
           {
             "name": "aidoctor.ma",
+            "date": "2026-12-19"
+          },
+          {
+            "name": "pharmacieenpermanence.ma",
             "date": "2026-12-19"
           },
           {
