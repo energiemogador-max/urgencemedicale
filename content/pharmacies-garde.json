@@ -1,6 +1,6 @@
 {
   "casablanca": {
-    "collectedAt": "2026-12-24T17:27:36.272Z",
+    "collectedAt": "2026-12-24T23:14:09.592Z",
     "forDate": "2026-12-24",
     "entries": [
       {
@@ -28,18 +28,18 @@
         "sources": [
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
-        "name": "Pharmacie AL KAWTAR",
-        "address": "AV ABDELKADER SAHRAOUI RESID HIND - GROUPE 2 IMMEUBLE 9 N° 56",
+        "name": "Pharmacie Al Kawtar",
+        "address": "AV ABDELKADER SAHRAOUI RESID HIND - GROUPE 2 IMMEUBLE 9 N 56",
         "phone": "+212522702641",
         "kind": "jour",
-        "district": "Sidi Othmane",
+        "district": "Sidi Othman Moulay Rachid",
         "sources": [
           {
             "name": "aidoctor.ma",
@@ -64,7 +64,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -86,7 +86,7 @@
       },
       {
         "name": "Pharmacie Alouati",
-        "address": "bd du Fouarat lot.16 Capeluto rue 1, Casablanca",
+        "address": "Boulevard Fouarat, Lotissement 16, Capeluto, Rue 1",
         "phone": "+212522601675",
         "kind": "jour",
         "district": "Hay Mohammadi",
@@ -99,7 +99,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -120,7 +120,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -155,7 +155,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -206,9 +206,10 @@
       },
       {
         "name": "Pharmacie Dawdia",
-        "address": "hay El Wifak 1 rue 13 n°85 Oulfa Casablanca",
+        "address": "hay El Wifak 1, rue 13 n°85",
         "phone": "+212522901424",
-        "kind": "jour",
+        "kind": "24h",
+        "district": "Hay Hassani et el Oulfa",
         "sources": [
           {
             "name": "aidoctor.ma",
@@ -233,7 +234,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -254,7 +255,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -275,7 +276,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -296,7 +297,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -304,7 +305,7 @@
       },
       {
         "name": "Pharmacie des Mausolées",
-        "address": "30 rue Mausolée 1°ét. n°30, Casablanca",
+        "address": "BD. MOULAY DRISS 1ER - 30, RUE DES MAUSOLEES - QUARTIER DES HOPITAUX (DERRIERE 86.28.99 GENDARMERIE ROYALE)",
         "phone": "+212522862899",
         "kind": "24h",
         "district": "Ville Bourgogne Maarif",
@@ -317,7 +318,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -325,7 +326,7 @@
       },
       {
         "name": "Pharmacie des Sciences",
-        "address": "route d' El jadida c. com. Alaimoune II, Casablanca",
+        "address": "Route d'El Jadida, Centre Commercial Alaimoune II",
         "phone": "+212522994814",
         "kind": "24h",
         "district": "Lissasfa",
@@ -338,7 +339,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -346,10 +347,10 @@
       },
       {
         "name": "Pharmacie du Caf",
-        "address": "1 rue Oukhouane - ex Capit. Portalis, Casablanca",
+        "address": "1 rue Oukhouane - ex Capit. Portalis Casablanca",
         "phone": "+212522398973",
         "kind": "24h",
-        "district": "Hay Hassani el Oulfa",
+        "district": "Hay Hassani et el Oulfa",
         "lat": 33.565642,
         "lon": -7.647476,
         "sources": [
@@ -359,7 +360,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -410,7 +411,7 @@
       },
       {
         "name": "Pharmacie Emile Zola",
-        "address": "221 bd Emile Zola, Casablanca",
+        "address": "221, BOULEVARD EMILE ZOLA",
         "phone": "+212522242383",
         "kind": "24h",
         "district": "Belvedere Roches Noires",
@@ -423,7 +424,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -431,7 +432,7 @@
       },
       {
         "name": "Pharmacie Fakhir",
-        "address": "hay Sidi Moumen lotiss. Erribh rue 1 n°14, Casablanca",
+        "address": "N 14, Lotissement Erribh, Rue 1 - Sidi Moumen",
         "phone": "+212522728560",
         "kind": "24h",
         "district": "Sidi Moumen",
@@ -444,7 +445,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -452,7 +453,7 @@
       },
       {
         "name": "Pharmacie Faouz",
-        "address": "138 bd de Dakhla Jamila 5, Casablanca",
+        "address": "138Bd Dakhla Jamila 5",
         "phone": "+212522383743",
         "kind": "jour",
         "district": "Benmsik",
@@ -494,7 +495,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -518,7 +519,7 @@
         "name": "Pharmacie Ghouziel",
         "address": "253 allée des Mimosas (Aïn Sebâa) El Gantour",
         "phone": "+212522674667",
-        "kind": "jour",
+        "kind": "24h",
         "district": "Ain Sebaa",
         "lat": 33.610891,
         "lon": -7.529741,
@@ -529,7 +530,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -550,7 +551,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -558,7 +559,7 @@
       },
       {
         "name": "Pharmacie Ibn Sina",
-        "address": "319 bd. Chouhada (hay Mohammadi) bloc 15",
+        "address": "319 bd. Chouhada (hay Mohammadi) bloc 15 Hay Mohammadi",
         "phone": "+212522620731",
         "kind": "jour",
         "district": "Hay Mohammadi",
@@ -571,7 +572,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -579,7 +580,7 @@
       },
       {
         "name": "Pharmacie Jacaranda",
-        "address": "1 X rue El Gara (Oukacha) bd. Mly Slimane, Casablanca",
+        "address": "1 X rue El Gara (Oukacha) bd. Mly Slimane",
         "phone": "+212522673006",
         "kind": "24h",
         "district": "Ain Sebaa",
@@ -592,7 +593,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -614,7 +615,7 @@
       },
       {
         "name": "Pharmacie Jobrani",
-        "address": "hay Sidi Moumen lotiss. Le Sarazin rue 2 n°28, Casablanca",
+        "address": "N 28, Lotissement Le Sarazin, Rue 2 - Sidi Moumen",
         "phone": "+212522700343",
         "kind": "24h",
         "district": "Sidi Moumen",
@@ -627,7 +628,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -648,7 +649,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -670,7 +671,7 @@
       },
       {
         "name": "Pharmacie la Villette",
-        "address": "23 angle rues abou bakr al wahrani et youssef el mezdaghi",
+        "address": "23, rue Abou Bakr El Wahrani",
         "phone": "+212522613213",
         "kind": "jour",
         "district": "Hay Mohammadi",
@@ -683,7 +684,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -691,7 +692,7 @@
       },
       {
         "name": "Pharmacie Laayoune",
-        "address": "635,RUE GOULMIMA BOURGOGNE",
+        "address": "635 bd de Goulmima Quartier bourgogne",
         "phone": "+212522262104",
         "kind": "jour",
         "district": "Ville Bourgogne Maarif",
@@ -704,7 +705,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -726,7 +727,7 @@
       },
       {
         "name": "Pharmacie Lamia",
-        "address": "LOT LAMIA, BLOC 10 N7 (CINEMA MASSIRA)",
+        "address": "lot. Lamia (bd Fouarat), bloc 10 n°7",
         "phone": "+212522604630",
         "kind": "jour",
         "district": "Hay Mohammadi",
@@ -739,7 +740,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -747,7 +748,7 @@
       },
       {
         "name": "Pharmacie le Projet",
-        "address": "78-79 Rue mostachfa mohamed V-bloc 11 Projet Hassan II",
+        "address": "rue Mostachfa Mohammed V projet Hassan II bloc 11 n°61-62 Casablanca",
         "phone": "+212522352457",
         "kind": "jour",
         "district": "Hay Mohammadi",
@@ -771,11 +772,11 @@
         "sources": [
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie les Bureaux",
@@ -792,7 +793,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -800,7 +801,7 @@
       },
       {
         "name": "Pharmacie Mahmoud",
-        "address": "34, lotiss. Saâda III , Sidi Maârouf Casablanca",
+        "address": "34 lotiss. Saâda III Sidi Maârouf",
         "phone": "+212522973981",
         "kind": "24h",
         "district": "Sidi Maarouf",
@@ -813,7 +814,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -849,7 +850,7 @@
       },
       {
         "name": "Pharmacie Moubaraka",
-        "address": "cité Sidi Bernoussi 6 bloc 1 hay Moubaraka, Casablanca",
+        "address": "cité Sidi Bernoussi 6 bloc 1 hay Moubaraka Sidi Bernoussi Casablanca",
         "phone": "+212522767641",
         "kind": "24h",
         "district": "Sidi Bernoussi",
@@ -862,7 +863,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -912,7 +913,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -949,9 +950,10 @@
       },
       {
         "name": "Pharmacie Nice",
-        "address": "1 avenue de Nice Quartier bourgogne",
+        "address": "1, avenue de Nice . près marché lehjajma",
         "phone": "+212522949339",
         "kind": "jour",
+        "district": "Bourgogne",
         "sources": [
           {
             "name": "aidoctor.ma",
@@ -976,7 +978,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -1026,9 +1028,10 @@
       },
       {
         "name": "Pharmacie Route de Rabat",
-        "address": "route de Rabat (r.p. 1), résid. Al Manare n°4 Casablanca",
+        "address": "Route de Rabat (rond-point1), Résidence. Al Manare N°4. Bloc B. Bernoussi.",
         "phone": "+212522663278",
         "kind": "jour",
+        "district": "Ain Sebaa",
         "sources": [
           {
             "name": "aidoctor.ma",
@@ -1069,7 +1072,7 @@
       },
       {
         "name": "Pharmacie Tam",
-        "address": "302 bd Oued Sebou (hay El Oulfa), Casablanca",
+        "address": "N 302, ANGLE BOULEVARD OUED SEBOU & OUED TASSAOUT EL OULFA",
         "phone": "+212522901899",
         "kind": "24h",
         "district": "Hay Hassani el Oulfa",
@@ -1082,7 +1085,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -1090,7 +1093,7 @@
       },
       {
         "name": "Pharmacie Tissir II",
-        "address": "hay Tissir II Bd de la grande ceinture Lot n°169 Casablanca",
+        "address": "hay tissir ii, av a n°58",
         "phone": "+212522626701",
         "kind": "jour",
         "district": "Hay Mohammadi",
@@ -1103,7 +1106,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -1111,7 +1114,7 @@
       },
       {
         "name": "Pharmacie Touati",
-        "address": "zone ind. Lissasfa Riad Sofia T2 n°223 Lissasfa Casablanca",
+        "address": "zone ind. Lissasfa Riad Sofia T2 n°223",
         "phone": "+212522652070",
         "kind": "24h",
         "district": "Lissasfa",
@@ -1124,7 +1127,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -1160,7 +1163,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -1168,7 +1171,7 @@
       },
       {
         "name": "Pharmacie Wouroud Essaada",
-        "address": "hay El Oulfa résid. Essaada GH 1 mag.n° 11/12, Casablanca",
+        "address": "hay El Oulfa résid. Essaada GH 1 mag.n° 11/12 Oulfa Casablanca",
         "phone": "+212522658596",
         "kind": "24h",
         "district": "Lissasfa",
@@ -1181,7 +1184,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
@@ -1189,10 +1192,10 @@
       },
       {
         "name": "Pharmacie Zerktouni",
-        "address": "252 bd Moukaouama - ex Résistance, Casablanca",
+        "address": "252, bd Moukaouama - ex Résistance",
         "phone": "+212522222282",
         "kind": "24h",
-        "district": "Ville Bourgogne Maarif",
+        "district": "Ville et Bourgogne et Maarif",
         "lat": 33.583528,
         "lon": -7.612777,
         "sources": [
@@ -1202,7 +1205,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-24"
+            "date": "2026-12-25"
           }
         ],
         "confirmed": true,
