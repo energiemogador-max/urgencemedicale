@@ -1,7 +1,7 @@
 {
   "casablanca": {
-    "collectedAt": "2026-12-23T02:52:45.054Z",
-    "forDate": "2026-12-23",
+    "collectedAt": "2026-12-24T00:44:52.626Z",
+    "forDate": "2026-12-24",
     "entries": [
       {
         "name": "Pharmacie Abdelmoumen",
@@ -15,7 +15,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Abrar Laaonate",
@@ -27,15 +27,11 @@
         "lon": -7.482001,
         "sources": [
           {
-            "name": "aidoctor.ma",
-            "date": "2026-12-22"
-          },
-          {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
-        "confirmed": true,
+        "confirmed": false,
         "stale": false
       },
       {
@@ -47,21 +43,42 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           }
         ],
         "confirmed": false,
         "stale": true
       },
       {
-        "name": "Pharmacie Al Walaâ",
-        "address": "hay Alwalaa sect 2 imm. 4 tranche 15 Sidi Moumen Casablanca",
-        "phone": "+212522727391",
+        "name": "Pharmacie Al Morakab Attakafi",
+        "address": "derb amal, rue 6, n°74, hay mohamedi Casablanca",
+        "phone": "+212522630246",
+        "kind": "jour",
+        "district": "Hay Mohammadi",
+        "lat": 33.583951,
+        "lon": -7.570116,
+        "sources": [
+          {
+            "name": "aidoctor.ma",
+            "date": "2026-12-23"
+          },
+          {
+            "name": "telecontact.ma",
+            "date": "2026-12-24"
+          }
+        ],
+        "confirmed": true,
+        "stale": false
+      },
+      {
+        "name": "Pharmacie AlAndalous",
+        "address": "411, avenue du Cdt Driss Lharti - ex A, hay Al Baraka Casablanca",
+        "phone": "+212522528031",
         "kind": "jour",
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           }
         ],
         "confirmed": false,
@@ -78,80 +95,50 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
         "stale": false
       },
       {
-        "name": "Pharmacie AlOukhoua",
-        "address": "88 lotiss. Rakia Ct rte 1100 lot \"G\" Sidi Maarouf Casablanca",
-        "phone": "+212522321240",
-        "kind": "jour",
-        "sources": [
-          {
-            "name": "aidoctor.ma",
-            "date": "2026-12-22"
-          }
-        ],
-        "confirmed": false,
-        "stale": true
-      },
-      {
         "name": "Pharmacie Andalous",
-        "address": "N 394, ANGLE BD. PANORAMIQUE & AVENUE DU 2 MARS",
-        "phone": "+212522528031",
-        "kind": "jour",
-        "district": "Ain Chock",
-        "sources": [
-          {
-            "name": "aidoctor.ma",
-            "date": "2026-12-22"
-          }
-        ],
-        "confirmed": false,
-        "stale": true
-      },
-      {
-        "name": "Pharmacie Andalous",
-        "address": "394 boulevard Panoramique ang. av. 2 Mars",
+        "address": "394 boulevard Panoramique ang. av. 2 Mars, Casablanca",
         "phone": "+212522211785",
         "kind": "jour",
-        "district": "Ain Chock",
+        "district": "Aïn Chock",
         "lat": 33.553983,
         "lon": -7.603736,
         "sources": [
           {
-            "name": "telecontact.ma",
+            "name": "aidoctor.ma",
             "date": "2026-12-23"
+          },
+          {
+            "name": "telecontact.ma",
+            "date": "2026-12-24"
           }
         ],
-        "confirmed": false,
+        "confirmed": true,
         "stale": false
       },
       {
         "name": "Pharmacie Annia",
         "address": "Pharmacie Annia, Lotiss. Assafa, Imm. 18 N° 4 A Hay El Oulfa",
         "phone": "+212522934633",
-        "kind": "jour",
-        "district": "Lissasfa",
+        "kind": "inconnu",
         "sources": [
-          {
-            "name": "aidoctor.ma",
-            "date": "2026-12-22"
-          },
           {
             "name": "pharmacieenpermanence.ma",
             "date": "2026-12-23"
           }
         ],
-        "confirmed": true,
-        "stale": false
+        "confirmed": false,
+        "stale": true
       },
       {
         "name": "Pharmacie Arafat",
@@ -164,11 +151,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
@@ -183,7 +170,7 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           }
         ],
         "confirmed": false,
@@ -193,20 +180,15 @@
         "name": "Pharmacie Centre Commercial",
         "address": "Pharmacie Centre Commercial, Quartier Lissasfa (route d'el Jadida), Cplxe Artisanal N°346",
         "phone": "+212522650660",
-        "kind": "jour",
-        "district": "Lissasfa",
+        "kind": "inconnu",
         "sources": [
-          {
-            "name": "aidoctor.ma",
-            "date": "2026-12-22"
-          },
           {
             "name": "pharmacieenpermanence.ma",
             "date": "2026-12-23"
           }
         ],
-        "confirmed": true,
-        "stale": false
+        "confirmed": false,
+        "stale": true
       },
       {
         "name": "Pharmacie Chadili",
@@ -216,7 +198,7 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           }
         ],
         "confirmed": false,
@@ -231,7 +213,7 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           }
         ],
         "confirmed": false,
@@ -248,11 +230,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
@@ -269,11 +251,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
@@ -290,11 +272,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
@@ -311,11 +293,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
@@ -332,11 +314,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
@@ -353,11 +335,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
@@ -374,47 +356,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
-          }
-        ],
-        "confirmed": true,
-        "stale": false
-      },
-      {
-        "name": "Pharmacie El Mansour",
-        "address": "106 Bd El Joulane Hay El Mansour Sidi Othmane",
-        "phone": "+212522373498",
-        "kind": "jour",
-        "district": "Benmsik",
-        "sources": [
-          {
-            "name": "aidoctor.ma",
-            "date": "2026-12-22"
-          }
-        ],
-        "confirmed": false,
-        "stale": true
-      },
-      {
-        "name": "Pharmacie EL MORAKAB ETTAKAFI",
-        "address": "RUE N° 6 - DERB EL AMAL - 74 BIS - HAY MOHAMMADI (COMPLEXE CULTUREL)",
-        "phone": "+212522630246",
-        "kind": "jour",
-        "district": "Hay Mohammadi",
-        "lat": 33.583951,
-        "lon": -7.570116,
-        "sources": [
-          {
-            "name": "aidoctor.ma",
-            "date": "2026-12-22"
-          },
-          {
-            "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
@@ -422,22 +368,32 @@
       },
       {
         "name": "Pharmacie ElMaaroufi",
-        "address": "lot Espérance II (Ain Sebaâ), rue 1 n°3",
+        "address": "Lot Espérance Ii (ain Sebaâ), Rue 1 N°3",
         "phone": "+212522356596",
-        "kind": "jour",
-        "district": "Ain Sebaa",
+        "kind": "inconnu",
         "sources": [
-          {
-            "name": "aidoctor.ma",
-            "date": "2026-12-22"
-          },
           {
             "name": "pharmacieenpermanence.ma",
             "date": "2026-12-23"
           }
         ],
-        "confirmed": true,
-        "stale": false
+        "confirmed": false,
+        "stale": true
+      },
+      {
+        "name": "Pharmacie ElMansour",
+        "address": "106, avenue Joulan - ex D Casablanca",
+        "phone": "+212522373498",
+        "kind": "jour",
+        "district": "Sbata",
+        "sources": [
+          {
+            "name": "aidoctor.ma",
+            "date": "2026-12-23"
+          }
+        ],
+        "confirmed": false,
+        "stale": true
       },
       {
         "name": "Pharmacie ElMostakbal",
@@ -451,7 +407,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Emile Zola",
@@ -464,11 +420,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
@@ -485,11 +441,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
@@ -504,7 +460,7 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           }
         ],
         "confirmed": false,
@@ -518,7 +474,7 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           }
         ],
         "confirmed": false,
@@ -535,11 +491,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
@@ -557,7 +513,7 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Ghouziel",
@@ -570,11 +526,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
@@ -591,11 +547,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
@@ -612,11 +568,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
@@ -633,15 +589,29 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
         "stale": false
+      },
+      {
+        "name": "Pharmacie Jnane Californie",
+        "address": "quartier Californie, piste Tadart n°10 résid. Jnane Californie Casablanca",
+        "phone": "+212522871112",
+        "kind": "jour",
+        "sources": [
+          {
+            "name": "aidoctor.ma",
+            "date": "2026-12-23"
+          }
+        ],
+        "confirmed": false,
+        "stale": true
       },
       {
         "name": "Pharmacie Jobrani",
@@ -654,11 +624,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
@@ -675,11 +645,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
@@ -687,41 +657,17 @@
       },
       {
         "name": "Pharmacie Kenza",
-        "address": "N 17, Rue Larache, Hay Essalam (SOUIKA C.I.L) - Hay Hassani",
+        "address": "",
         "phone": "+212522394812",
-        "kind": "jour",
-        "district": "Hay Hassani el Oulfa",
+        "kind": "inconnu",
         "sources": [
-          {
-            "name": "aidoctor.ma",
-            "date": "2026-12-22"
-          },
           {
             "name": "pharmacieenpermanence.ma",
             "date": "2026-12-23"
           }
         ],
-        "confirmed": true,
-        "stale": false
-      },
-      {
-        "name": "Pharmacie L‘ambassadeur Ex:Raji",
-        "address": "518 bd Attah hay Idaa II Ain chok",
-        "phone": "+212522219775",
-        "kind": "jour",
-        "district": "Ain Chock",
-        "sources": [
-          {
-            "name": "aidoctor.ma",
-            "date": "2026-12-22"
-          },
-          {
-            "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-23"
-          }
-        ],
-        "confirmed": true,
-        "stale": false
+        "confirmed": false,
+        "stale": true
       },
       {
         "name": "Pharmacie la Villette",
@@ -734,11 +680,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
@@ -755,11 +701,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
@@ -767,22 +713,17 @@
       },
       {
         "name": "Pharmacie Lahbabi",
-        "address": "78, avenue N (Jamila V)",
+        "address": "78 Avenue N (jamila V)",
         "phone": "+212522373103",
-        "kind": "jour",
-        "district": "Sbata",
+        "kind": "inconnu",
         "sources": [
-          {
-            "name": "aidoctor.ma",
-            "date": "2026-12-22"
-          },
           {
             "name": "pharmacieenpermanence.ma",
             "date": "2026-12-23"
           }
         ],
-        "confirmed": true,
-        "stale": false
+        "confirmed": false,
+        "stale": true
       },
       {
         "name": "Pharmacie Lamia",
@@ -795,15 +736,30 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
         "stale": false
+      },
+      {
+        "name": "Pharmacie le Projet",
+        "address": "rue Mostachfa Mohammed V projet Hassan II bloc 11 n°61-62 Casablanca",
+        "phone": "+212522352457",
+        "kind": "jour",
+        "district": "Hay Mohammadi",
+        "sources": [
+          {
+            "name": "aidoctor.ma",
+            "date": "2026-12-23"
+          }
+        ],
+        "confirmed": false,
+        "stale": true
       },
       {
         "name": "Pharmacie le Projet",
@@ -815,15 +771,11 @@
         "lon": -7.555462,
         "sources": [
           {
-            "name": "aidoctor.ma",
-            "date": "2026-12-22"
-          },
-          {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
-        "confirmed": true,
+        "confirmed": false,
         "stale": false
       },
       {
@@ -837,11 +789,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
@@ -858,15 +810,43 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
         "stale": false
+      },
+      {
+        "name": "Pharmacie Mçalla",
+        "address": "84 bd de Témara bloc 13 n°1 Aïn Chok Casablanca",
+        "phone": "+212522214813",
+        "kind": "jour",
+        "sources": [
+          {
+            "name": "aidoctor.ma",
+            "date": "2026-12-23"
+          }
+        ],
+        "confirmed": false,
+        "stale": true
+      },
+      {
+        "name": "Pharmacie Mouad",
+        "address": "59, bd de Berrechid Casablanca",
+        "phone": "+212522508914",
+        "kind": "jour",
+        "sources": [
+          {
+            "name": "aidoctor.ma",
+            "date": "2026-12-23"
+          }
+        ],
+        "confirmed": false,
+        "stale": true
       },
       {
         "name": "Pharmacie Moubaraka",
@@ -879,32 +859,29 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
         "stale": false
       },
       {
-        "name": "Pharmacie Nador",
-        "address": "3 rue de l' Hérault",
-        "phone": "+212522280576",
-        "kind": "24h",
-        "district": "Ville Bourgogne Maarif",
-        "lat": 33.557406,
-        "lon": -7.611748,
+        "name": "Pharmacie Moulay Slimane",
+        "address": "118 bd Moulay Slimane Aïn Sebaâ Casablanca",
+        "phone": "+212522343402",
+        "kind": "jour",
         "sources": [
           {
-            "name": "telecontact.ma",
+            "name": "aidoctor.ma",
             "date": "2026-12-23"
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Naïma",
@@ -917,11 +894,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
@@ -929,47 +906,43 @@
       },
       {
         "name": "Pharmacie Nasri",
-        "address": "N 75, Hay Municipal (HOUBOUS), Bloc 2 - Hay hassani",
+        "address": "",
         "phone": "+212522932874",
-        "kind": "jour",
-        "district": "Hay Hassani el Oulfa",
+        "kind": "inconnu",
         "sources": [
-          {
-            "name": "aidoctor.ma",
-            "date": "2026-12-22"
-          },
           {
             "name": "pharmacieenpermanence.ma",
             "date": "2026-12-23"
-          }
-        ],
-        "confirmed": true,
-        "stale": false
-      },
-      {
-        "name": "Pharmacie Newton (Sassioui)",
-        "address": "Hay Idaa 2, Rue 33, N 35",
-        "phone": "+212808525513",
-        "kind": "jour",
-        "district": "Ain Chock",
-        "sources": [
-          {
-            "name": "aidoctor.ma",
-            "date": "2026-12-22"
           }
         ],
         "confirmed": false,
         "stale": true
       },
       {
-        "name": "Pharmacie Nour Al Mostakbal",
-        "address": "lotiss. Al Moustakbal GH49 imm.3A 445 n°3 Sidi Maarouf Casablanca",
-        "phone": "+212522335191",
+        "name": "Pharmacie Newton (Sassioui)",
+        "address": "Hay Idaa 2, Rue 33, N 35",
+        "phone": "+212808525513",
         "kind": "jour",
+        "district": "Aïn Chock",
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
+          }
+        ],
+        "confirmed": false,
+        "stale": true
+      },
+      {
+        "name": "Pharmacie Nice",
+        "address": "1, avenue de Nice . près marché lehjajma",
+        "phone": "+212522949339",
+        "kind": "jour",
+        "district": "Bourgogne",
+        "sources": [
+          {
+            "name": "aidoctor.ma",
+            "date": "2026-12-23"
           }
         ],
         "confirmed": false,
@@ -986,29 +959,15 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
         "stale": false
-      },
-      {
-        "name": "Pharmacie Oumnia",
-        "address": "439 bd Aba Chouaïb Doukali hay Elfarah Hay El Farah Casablanca",
-        "phone": "+212522829356",
-        "kind": "jour",
-        "sources": [
-          {
-            "name": "aidoctor.ma",
-            "date": "2026-12-22"
-          }
-        ],
-        "confirmed": false,
-        "stale": true
       },
       {
         "name": "Pharmacie Oumnia",
@@ -1022,18 +981,17 @@
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
-        "name": "Pharmacie PROJET",
-        "address": "78 - 79, RUE MOSTACHFA MOHAMED V - BLOC 11 E PROJET HASSAN II - HAY MOHAMMADI",
-        "phone": "+212522352457",
-        "kind": "jour",
-        "district": "Hay Mohammadi",
+        "name": "Pharmacie Raji",
+        "address": "518 Bd Attah Hay Idaa Ii",
+        "phone": "+212522219775",
+        "kind": "inconnu",
         "sources": [
           {
-            "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "name": "pharmacieenpermanence.ma",
+            "date": "2026-12-23"
           }
         ],
         "confirmed": false,
@@ -1043,20 +1001,15 @@
         "name": "Pharmacie Roudani",
         "address": "26 Bd Brahim Roudani Gautier",
         "phone": "+212522271224",
-        "kind": "jour",
-        "district": "Ville Bourgogne Maarif",
+        "kind": "inconnu",
         "sources": [
-          {
-            "name": "aidoctor.ma",
-            "date": "2026-12-22"
-          },
           {
             "name": "pharmacieenpermanence.ma",
             "date": "2026-12-23"
           }
         ],
-        "confirmed": true,
-        "stale": false
+        "confirmed": false,
+        "stale": true
       },
       {
         "name": "Pharmacie Route de Rabat",
@@ -1067,22 +1020,22 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           }
         ],
         "confirmed": false,
         "stale": true
       },
       {
-        "name": "Pharmacie Sassioui",
-        "address": "lotiss. Alidaa rue 33 n°35 Aïn Chok Casablanca",
+        "name": "Pharmacie Sassioui -Ex Newton",
+        "address": "lotiss. Alidaa rue 33 n°35, Casablanca",
         "phone": "+212522870450",
         "kind": "jour",
-        "district": "Ain Chock",
+        "district": "Aïn Chock",
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           }
         ],
         "confirmed": false,
@@ -1096,7 +1049,7 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           }
         ],
         "confirmed": false,
@@ -1113,11 +1066,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
@@ -1134,11 +1087,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
@@ -1155,11 +1108,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
@@ -1167,20 +1120,35 @@
       },
       {
         "name": "Pharmacie Violette",
+        "address": "lotiss. Violette 57 rue 2 n°51 Casablanca",
+        "phone": "+212522212796",
+        "kind": "jour",
+        "district": "Ain Chock",
+        "sources": [
+          {
+            "name": "aidoctor.ma",
+            "date": "2026-12-23"
+          }
+        ],
+        "confirmed": false,
+        "stale": true
+      },
+      {
+        "name": "Pharmacie Violette",
         "address": "LOTISSEMENT VIOLETTE 57, RUE 2 N 51 - AL INARA AIN CHOCK",
         "phone": "+212522526757",
         "kind": "jour",
-        "district": "Ain Chock",
+        "district": "Aïn Chock",
         "lat": 33.543018,
         "lon": -7.608046,
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
@@ -1197,11 +1165,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
@@ -1218,11 +1186,11 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-22"
+            "date": "2026-12-23"
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-23"
+            "date": "2026-12-24"
           }
         ],
         "confirmed": true,
