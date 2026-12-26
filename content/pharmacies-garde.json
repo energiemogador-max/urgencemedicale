@@ -1,6 +1,6 @@
 {
   "casablanca": {
-    "collectedAt": "2026-12-26T09:00:34.020Z",
+    "collectedAt": "2026-12-26T16:38:49.583Z",
     "forDate": "2026-12-26",
     "entries": [
       {
@@ -127,20 +127,6 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-26"
-          }
-        ],
-        "confirmed": false,
-        "stale": false
-      },
-      {
-        "name": "Pharmacie Centre Commercial",
-        "address": "Pharmacie Centre Commercial, Quartier Lissasfa (route d'el Jadida), Cplxe Artisanal N°346",
-        "phone": "+212522650660",
-        "kind": "inconnu",
-        "sources": [
-          {
-            "name": "pharmacieenpermanence.ma",
             "date": "2026-12-26"
           }
         ],
