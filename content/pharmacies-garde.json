@@ -1,6 +1,6 @@
 {
   "casablanca": {
-    "collectedAt": "2026-12-27T13:54:57.383Z",
+    "collectedAt": "2026-12-27T19:06:08.271Z",
     "forDate": "2026-12-27",
     "entries": [
       {
@@ -43,6 +43,21 @@
       },
       {
         "name": "Pharmacie Andalous",
+        "address": "N 394, ANGLE BD. PANORAMIQUE & AVENUE DU 2 MARS",
+        "phone": "+212522528031",
+        "kind": "jour",
+        "district": "Ain Chock",
+        "sources": [
+          {
+            "name": "aidoctor.ma",
+            "date": "2026-12-27"
+          }
+        ],
+        "confirmed": false,
+        "stale": false
+      },
+      {
+        "name": "Pharmacie Andalous",
         "address": "394 boulevard Panoramique ang. av. 2 Mars",
         "phone": "+212522211785",
         "kind": "jour",
@@ -52,21 +67,6 @@
         "sources": [
           {
             "name": "telecontact.ma",
-            "date": "2026-12-27"
-          }
-        ],
-        "confirmed": false,
-        "stale": false
-      },
-      {
-        "name": "Pharmacie ANDALOUS",
-        "address": "394, ANGLE BD. PANORAMIQUE & AVENUE DU 2 MARS",
-        "phone": "+212522528031",
-        "kind": "jour",
-        "district": "Ain Chock",
-        "sources": [
-          {
-            "name": "aidoctor.ma",
             "date": "2026-12-27"
           }
         ],
@@ -116,11 +116,11 @@
         "stale": false
       },
       {
-        "name": "Pharmacie BENSABEUR",
-        "address": "43, BOULEVARD AKID ALLAM, BLOC 1 HAY SADRI SIDI OTHMANE",
+        "name": "Pharmacie Bensabeur",
+        "address": "43 avenue Akid Allam hay Sadri",
         "phone": "+212522709974",
         "kind": "jour",
-        "district": "Sidi Othmane",
+        "district": "Sidi Othman Moulay Rachid",
         "sources": [
           {
             "name": "aidoctor.ma",
@@ -153,7 +153,7 @@
       },
       {
         "name": "Pharmacie de la poste",
-        "address": "53 bd de Paris Centre Ville Casablanca",
+        "address": "53 bd de Paris Aïn Chok",
         "phone": "+212522222683",
         "kind": "jour",
         "district": "Ville Bourgogne Maarif",
@@ -174,7 +174,7 @@
       },
       {
         "name": "Pharmacie Derb Elkabir",
-        "address": "262 bd de Croix lot.Ouled Ziane Hay El Farah Casablanca",
+        "address": "262 bd de Croix lot.Ouled Ziane",
         "phone": "+212522804169",
         "kind": "jour",
         "district": "el Fida et Mers Sultan",
@@ -300,11 +300,11 @@
         "stale": false
       },
       {
-        "name": "Pharmacie EL MANSOUR",
-        "address": "106, BD. EL JOULANE- HAY EL MANSOUR (HOPITAL SIDI OTHMANE - COMMISSARIAT 4EME) SIDI OTHMANE",
+        "name": "Pharmacie El Mansour",
+        "address": "106 Bd El Joulane Hay El Mansour Sidi Othmane",
         "phone": "+212522373498",
         "kind": "jour",
-        "district": "Ben Msick",
+        "district": "Benmsik",
         "sources": [
           {
             "name": "aidoctor.ma",
@@ -458,7 +458,7 @@
       },
       {
         "name": "Pharmacie hay Makam",
-        "address": "Bd Hassan el Alaoui quartier Aïn Borja hay makam n°117. Casablanca",
+        "address": "quartier Aïn Borja hay makam n°117.",
         "phone": "+212522638787",
         "kind": "jour",
         "district": "Hay Mohammadi",
@@ -560,7 +560,7 @@
       },
       {
         "name": "Pharmacie Kassadi",
-        "address": "20 hay El Qods (Sidi Bernoussi) résid. Mansouria Casablanca",
+        "address": "20 hay El Qods (Sidi Bernoussi) résid. Mansouria",
         "phone": "+212522754300",
         "kind": "jour",
         "district": "Sidi Bernoussi",
@@ -581,9 +581,10 @@
       },
       {
         "name": "Pharmacie Krimat",
-        "address": "341 boulevard Panoramique Aïn Chok Casablanca",
+        "address": "341, bd Panoramique",
         "phone": "+212522527135",
         "kind": "jour",
+        "district": "Ain Chock",
         "sources": [
           {
             "name": "aidoctor.ma",
@@ -668,11 +669,11 @@
         "stale": false
       },
       {
-        "name": "Pharmacie LALLA MERIEM",
-        "address": "4 PLACE MOSQUEE LALLA MERIEM HAY LALLA MERIEM - SIDI OTHMANE - BEN M'SICK",
+        "name": "Pharmacie Lalla Meriem",
+        "address": "N 4 PLACE MOSQUEE LALLA MERIEM, HAY LALLA MERIEM",
         "phone": "+212522373309",
         "kind": "jour",
-        "district": "Sidi Othmane",
+        "district": "Sidi Othman Moulay Rachid",
         "sources": [
           {
             "name": "aidoctor.ma",
@@ -807,11 +808,11 @@
         "stale": false
       },
       {
-        "name": "Pharmacie Moussaoui",
-        "address": "hay. Rahma (Ben Msick) kiss. Errahma 1rue 1 n 18",
+        "name": "Pharmacie MOUSSAOUI",
+        "address": "KISSARIAT ERRAHMA 1 RUE 1 - HAY ERRAHMA - SIDI OTHMANE MOULAY RACHID 20700",
         "phone": "+212522700168",
         "kind": "jour",
-        "district": "Sidi Othman Moulay Rachid",
+        "district": "Sidi Othmane",
         "sources": [
           {
             "name": "aidoctor.ma",
@@ -823,7 +824,7 @@
       },
       {
         "name": "Pharmacie Naïma",
-        "address": "124 bd Sidi Abderrahman derb Elhouria bloc 211 Hay Hassani Casablanca",
+        "address": "124 bd Sidi Abderrahman derb Elhouria bloc 211 Farah 1",
         "phone": "+212522903100",
         "kind": "jour",
         "district": "Hay Hassani et el Oulfa",
@@ -980,8 +981,8 @@
         "stale": false
       },
       {
-        "name": "Pharmacie VIOLETTE",
-        "address": "LOTISSEMENT VIOLETTE 57, RUE 2 N° 51 - AL INARA AIN CHOCK",
+        "name": "Pharmacie Violette",
+        "address": "LOTISSEMENT VIOLETTE 57, RUE 2 N 51 - AL INARA AIN CHOCK",
         "phone": "+212522526757",
         "kind": "jour",
         "district": "Ain Chock",
