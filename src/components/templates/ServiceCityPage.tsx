@@ -9,6 +9,7 @@ import { FaqBlock } from "@/components/FaqBlock";
 import { Breadcrumbs, CardLink, LinkGrid, Section } from "@/components/ui";
 import { PageHero } from "@/components/PageHero";
 import { AmbulanceVisuals } from "@/components/AmbulanceVisuals";
+import { AmbulanceFleet } from "@/components/AmbulanceFleet";
 import { api } from "@/lib/locale-content";
 import { paths } from "@/lib/urls";
 import { faqs } from "@/lib/faqs";
@@ -71,7 +72,12 @@ export function ServiceCityPage({
         ]}
       />
       <TrustBlock locale={locale} {...getTrustBlockProps()} responseTimeMinutes={undefined} />
-      {service.slug === "ambulance" && <AmbulanceVisuals locale={locale} />}
+      {service.slug === "ambulance" && (
+        <>
+          <AmbulanceFleet locale={locale} />
+          <AmbulanceVisuals locale={locale} />
+        </>
+      )}
 
       <div className="mt-8">
         <Prose text={serviceCity.body} />

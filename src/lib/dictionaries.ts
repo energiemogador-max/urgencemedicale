@@ -1,4 +1,5 @@
 import type { ServiceSlug, SituationSlug } from "@content/schema";
+import { ambulanceFleet } from "@content/ambulance";
 import type { Locale } from "@/lib/i18n";
 
 /**
@@ -441,7 +442,7 @@ const fr: Dict = {
     },
     serviceCityDescription: {
       ambulance: (c) =>
-        `Ambulance privée à ${c} 24h/24, y compris en urgence : patient assis ou allongé, vers l'hôpital, la clinique ou le domicile. Délai et tarif annoncés au téléphone.`,
+        `Ambulance privée à ${c} 24h/24, même en urgence : ${ambulanceFleet.vehicles} véhicules, patient assis ou allongé, vers l'hôpital ou la clinique. Délai et tarif au téléphone.`,
       "soins-infirmiers-a-domicile": (c) =>
         `Infirmier à domicile à ${c} : un infirmier vient chez vous pour les injections, perfusions et pansements prescrits. Tarif annoncé à l'avance.`,
     },
@@ -653,7 +654,7 @@ const en: Dict = {
     },
     serviceCityDescription: {
       ambulance: (c) =>
-        `Ambulance in ${c} 24/7, urgent calls included: patient sitting or lying down, to hospital or home. Waiting time and fee given by phone.`,
+        `Private ambulance in ${c} 24/7, urgent calls included: ${ambulanceFleet.vehicles} vehicles, patient sitting or lying down, to hospital or home. Fee given by phone.`,
       "soins-infirmiers-a-domicile": (c) =>
         `Home nurse in ${c}: a nurse comes to your home for prescribed injections, infusions and dressings. Fee quoted in advance.`,
     },
@@ -850,7 +851,7 @@ const ar: Dict = {
     },
     serviceCityDescription: {
       ambulance: (c) =>
-        `سيارة إسعاف في ${c} على مدار الساعة، حتى في الحالات المستعجلة: مريض جالس أو ممدد، نحو المستشفى أو المنزل. تُعلن لك المدة والسعر عبر الهاتف.`,
+        `سيارة إسعاف خاصة في ${c} على مدار الساعة، حتى في الحالات المستعجلة: ${ambulanceFleet.vehicles} سيارات، مريض جالس أو ممدد، نحو المستشفى أو المنزل. تُعلن لك المدة والسعر عبر الهاتف.`,
       "soins-infirmiers-a-domicile": (c) =>
         `ممرض في المنزل في ${c}: يأتي ممرض إلى منزلك للحقن والمحاليل الوريدية والضمادات الموصوفة. ونعلن السعر مسبقًا.`,
     },

@@ -1,4 +1,5 @@
 import type { CitySlug, ServiceSlug } from "../schema";
+import { ambulanceFleet } from "../ambulance";
 
 /**
  * Real prose for service x city spoke pages. Same rules as every other
@@ -36,7 +37,7 @@ Le transport sanitaire répond à un besoin précis : déplacer une personne qui
 
 **Dans tous les quartiers de Casablanca**
 
-L'ambulance se déplace dans toute l'agglomération : à l'est, Sidi Bernoussi, Ain Sebaâ, Sidi Moumen, Hay Mohammadi, Roches Noires, Moulay Rachid et Ben M'Sick ; au centre, Maarif, Gauthier, Racine, Bourgogne, Belvédère, Derb Sultan, Sidi Belyout et Mers Sultan ; au sud et à l'ouest, Anfa, Ain Diab, Oasis (Al Waha), Californie, Hay Hassani, Ain Chock, Sidi Othmane, Sidi Maarouf et Beauséjour. Hors de la ville, la même ambulance dessert [Bouskoura](/ambulance/bouskoura), [Dar Bouazza](/ambulance/dar-bouazza) et [Mohammedia](/ambulance/mohammedia).
+Nos ${ambulanceFleet.vehicles} ambulances partent de deux bases, le centre-ville de Casablanca et Dar Bouazza, et se déplacent dans toute l'agglomération : à l'est, Sidi Bernoussi, Ain Sebaâ, Sidi Moumen, Hay Mohammadi, Roches Noires, Moulay Rachid et Ben M'Sick ; au centre, Maarif, Gauthier, Racine, Bourgogne, Belvédère, Derb Sultan, Sidi Belyout et Mers Sultan ; au sud et à l'ouest, Anfa, Ain Diab, Oasis (Al Waha), Californie, Hay Hassani, Ain Chock, Sidi Othmane, Sidi Maarouf et Beauséjour. Hors de la ville, la même ambulance dessert [Bouskoura](/ambulance/bouskoura), [Dar Bouazza](/ambulance/dar-bouazza) et [Mohammedia](/ambulance/mohammedia).
 
 Casablanca pose ses propres contraintes. L'agglomération s'étend sur des dizaines de kilomètres et un trajet entre Ain Sebaâ et Sidi Maarouf n'a rien à voir, en durée, avec la même distance ailleurs. Aux heures de pointe, l'itinéraire compte autant que la distance, et c'est pourquoi la destination exacte est demandée dès l'appel plutôt qu'au moment du départ.
 
@@ -47,6 +48,10 @@ L'accès au domicile est l'autre variable. Beaucoup d'immeubles du centre et des
 **Ce qu'on vous demande au téléphone**
 
 Les informations utiles au moment de l'appel sont toujours les mêmes : l'adresse complète avec l'étage, l'établissement de destination, si le patient peut se tenir assis, s'il est sous oxygène ou porteur d'une perfusion, et un numéro joignable.
+
+**Longues distances et aéroport**
+
+L'ambulance ne s'arrête pas aux limites de la ville. Elle assure aussi les transferts vers Rabat, Marrakech, Agadir ou une autre ville du Maroc, et les trajets vers l'aéroport Mohammed V, pour un patient qui prend l'avion ou qui arrive à Casablanca. Pour un long trajet, précisez dès l'appel l'adresse d'arrivée et l'heure à laquelle le patient y est attendu : le départ est calé sur ces deux éléments, et le tarif vous est annoncé avant de partir.
 
 **Combien coûte une ambulance à Casablanca ?**
 
@@ -158,6 +163,8 @@ Pour les patients qui rentrent d'une hospitalisation, le compte-rendu de sortie 
     intro:
       "Une ambulance 24h/24 depuis ou vers Dar Bouazza, y compris en urgence, pour un patient qui ne peut pas utiliser un véhicule ordinaire : urgences, sortie d'hospitalisation, examen programmé, transfert entre deux établissements. Le délai et le tarif vous sont annoncés au téléphone, avant le départ.",
     body: `Dar Bouazza a une géographie qui compte pour un transport sanitaire. La commune ne s'organise pas autour d'un centre unique : elle s'étire le long de la route côtière qui relie Casablanca à El Jadida, en une succession de résidences, de villas et de lotissements. Deux adresses qui portent le même nom de secteur peuvent donc être séparées par une distance importante, et c'est pourquoi on vous demande au téléphone non seulement l'adresse, mais le point précis où quitter la route principale.
+
+Dar Bouazza est l'une des deux bases d'où partent nos ${ambulanceFleet.vehicles} ambulances, avec le centre-ville de Casablanca.
 
 Le sens du trajet et l'heure changent réellement la durée. La route côtière se charge l'été aux heures de sortie de plage, alors qu'elle reste fluide le reste de l'année. Pour un rendez-vous à heure fixe ou une admission programmée, réserver à l'avance permet de caler le départ en conséquence plutôt que de découvrir le trafic en route.
 

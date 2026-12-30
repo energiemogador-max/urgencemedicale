@@ -1,5 +1,6 @@
 import { GEO_MULTIPLIED_SERVICE_SLUGS } from "./schema";
 import type { Service } from "./schema";
+import { ambulanceFleet } from "./ambulance";
 
 /**
  * The non-consultation services the operator confirmed they offer.
@@ -42,7 +43,9 @@ const SERVICE_ENTRIES: Service[] = [
       "Une ambulance 24h/24 et 7j/7, y compris en urgence et la nuit, pour une personne dont l'état ne permet pas un véhicule ordinaire : vers les urgences d'un hôpital ou d'une clinique, entre deux établissements, ou pour un retour au domicile. La demande se fait par téléphone, et le délai vous est annoncé avant le départ.",
     body: `Notre ambulance roule 24h/24 et 7j/7, y compris en urgence : de jour comme de nuit, le week-end et les jours fériés, un appel suffit pour qu'un véhicule parte, et le délai vous est annoncé au téléphone selon l'heure et la destination.
 
-Elle transporte une personne qui ne peut pas prendre un véhicule ordinaire, que le trajet soit pressant ou prévu : un patient à conduire aux urgences d'un hôpital ou d'une clinique, une personne âgée qui a chuté et ne peut plus se relever, un transfert urgent entre deux établissements, mais aussi un examen à heure fixe, un retour au domicile après une hospitalisation, ou le transfert vers une clinique qui dispose d'un plateau technique dont la première ne dispose pas. Le trajet se fait par la route, à l'intérieur du territoire marocain.
+Nos ${ambulanceFleet.vehicles} ambulances partent de deux bases, le centre-ville de Casablanca et Dar Bouazza. Elles assurent les trajets dans l'agglomération comme les longues distances : Rabat, Marrakech, Agadir ou l'aéroport Mohammed V.
+
+L'ambulance transporte une personne qui ne peut pas prendre un véhicule ordinaire, que le trajet soit pressant ou prévu : un patient à conduire aux urgences d'un hôpital ou d'une clinique, une personne âgée qui a chuté et ne peut plus se relever, un transfert urgent entre deux établissements, mais aussi un examen à heure fixe, un retour au domicile après une hospitalisation, ou le transfert vers une clinique qui dispose d'un plateau technique dont la première ne dispose pas. Le trajet se fait par la route, à l'intérieur du territoire marocain.
 
 Une seule situation demande d'appeler d'abord les secours publics : l'urgence vitale. Si quelqu'un ne respire plus normalement, a perdu connaissance, saigne abondamment ou vient d'avoir un accident grave, appelez immédiatement le 141 (SAMU) ou le 15 (Protection civile) : leurs équipes disposent des moyens de réanimation et de la priorité de circulation nécessaires.
 
