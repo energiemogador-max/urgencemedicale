@@ -441,7 +441,7 @@ const fr: Dict = {
     },
     serviceCityDescription: {
       ambulance: (c) =>
-        `Ambulance à ${c} 24h/24, y compris en urgence : patient assis ou allongé, vers l'hôpital ou à domicile. Délai et tarif annoncés au téléphone.`,
+        `Ambulance privée à ${c} 24h/24, y compris en urgence : patient assis ou allongé, vers l'hôpital, la clinique ou le domicile. Délai et tarif annoncés au téléphone.`,
       "soins-infirmiers-a-domicile": (c) =>
         `Infirmier à domicile à ${c} : un infirmier vient chez vous pour les injections, perfusions et pansements prescrits. Tarif annoncé à l'avance.`,
     },
@@ -451,8 +451,8 @@ const fr: Dict = {
       ambulance:
         "Ambulance privée 24h/24, y compris en urgence : patient assis ou allongé, vers l'hôpital ou entre deux cliniques. Délai et tarif annoncés au téléphone.",
     },
-    serviceCityTitle: { ambulance: (c) => `Ambulance en urgence à ${c}, 24h/24` },
-    serviceCityHero: { ambulance: "Ambulance 24h/24 et en urgence à" },
+    serviceCityTitle: { ambulance: (c) => `Ambulance ${c} 24h/24, privée et en urgence` },
+    serviceCityHero: { ambulance: "Ambulance privée 24h/24 et en urgence à" },
     /*
      * "Généraliste", because that is the word people use: Search Console
      * (3 months to 2026-10-04) shows "generaliste ain chock", "generaliste

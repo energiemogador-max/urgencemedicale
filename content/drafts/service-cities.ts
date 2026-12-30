@@ -20,17 +20,39 @@ export const SERVICE_CITY_DRAFTS: Partial<Record<string, { intro: string; body: 
    * not an emergency service"; they now say it leaves at any hour, with no
    * delay promised (it is given on the phone). A life-threatening emergency
    * still goes to 141/15 first: nothing confirms resuscitation equipment.
+   *
+   * 2026-12-31: Casablanca gets sections, and the quartiers people type after
+   * "ambulance" (Search Console, Oct–Dec 2026: "ambulance bernoussi" 106
+   * impressions, "ambulance ain sebaa" 52, "ambulance sidi moumen", "ambulance
+   * waha"), all at positions 56-71 against a page that named two of them. Same
+   * facts as before, no figure: the price paragraph sends to the guide.
    */
   "ambulance:casablanca": {
     intro:
       "Une ambulance à Casablanca 24h/24, y compris en urgence et la nuit, vers ou depuis un établissement de santé, avec un véhicule adapté à l'état du patient. Le délai et le tarif vous sont annoncés au téléphone, avant le départ.",
-    body: `Le transport sanitaire répond à un besoin précis : déplacer une personne qui ne peut pas prendre un véhicule ordinaire. Un patient à conduire aux urgences en pleine nuit, une sortie d'hospitalisation avec un patient qui ne tient pas assis, un transfert entre deux établissements pour un examen, une admission programmée, un retour à domicile après une intervention — ce sont des trajets où la position allongée, la présence d'un accompagnant formé et un véhicule équipé changent tout.
+    body: `**Une ambulance privée à Casablanca, à toute heure**
+
+Le transport sanitaire répond à un besoin précis : déplacer une personne qui ne peut pas prendre un véhicule ordinaire. Un patient à conduire aux urgences en pleine nuit, une sortie d'hospitalisation avec un patient qui ne tient pas assis, un transfert entre deux établissements pour un examen, une admission programmée, un retour à domicile après une intervention — ce sont des trajets où la position allongée, la présence d'un accompagnant formé et un véhicule équipé changent tout.
+
+**Dans tous les quartiers de Casablanca**
+
+L'ambulance se déplace dans toute l'agglomération : à l'est, Sidi Bernoussi, Ain Sebaâ, Sidi Moumen, Hay Mohammadi, Roches Noires, Moulay Rachid et Ben M'Sick ; au centre, Maarif, Gauthier, Racine, Bourgogne, Belvédère, Derb Sultan, Sidi Belyout et Mers Sultan ; au sud et à l'ouest, Anfa, Ain Diab, Oasis (Al Waha), Californie, Hay Hassani, Ain Chock, Sidi Othmane, Sidi Maarouf et Beauséjour. Hors de la ville, la même ambulance dessert [Bouskoura](/ambulance/bouskoura), [Dar Bouazza](/ambulance/dar-bouazza) et [Mohammedia](/ambulance/mohammedia).
 
 Casablanca pose ses propres contraintes. L'agglomération s'étend sur des dizaines de kilomètres et un trajet entre Ain Sebaâ et Sidi Maarouf n'a rien à voir, en durée, avec la même distance ailleurs. Aux heures de pointe, l'itinéraire compte autant que la distance, et c'est pourquoi la destination exacte est demandée dès l'appel plutôt qu'au moment du départ.
 
+**L'accès au domicile, à signaler dès l'appel**
+
 L'accès au domicile est l'autre variable. Beaucoup d'immeubles du centre et des quartiers anciens n'ont pas d'ascenseur, ou en ont un trop étroit pour un brancard. Certaines rues ne permettent pas à un véhicule de stationner devant la porte. Signaler l'étage, la présence ou non d'un ascenseur, et si le patient peut descendre assis ou doit être porté, permet d'envoyer le véhicule et l'équipe adaptés du premier coup.
 
+**Ce qu'on vous demande au téléphone**
+
 Les informations utiles au moment de l'appel sont toujours les mêmes : l'adresse complète avec l'étage, l'établissement de destination, si le patient peut se tenir assis, s'il est sous oxygène ou porteur d'une perfusion, et un numéro joignable.
+
+**Combien coûte une ambulance à Casablanca ?**
+
+Il n'y a pas de prix unique : le tarif dépend de la distance, du fait que le patient voyage assis ou allongé, du matériel nécessaire pendant le trajet et des conditions d'accès aux deux adresses. Il vous est annoncé au téléphone, avant le départ, et ne change pas à l'arrivée. Ce qui fait varier le prix est détaillé dans [notre guide sur le prix d'une ambulance privée au Maroc](/conseils/prix-ambulance-privee-maroc).
+
+**En urgence, de jour comme de nuit**
 
 En urgence, l'ambulance part à toute heure, de jour comme de nuit. Une seule situation demande d'appeler d'abord les secours : la détresse vitale — douleur thoracique, difficulté à respirer, perte de connaissance, saignement important, suites d'un accident grave. Appelez alors immédiatement le 141 (SAMU) ou le 15 (Protection civile), qui disposent des moyens de réanimation et de la priorité de circulation.`,
   },

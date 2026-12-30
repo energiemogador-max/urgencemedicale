@@ -42,11 +42,18 @@ const ANSWER_ENGINES = [
 
 const BULK_SCRAPERS = ["CCBot", "Bytespider", "Amazonbot", "meta-externalagent", "PetalBot", "Diffbot", "Omgilibot"];
 
+/*
+ * /api/ is the Worker's endpoints (chat, call statistics), never a page.
+ * Search Console (2026-12-30) listed /api/track among the 404s after Googlebot
+ * found it in a page's script.
+ */
+const PRIVATE = ["/admin", "/api/"];
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: "*", allow: "/", disallow: "/admin" },
-      ...ANSWER_ENGINES.map((userAgent) => ({ userAgent, allow: "/", disallow: "/admin" })),
+      { userAgent: "*", allow: "/", disallow: PRIVATE },
+      ...ANSWER_ENGINES.map((userAgent) => ({ userAgent, allow: "/", disallow: PRIVATE })),
       ...BULK_SCRAPERS.map((userAgent) => ({ userAgent, disallow: "/" })),
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
