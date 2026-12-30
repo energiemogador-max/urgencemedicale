@@ -56,10 +56,20 @@ function Crumbs({ locale, label, path }: { locale: Locale; label: string; path: 
 // Tarifs
 // ---------------------------------------------------------------------------
 
+/*
+ * Search Console (3 months to 2026-12-28): /tarifs drew 507 impressions at
+ * position 7.7 under the bare title "Tarifs", and the searches that bring
+ * people here say "prix" with the city ("médecin à domicile casablanca prix").
+ * The result now answers in the title itself: both prices, from the pricing
+ * data, so they can never disagree with the page.
+ */
 const TARIFS = {
   fr: {
     title: "Tarifs",
-    description: "Nos tarifs de consultation à domicile, en toute transparence — jour, nuit et weekend.",
+    heading: "Tarifs du médecin à domicile",
+    metaTitle: (day: string, night: string) => `Prix médecin à domicile Casablanca : ${day} à ${night} MAD`,
+    description: (day: string, night: string) =>
+      `Médecin à domicile : ${day} MAD le jour (7h-20h) et le week-end, ${night} MAD la nuit et les jours fériés, déplacement compris. Tarif annoncé avant la visite.`,
     lead: "Le tarif applicable vous est annoncé au téléphone avant que vous ne confirmiez la visite, et ne change pas à l'arrivée du médecin.",
     includedTitle: "Ce que comprend la consultation",
     included: [
@@ -73,7 +83,10 @@ const TARIFS = {
   },
   en: {
     title: "Fees",
-    description: "Our home consultation fees, published openly — daytime, night and weekend.",
+    heading: "Doctor home visit fees",
+    metaTitle: (day: string, night: string) => `Doctor home visit fees, Casablanca: ${day} to ${night} MAD`,
+    description: (day: string, night: string) =>
+      `Doctor at home: ${day} MAD by day (7am-8pm) and at weekends, ${night} MAD at night and on public holidays, travel included. Fee quoted before the visit.`,
     lead: "The fee that applies is quoted on the phone before you confirm the visit, and does not change when the doctor arrives.",
     includedTitle: "What the consultation includes",
     included: [
@@ -87,7 +100,10 @@ const TARIFS = {
   },
   ar: {
     title: "الأسعار",
-    description: "أسعار الاستشارة في المنزل، منشورة بكل شفافية — النهار والليل ونهاية الأسبوع.",
+    heading: "أسعار الطبيب في المنزل",
+    metaTitle: (day: string, night: string) => `سعر الطبيب في المنزل بالدار البيضاء: ${day} إلى ${night} درهم`,
+    description: (day: string, night: string) =>
+      `طبيب في المنزل: ${day} درهم نهارًا (من 7 صباحًا إلى 8 مساءً) وفي نهاية الأسبوع، و${night} درهم ليلًا وأيام العطل، مع التنقل. يُعلن السعر قبل الزيارة.`,
     lead: "نخبرك بالسعر المطبق عبر الهاتف قبل أن تؤكد الزيارة، ولا يتغير عند وصول الطبيب.",
     includedTitle: "ما تشمله الاستشارة",
     included: [
@@ -103,7 +119,9 @@ const TARIFS = {
 
 export function tarifsMetadata(locale: Locale = "fr"): Metadata {
   const x = TARIFS[locale];
-  return pageMetadata({ title: x.title, description: x.description, path: paths.tarifs(), locale });
+  const [day, night] = api(locale).content.pricing.tiers.map((tier) => tier.amountMad);
+  if (!day || !night) throw new Error("Tarifs title needs the day and the night price (content/pricing.ts)");
+  return pageMetadata({ title: x.metaTitle(day, night), description: x.description(day, night), path: paths.tarifs(), locale });
 }
 
 export function TarifsPage({ locale = "fr" }: { locale?: Locale }) {
@@ -113,7 +131,7 @@ export function TarifsPage({ locale = "fr" }: { locale?: Locale }) {
     <main className="mx-auto max-w-5xl px-4 py-10">
       <JsonLd data={buildOffers()} />
       <Crumbs locale={locale} label={x.title} path={paths.tarifs()} />
-      <h1 className="mt-2 text-3xl font-bold text-ink">{x.title}</h1>
+      <h1 className="mt-2 text-3xl font-bold text-ink">{x.heading}</h1>
       <Lead>{x.lead}</Lead>
       <TrustBlock locale={locale} {...getTrustBlockProps()} />
 
@@ -153,6 +171,7 @@ export function TarifsPage({ locale = "fr" }: { locale?: Locale }) {
 const DOCTORS = {
   fr: {
     title: "Nos médecins",
+    metaTitle: "Nos médecins à domicile, inscrits à l'Ordre",
     description: "Les médecins qui interviennent à domicile, avec leur numéro d'inscription à l'Ordre National des Médecins.",
     lead: "Chaque médecin qui se déplace chez vous est nommément identifié et inscrit à l'Ordre National des Médecins. Son numéro d'inscription est public et vérifiable.",
     team: "L'équipe",
@@ -160,6 +179,7 @@ const DOCTORS = {
   },
   en: {
     title: "Our doctors",
+    metaTitle: "Our home-visit doctors, registered with the Ordre",
     description: "The doctors who make home visits, with their registration number at the Ordre National des Médecins.",
     lead: "Every doctor who comes to your home is identified by name and registered with the Ordre National des Médecins, Morocco's medical council. Their registration number is public and can be checked.",
     team: "The team",
@@ -167,6 +187,7 @@ const DOCTORS = {
   },
   ar: {
     title: "أطباؤنا",
+    metaTitle: "أطباؤنا في المنزل، مسجلون في هيئة الأطباء",
     description: "الأطباء الذين يقومون بالزيارات المنزلية، مع أرقام تسجيلهم في الهيئة الوطنية للطبيبات والأطباء.",
     lead: "كل طبيب يتنقل إلى منزلك معروف باسمه ومسجل في الهيئة الوطنية للطبيبات والأطباء. ورقم تسجيله عمومي ويمكن التحقق منه.",
     team: "الفريق",
@@ -176,7 +197,7 @@ const DOCTORS = {
 
 export function nosMedecinsMetadata(locale: Locale = "fr"): Metadata {
   const x = DOCTORS[locale];
-  return pageMetadata({ title: x.title, description: x.description, path: paths.nosMedecins(), locale });
+  return pageMetadata({ title: x.metaTitle, description: x.description, path: paths.nosMedecins(), locale });
 }
 
 export function NosMedecinsPage({ locale = "fr" }: { locale?: Locale }) {
@@ -221,14 +242,14 @@ export function NosMedecinsPage({ locale = "fr" }: { locale?: Locale }) {
 // ---------------------------------------------------------------------------
 
 const ABOUT = {
-  fr: { title: "À propos", heading: (b: string) => `À propos de ${b}`, minutes: "minutes" },
-  en: { title: "About us", heading: (b: string) => `About ${b}`, minutes: "minutes" },
-  ar: { title: "من نحن", heading: (b: string) => `عن ${b}`, minutes: "دقيقة" },
+  fr: { title: "À propos", metaTitle: "À propos : médecins à domicile 24h/24", heading: (b: string) => `À propos de ${b}`, minutes: "minutes" },
+  en: { title: "About us", metaTitle: "About us: doctors at home, 24/7", heading: (b: string) => `About ${b}`, minutes: "minutes" },
+  ar: { title: "من نحن", metaTitle: "من نحن: أطباء في المنزل على مدار الساعة", heading: (b: string) => `عن ${b}`, minutes: "دقيقة" },
 };
 
 export function aProposMetadata(locale: Locale = "fr"): Metadata {
   const { content } = api(locale);
-  return pageMetadata({ title: ABOUT[locale].title, description: content.aboutPage.intro, path: paths.aPropos(), locale });
+  return pageMetadata({ title: ABOUT[locale].metaTitle, description: content.aboutPage.intro, path: paths.aPropos(), locale });
 }
 
 export function AProposPage({ locale = "fr" }: { locale?: Locale }) {
@@ -265,21 +286,27 @@ export function AProposPage({ locale = "fr" }: { locale?: Locale }) {
 const CONTACT = {
   fr: {
     title: "Contact",
-    description: (b: string, p: string) => `Contactez ${b} — ${p}.`,
+    metaTitle: "Contact : médecin à domicile 24h/24",
+    description: (p: string, r: string) =>
+      `Appelez le ${p} ou écrivez-nous sur WhatsApp : un médecin vient chez vous à Casablanca ou Rabat en ${r} min, 24h/24.`,
     lead: "Le téléphone est le moyen le plus rapide de faire venir un médecin. Le délai et le tarif vous sont annoncés pendant l'appel.",
     address: "Adresse",
     minutes: "minutes",
   },
   en: {
     title: "Contact",
-    description: (b: string, p: string) => `Contact ${b} — ${p}.`,
+    metaTitle: "Contact us: doctor at home, 24/7",
+    description: (p: string, r: string) =>
+      `Call ${p} or message us on WhatsApp: a doctor comes to your home in Casablanca or Rabat within ${r} min, 24/7.`,
     lead: "The phone is the fastest way to get a doctor to you. The expected delay and the fee are given during the call.",
     address: "Address",
     minutes: "minutes",
   },
   ar: {
     title: "اتصل بنا",
-    description: (b: string, p: string) => `اتصل بـ ${b} — ${p}.`,
+    metaTitle: "اتصل بنا: طبيب في المنزل على مدار الساعة",
+    description: (p: string, r: string) =>
+      `اتصل على ${p} أو راسلنا عبر واتساب: يأتي طبيب إلى منزلك في الدار البيضاء أو الرباط خلال ${r} دقيقة، على مدار الساعة.`,
     lead: "الهاتف هو أسرع وسيلة لطلب طبيب. ونخبرك بالمدة المتوقعة والسعر أثناء المكالمة.",
     address: "العنوان",
     minutes: "دقيقة",
@@ -290,8 +317,8 @@ export function contactMetadata(locale: Locale = "fr"): Metadata {
   const { content } = api(locale);
   const x = CONTACT[locale];
   return pageMetadata({
-    title: x.title,
-    description: x.description(content.business.legalName, content.business.phoneDisplay),
+    title: x.metaTitle,
+    description: x.description(content.business.phoneDisplay, dict(locale).range(content.business.defaultResponseTimeMinutes)),
     path: paths.contact(),
     locale,
   });
@@ -364,7 +391,8 @@ const BOOKING = {
   fr: {
     crumb: "Réserver",
     title: "Réserver un médecin à domicile",
-    description: "Réservez la visite d'un médecin à domicile.",
+    description:
+      "Réservez un médecin à domicile par téléphone ou WhatsApp : l'adresse, l'âge du patient et le motif suffisent. Délai et tarif confirmés pendant l'appel.",
     lead: "Pour une prise en charge immédiate, appelez directement — c'est le moyen le plus rapide de faire venir un médecin, et le délai vous est confirmé pendant l'appel.",
     asked: "Ce qu'on vous demandera",
     items: [
@@ -377,7 +405,8 @@ const BOOKING = {
   en: {
     crumb: "Book",
     title: "Book a doctor at home",
-    description: "Book a home visit from a doctor.",
+    description:
+      "Book a doctor at home by phone or WhatsApp: the address, the patient's age and the reason are all we need. Delay and fee confirmed during the call.",
     lead: "For immediate care, call directly — it is the fastest way to get a doctor to you, and the expected delay is confirmed during the call.",
     asked: "What we will ask you",
     items: [
@@ -390,7 +419,8 @@ const BOOKING = {
   ar: {
     crumb: "الحجز",
     title: "احجز طبيبًا في المنزل",
-    description: "احجز زيارة طبيب في منزلك.",
+    description:
+      "احجز طبيبًا في المنزل عبر الهاتف أو واتساب: يكفي العنوان وعمر المريض وسبب الاستشارة. نؤكد لك المدة والسعر أثناء المكالمة.",
     lead: "للتكفل الفوري، اتصل مباشرة — فهي أسرع وسيلة لطلب طبيب، ونؤكد لك المدة أثناء المكالمة.",
     asked: "ما الذي سنطلبه منك",
     items: [
