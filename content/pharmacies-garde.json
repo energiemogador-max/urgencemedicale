@@ -1,6 +1,6 @@
 {
   "casablanca": {
-    "collectedAt": "2026-12-30T12:13:16.935Z",
+    "collectedAt": "2026-12-30T19:54:10.202Z",
     "forDate": "2026-12-30",
     "entries": [
       {
@@ -64,7 +64,7 @@
       },
       {
         "name": "Pharmacie AlAhd El Jadid",
-        "address": "43 bd de la Grande Ceinture (h.Mohammadi) Hay Mohammadi Casablanca",
+        "address": "43, bd de la Grande Ceinture (h.Mohammadi)",
         "phone": "+212522601246",
         "kind": "jour",
         "district": "Hay Mohammadi",
@@ -85,7 +85,7 @@
       },
       {
         "name": "Pharmacie Benhima",
-        "address": "24 cité Sidi Bernoussi - Casablanca Cplexe Bayti Sakan GH3 Sidi Bernoussi",
+        "address": "24 cité sidi bernoussi - casablanca cplexe bayti sakan gh3 sidi bernoussi",
         "phone": "+212522351516",
         "kind": "24h",
         "district": "Sidi Bernoussi",
@@ -136,10 +136,10 @@
       },
       {
         "name": "Pharmacie Beyrouth",
-        "address": "99BIS RUE BAROUTH HAY LAAYOUNE EL FIDA",
+        "address": "99 Bis, rue de Beyrouth, hay Laâyoune",
         "phone": "+212522855948",
-        "kind": "jour",
-        "district": "el Fida Mers Sultan",
+        "kind": "24h",
+        "district": "el Fida et Mers Sultan",
         "lat": 33.572373,
         "lon": -7.601473,
         "sources": [
@@ -224,7 +224,7 @@
       },
       {
         "name": "Pharmacie Dadi",
-        "address": "500, bd de Dakhla Jamila 5, cité Djemaâ Casablanca",
+        "address": "500, bd de Dakhla Jamila 5, cité Djemaa",
         "phone": "+212522372828",
         "kind": "jour",
         "district": "Sbata",
@@ -239,9 +239,10 @@
       },
       {
         "name": "Pharmacie Dawdia",
-        "address": "hay El Wifak 1 rue 13 n°85 Oulfa Casablanca",
+        "address": "hay El Wifak 1, rue 13 n°85",
         "phone": "+212522901424",
-        "kind": "jour",
+        "kind": "24h",
+        "district": "Hay Hassani et el Oulfa",
         "sources": [
           {
             "name": "aidoctor.ma",
@@ -253,7 +254,7 @@
       },
       {
         "name": "Pharmacie de la Découverte",
-        "address": "7, lotiss. Al Moustakbal, rte 1029 Sidi Maârouf Casablanca",
+        "address": "7 lotiss. Al Moustakbal rte 1029 Sidi Maârouf",
         "phone": "+212522973223",
         "kind": "jour",
         "district": "Sidi Maarouf",
@@ -323,7 +324,7 @@
       },
       {
         "name": "Pharmacie du Centre",
-        "address": "387 bd Mohammed V Belvédère Casablanca",
+        "address": "387 bd Mohammed V",
         "phone": "+212522405259",
         "kind": "jour",
         "district": "Belvedere et Roches Noires",
@@ -520,9 +521,9 @@
       },
       {
         "name": "Pharmacie Hay Hakam",
-        "address": "Boulevard Ibn Tachfine, rue 21 n 40, quartier Hay Hakam I hay mohammadi",
+        "address": "bd Ibn Tachfine, rue 21 n°40, Hakam I",
         "phone": "+212522624648",
-        "kind": "jour",
+        "kind": "24h",
         "district": "Hay Mohammadi",
         "lat": 33.58336,
         "lon": -7.573518,
@@ -562,7 +563,7 @@
       },
       {
         "name": "Pharmacie Hay Zarhoune",
-        "address": "hay Sidi Moumen tranche n°2B Sect. 3 n°13 n°5 Casablanca",
+        "address": "hay Sidi Moumen tranche n°2B Sect. 3 n°13 n°5",
         "phone": "+212522708584",
         "kind": "jour",
         "district": "Sidi Moumen",
@@ -699,7 +700,7 @@
       },
       {
         "name": "Pharmacie Kamar",
-        "address": "96, av. Mokhtar Ben Ahmed Guernaoui Hay Saada Casablanca",
+        "address": "96 av. Mokhtar B.Ahmed Guernaoui Hay Saada",
         "phone": "+212522739493",
         "kind": "jour",
         "district": "Sidi Bernoussi",
@@ -720,9 +721,10 @@
       },
       {
         "name": "Pharmacie Krimat",
-        "address": "341 boulevard Panoramique Aïn Chok Casablanca",
+        "address": "341, bd Panoramique",
         "phone": "+212522527135",
         "kind": "jour",
+        "district": "Ain Chock",
         "sources": [
           {
             "name": "aidoctor.ma",
@@ -762,7 +764,7 @@
       },
       {
         "name": "Pharmacie la Perle Bleue",
-        "address": "68, av de la Plage (Aïn Sebâa) Casablanca",
+        "address": "68 av de la Plage (Aïn Sebâa) El Gantour",
         "phone": "+212522673368",
         "kind": "jour",
         "district": "Ain Sebaa",
@@ -804,7 +806,7 @@
       },
       {
         "name": "Pharmacie Laâfou",
-        "address": "derb Laafou rue 34 n°43/45 Derb El Kabir Casablanca",
+        "address": "derb Laafou rue 34 n°43/45",
         "phone": "+212522813583",
         "kind": "jour",
         "district": "el Fida et Mers Sultan",
@@ -956,7 +958,7 @@
       },
       {
         "name": "Pharmacie Moulay Cherif",
-        "address": "1 rue Abou Ali Kali Hay Mohammadi Casablanca",
+        "address": "1 rue Abou Ali Kali",
         "phone": "+212522620226",
         "kind": "jour",
         "district": "Hay Mohammadi",
@@ -1006,9 +1008,10 @@
       },
       {
         "name": "Pharmacie Nice",
-        "address": "1 avenue de Nice Quartier bourgogne",
+        "address": "1, avenue de Nice . près marché lehjajma",
         "phone": "+212522949339",
         "kind": "jour",
+        "district": "Bourgogne",
         "sources": [
           {
             "name": "aidoctor.ma",
@@ -1098,7 +1101,7 @@
       },
       {
         "name": "Pharmacie Riad El Oulfa",
-        "address": "lotiss. Riad El Oulfa, Gh 5 n°241 Casablanca",
+        "address": "lot Riad El Oulfa Gh 5 n°241 Farah 1",
         "phone": "+212522914578",
         "kind": "jour",
         "district": "Hay Hassani et el Oulfa",
@@ -1119,9 +1122,10 @@
       },
       {
         "name": "Pharmacie Route de Rabat",
-        "address": "route de Rabat (r.p. 1), résid. Al Manare n°4 Casablanca",
+        "address": "Route de Rabat (rond-point1), Résidence. Al Manare N°4. Bloc B. Bernoussi.",
         "phone": "+212522663278",
         "kind": "jour",
+        "district": "Ain Sebaa",
         "sources": [
           {
             "name": "aidoctor.ma",
@@ -1133,7 +1137,7 @@
       },
       {
         "name": "Pharmacie Slaoui",
-        "address": "154 bd du Fouarat hay Mohammadi Casablanca",
+        "address": "154, bd du Fouarat, hay Mohammadi",
         "phone": "+212522626245",
         "kind": "jour",
         "district": "Hay Mohammadi",
@@ -1182,10 +1186,10 @@
       },
       {
         "name": "Pharmacie Tessema",
-        "address": "168-170,BD El Joulane-Cite Djamaa",
+        "address": "168, avenue Joulan - ex D, Jamila 6 (cité Djemaa)",
         "phone": "+212522556969",
-        "kind": "jour",
-        "district": "Benmsik",
+        "kind": "24h",
+        "district": "Sbata",
         "sources": [
           {
             "name": "aidoctor.ma",
@@ -1211,7 +1215,7 @@
       },
       {
         "name": "Pharmacie Victoria",
-        "address": "21, avenue de Nice ang. rue Ahmed Benbouchta Casablanca",
+        "address": "21 avenue de Nice ang. rue Ahmed Benbouchta Hassan",
         "phone": "+212522391466",
         "kind": "jour",
         "district": "Ville Bourgogne Maarif",
@@ -1232,7 +1236,7 @@
       },
       {
         "name": "Pharmacie Vidal",
-        "address": "404 bd de la Grande Ceinture (A.Sebaa) Aïn Sebaâ Casablanca",
+        "address": "404 bd de la Grande Ceinture (A.Sebaa) El Gantour",
         "phone": "+212522343218",
         "kind": "24h",
         "district": "Ain Sebaa",
