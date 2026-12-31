@@ -55,8 +55,8 @@ export const business: Business = {
     "https://www.google.com/search?kgmid=/g/11p1vxs9c3",
   ],
   // Opens Google's "write a review" form for the listing above. Turns on the
-  // dashboard's "Demander un avis" WhatsApp button after each finished visit,
-  // and the "leave a review" links on the site.
+  // "Demander un avis Google" box of the dashboard (WhatsApp message to a
+  // patient) and the "leave a review" links on the site.
   //
   // The official short link from Google Business Profile Manager ("Ask for
   // reviews"), supplied by the operator on 2026-12-01. It encodes the same

@@ -37,6 +37,7 @@
        their data is still in the Firebase database, untouched.
     3. The site's phone number, shown in the header, with a "Modifier" button
        for administrators (see the "Numéro du site" section of the script).
+    4. Ask a patient for a Google review by WhatsApp (see "Demander un avis").
 -->
 <style>
   :root{
@@ -208,6 +209,10 @@
   .actions.end{justify-content:flex-end}
   .check{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;margin:0;cursor:pointer}
   .check input{width:18px;height:18px;margin:0}
+  .ask{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) auto auto;align-items:end}
+  .ask .btn{min-height:42px}
+  .ask + .msg{margin:12px 0 0}
+  @media (max-width:760px){.ask{grid-template-columns:minmax(0,1fr) auto}.ask .f{grid-column:1/-1}}
   .search{flex:1 1 200px;max-width:320px;width:auto}
   .msg{padding:10px 12px;border-radius:10px;background:var(--bad-bg);color:var(--bad);font-weight:600;font-size:14px;margin-bottom:12px}
   .msg.okmsg{background:var(--ok-bg);color:var(--ok)}
@@ -291,6 +296,21 @@
       </div>
       <p id="cmp" class="note cap"></p>
     </div>
+
+    <form id="rv" class="card" novalidate hidden>
+      <h2>Demander un avis Google</h2>
+      <div class="ask">
+        <div class="f"><label for="rv-tel">Numéro WhatsApp du patient</label>
+          <input id="rv-tel" type="tel" inputmode="tel" autocomplete="off" placeholder="06 00 00 00 00" aria-describedby="rv-err"></div>
+        <div class="seg" id="rv-lang" role="group" aria-label="Langue du message">
+          <button data-l="fr" type="button" class="on" aria-pressed="true">Français</button>
+          <button data-l="ar" type="button" lang="ar" aria-pressed="false">العربية</button>
+        </div>
+        <button class="btn navy" type="submit">Ouvrir WhatsApp</button>
+      </div>
+      <div id="rv-err" class="msg" role="alert" hidden></div>
+      <p class="note">Le message est déjà écrit, il reste à l'envoyer. À faire après chaque visite, pour tous les patients. Le numéro n'est pas enregistré.</p>
+    </form>
 
     <div class="card">
       <div class="card-h">
@@ -559,6 +579,15 @@ else {
   };
   refreshSelfEx();
 
+  // ── Google review request ──────────────────────────────────────────────
+  $("rv").hidden = !DATA.reviewUrl;
+  $("rv-lang").addEventListener("click", (ev) => {
+    const b = ev.target.closest("button[data-l]"); if (!b) return;
+    [...ev.currentTarget.children].forEach((c) => { c.classList.toggle("on", c === b); c.setAttribute("aria-pressed", String(c === b)); });
+  });
+  $("rv-tel").addEventListener("input", () => { $("rv-err").hidden = true; });
+  $("rv").addEventListener("submit", (ev) => { ev.preventDefault(); askReview(); });
+
   // ── the site's phone number (admin) ────────────────────────────────────
   $("ph-edit").onclick = openPhoneDialog;
   $("ph-cancel").onclick = () => $("ph-dialog").close();
@@ -671,6 +700,40 @@ else {
     try { localStorage.setItem(HIST_KEY, JSON.stringify(cache)); } catch (e) {}
     renderTrend();
   }
+}
+
+/* ── Demander un avis ───────────────────────────────────────────────────────
+ *
+ * Opens WhatsApp with the message written: right after a visit is when people
+ * answer. The button used to sit on each finished intervention and went away
+ * with that tab on 2026-12-01; it asks for the number instead of keeping one.
+ * The same words go to every patient, happy or not: Google forbids asking only
+ * the satisfied ones. Nothing here is stored or sent to our own servers.
+ */
+const REVIEW_TEXT = {
+  fr: (url) => "Bonjour, merci d'avoir fait appel à Urgence Médicale Casablanca. Si vous avez une minute, votre avis sur Google aide d'autres familles à nous trouver : " + url,
+  ar: (url) => "السلام عليكم، شكرًا لثقتكم في Urgence Médicale Casablanca. إن كانت لديكم دقيقة، فتقييمكم على Google يساعد عائلات أخرى على إيجادنا: " + url,
+};
+/** The number as WhatsApp wants it (212604227730), or null when it is incomplete. */
+function waNumber(v) {
+  const typed = String(v || "").trim();
+  const local = digitsOf(typed).replace(/^00/, "0");   // "+212 06…", the zero typed as well
+  if (/^0[67]\d{8}$/.test(local)) return "212" + local.slice(1);
+  /* A visitor's foreign number, typed with its country code: +33 6…, 0033 6… */
+  const abroad = typed.replace(/[^\d+]/g, "").replace(/^00/, "+");
+  return /^\+(?!212)[1-9]\d{7,14}$/.test(abroad) ? abroad.slice(1) : null;
+}
+function askReview() {
+  const to = waNumber($("rv-tel").value);
+  if (!to) {
+    $("rv-err").textContent = "Numéro incomplet : 10 chiffres, par exemple 06 12 34 56 78. Pour un numéro étranger, commencez par + et l'indicatif du pays.";
+    $("rv-err").hidden = false;
+    $("rv-tel").focus();
+    return;
+  }
+  const lang = $("rv-lang").querySelector(".on").dataset.l;
+  window.open("https://wa.me/" + to + "?text=" + encodeURIComponent(REVIEW_TEXT[lang](DATA.reviewUrl)), "_blank", "noopener");
+  $("rv-tel").value = "";
 }
 
 /* ── Numéro du site ─────────────────────────────────────────────────────────
