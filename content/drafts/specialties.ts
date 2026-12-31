@@ -46,6 +46,8 @@ Le gériatre effectue un examen clinique complet et prend le temps d'un entretie
 
 Les motifs de consultation les plus fréquents sont le suivi d'une maladie chronique déjà diagnostiquée (hypertension, diabète, insuffisance cardiaque, par exemple), la réévaluation d'une ordonnance comportant plusieurs médicaments, une perte d'autonomie récente, des difficultés à se déplacer devenues trop importantes pour un trajet en cabinet, ou le suivi après une hospitalisation. Le gériatre peut aussi orienter vers un avis cardiologique ou une prise en charge hospitalière lorsque l'examen le justifie.
 
+Quand la personne ne peut plus rester seule, un infirmier peut rester à ses côtés, chez elle : c'est notre service de [garde-malade à domicile](/garde-malade-a-domicile).
+
 Chaque gériatre qui se déplace est inscrit à l'Ordre National des Médecins, et son numéro d'inscription est indiqué sur la page Nos médecins. Le tarif et le délai avant l'arrivée du médecin sont communiqués avant la confirmation de la visite.
 
 Il n'est pas nécessaire d'avoir déjà consulté un gériatre pour faire appel à ce service, que ce soit pour un premier bilan ou pour un suivi ponctuel en l'absence du médecin traitant habituel. Un compte-rendu de la consultation peut être transmis à la famille ou au médecin traitant, avec l'accord de la personne examinée.

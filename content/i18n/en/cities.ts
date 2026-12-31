@@ -23,9 +23,10 @@ You do not need to be an existing patient: every visit is a full consultation, w
 - a full clinical examination, with your treatments and latest results to hand;
 - a treatment or a prescription, depending on what they find;
 - a [medical certificate](/en/certificat-medical) after the examination, if your condition justifies it;
+- a signed claim form (feuille de soins) for your health insurer;
 - a referral to a specialist, a test or a hospital department when home is not enough.
 
-People mostly call for a fever, pain, an infection, feeling faint, a [child with a fever at night](/en/fievre-enfant-nuit/casablanca) or an older person who can no longer go out. An [ECG](/en/ecg-domicile/casablanca) and a [blood test](/en/prise-de-sang-domicile/casablanca) can also be done at home, and a [nurse](/en/soins-infirmiers-a-domicile/casablanca) can come afterwards for the prescribed care.
+People mostly call for a fever, pain, an infection, feeling faint, a [child with a fever at night](/en/fievre-enfant-nuit/casablanca) or an older person who can no longer go out. An [ECG](/en/ecg-domicile/casablanca) and a [blood test](/en/prise-de-sang-domicile/casablanca) can also be done at home, and a [nurse](/en/soins-infirmiers-a-domicile/casablanca) can come afterwards for the prescribed care, or [stay with the patient](/en/garde-malade-a-domicile).
 
 **A doctor you can check before you open the door**
 

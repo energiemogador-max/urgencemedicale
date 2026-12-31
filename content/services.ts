@@ -83,6 +83,8 @@ Les soins infirmiers à domicile couvrent les actes courants qu'un infirmier ré
 
 Ce mode de prise en charge s'adresse en priorité aux situations où le déplacement est le vrai obstacle : une personne âgée dont la mobilité est réduite, un patient en convalescence après une hospitalisation, une personne immobilisée par une fracture ou une intervention, ou simplement un traitement qui demande un passage quotidien pendant plusieurs jours. Faire venir l'infirmier évite alors un aller-retour répété qui, sur une semaine de soins, représente une contrainte disproportionnée.
 
+Si la personne ne peut pas rester seule entre deux passages, un infirmier peut aussi rester auprès d'elle : c'est notre service de [garde-malade à domicile](/garde-malade-a-domicile).
+
 **Comment ça se passe**
 
 Le déroulement est simple. Vous appelez en indiquant la nature des soins prescrits et l'adresse ; l'ordonnance est nécessaire, puisque c'est elle qui détermine les actes à réaliser. L'infirmier vous confirme son passage et se déplace avec le matériel requis. À chaque intervention, il note ce qui a été fait, ce qui permet d'assurer la continuité si plusieurs passages sont prévus ou si un autre professionnel prend le relais.
@@ -98,6 +100,79 @@ Les soins à domicile ne remplacent pas la consultation médicale qui les a pres
 **Le tarif**
 
 Le tarif dépend des actes prescrits et du nombre de passages ; il vous est communiqué au téléphone avant toute intervention, comme pour les consultations à domicile. En cas d'urgence vitale, ce service n'est pas la bonne réponse : il faut contacter directement les secours.`,
+  },
+  /*
+   * Garde-malade: confirmed by the operator on 2026-12-31, with a nurse who
+   * stays at the patient's home. Not confirmed, so never stated: day, night or
+   * 24-hour shifts, a price, cities other than Casablanca, help with washing
+   * and meals. The page says those are settled on the phone.
+   */
+  {
+    slug: "garde-malade-a-domicile",
+    name: "Garde-malade à domicile",
+    shortDescription: "Un infirmier reste auprès de votre proche, chez vous, pendant la durée convenue.",
+    geoMultiplied: false,
+    intro:
+      "Un infirmier reste auprès de votre proche, chez vous à Casablanca, au lieu de passer et de repartir. Il veille sur lui, fait les soins prescrits et signale au médecin ce qui change. Les horaires et le tarif sont fixés avec vous au téléphone, avant de commencer.",
+    body: `**Un infirmier qui reste, pas un simple passage**
+
+Un [infirmier à domicile](/soins-infirmiers-a-domicile) vient pour un soin précis, puis repart. Le garde-malade, lui, reste : il est présent dans la maison pendant toute la durée convenue, auprès de la personne. Chez nous, c'est un infirmier qui assure cette présence. Vous pouvez dormir, travailler ou sortir sans laisser votre proche seul.
+
+**Pour qui ?**
+
+- une personne âgée qui ne peut plus rester seule ;
+- un patient qui rentre de clinique ou d'hôpital après une opération ;
+- une personne alitée ou très affaiblie ;
+- un traitement qui demande plusieurs soins dans la même journée ;
+- une famille épuisée, qui a besoin d'être relayée.
+
+Vous hésitez entre une présence et un simple passage ? Décrivez la situation au téléphone, nous en parlons avec vous.
+
+**Ce que fait l'infirmier sur place**
+
+- il reste près de la personne et surveille son état ;
+- il fait les soins prescrits : injections, perfusions, pansements ;
+- il prend les constantes : tension, température, saturation ;
+- il veille à ce que le traitement soit pris à l'heure ;
+- il note ce qu'il a fait et ce qu'il a vu, pour la famille et pour le médecin.
+
+Il applique l'ordonnance, il ne la change pas. Si l'état de la personne évolue, la décision revient au [médecin](/nos-medecins), et une visite à domicile ou un [suivi régulier](/suivi-medical-personnalise) peut s'organiser.
+
+Toilette, repas, aide pour se lever : dites au téléphone ce dont votre proche a besoin au quotidien. On vous dit ce qui est compris avant de commencer.
+
+**Comment organiser la présence d'un garde-malade à Casablanca**
+
+Tout se règle par téléphone. Préparez :
+
+- l'âge de la personne et ce qui a changé récemment ;
+- ce qu'elle peut encore faire seule : se lever, marcher, manger, aller aux toilettes ;
+- l'ordonnance en cours et, s'il y en a un, le compte-rendu de sortie ;
+- les heures souhaitées, et pour combien de temps ;
+- l'adresse, l'étage et les conditions d'accès.
+
+On vous dit alors si un infirmier peut être présent aux heures voulues, et à quel tarif. Rien ne commence sans votre accord. À Rabat, Mohammedia, Bouskoura ou Dar Bouazza, appelez aussi : on vous dit si un infirmier peut rester chez vous.
+
+**Préparer la maison**
+
+Quelques minutes suffisent : une chaise ou un fauteuil près du lit, une lumière douce, une table propre pour le matériel. Posez au même endroit l'ordonnance, les médicaments, les derniers résultats et les numéros de la famille.
+
+Prenez aussi le temps de parler de la personne : ses habitudes, ce qui l'inquiète, la langue qu'elle préfère, l'heure de ses repas. Pour quelqu'un d'âgé ou de désorienté, ces détails rendent la présence d'un inconnu plus facile à accepter.
+
+**Garde-malade, infirmier de passage ou hospitalisation à domicile ?**
+
+- Un soin à faire, et c'est tout : un [infirmier qui passe](/soins-infirmiers-a-domicile/casablanca).
+- Une personne qu'on ne peut pas laisser seule : un garde-malade, qui reste.
+- Des soins lourds sur plusieurs jours ou semaines, décidés et suivis par un médecin : une [hospitalisation à domicile](/hospitalisation-a-domicile).
+
+On peut passer de l'une à l'autre. Après une opération, par exemple, une présence les premiers jours laisse souvent la place à de simples passages quand la personne va mieux.
+
+**Le tarif d'un garde-malade**
+
+Il dépend du nombre d'heures, des soins à faire et de la durée. Il vous est annoncé au téléphone, avant le premier jour, et vous décidez en le connaissant. Demandez le montant pour toute la période prévue, pas seulement pour une journée : c'est ce total qui compte pour une famille.
+
+**Ce qu'un garde-malade ne remplace pas**
+
+Il ne remplace ni le médecin, ni les secours. Douleur dans la poitrine, difficulté à respirer, perte de connaissance, saignement important : appelez tout de suite le 141 (SAMU) ou le 15 (Protection civile).`,
   },
   {
     slug: "oxygenotherapie-a-domicile",
@@ -132,7 +207,7 @@ La mise en place part toujours d'une décision médicale. Un médecin évalue si
 
 Concrètement, une prise en charge de ce type combine des passages infirmiers pour les soins prescrits, des visites médicales pour l'examen clinique et l'adaptation du traitement, et une transmission écrite entre les intervenants pour que chacun sache ce qui a été fait depuis le passage précédent. Cette continuité est ce qui distingue l'hospitalisation à domicile d'une succession d'interventions isolées : c'est un même dossier suivi dans le temps, pas une série d'appels sans lien entre eux.
 
-Le domicile lui-même entre dans l'équation. Un lieu où la personne peut être installée confortablement, un accès praticable pour des passages répétés, et de préférence la présence d'un proche, sont des éléments qui pèsent sur la faisabilité. L'entourage familial n'est pas un soignant et ne se substitue pas aux professionnels, mais sa présence change ce qui est réalisable, et le médecin en tient compte au moment de l'évaluation.
+Le domicile lui-même entre dans l'équation. Un lieu où la personne peut être installée confortablement, un accès praticable pour des passages répétés, et de préférence la présence d'un proche, sont des éléments qui pèsent sur la faisabilité. L'entourage familial n'est pas un soignant et ne se substitue pas aux professionnels, mais sa présence change ce qui est réalisable, et le médecin en tient compte au moment de l'évaluation. Quand aucun proche ne peut rester, un infirmier peut assurer cette présence : c'est notre service de [garde-malade à domicile](/garde-malade-a-domicile).
 
 La famille reste informée tout au long de la prise en charge. Les visites sont l'occasion d'expliquer où en est le patient, ce qui est attendu jusqu'au passage suivant, et ce qui doit conduire à appeler sans attendre. Ce point est important : entre deux passages, si l'état de la personne se dégrade, il ne faut pas patienter jusqu'à l'horaire prévu.
 

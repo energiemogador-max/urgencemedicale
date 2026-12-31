@@ -165,7 +165,7 @@ The visit can cover several things depending on the situation: examining the wou
 
 This follow-up is a complement, not a substitute: it replaces neither the check-up appointments scheduled by the hospital department or the specialist in charge, nor a return to hospital if that is what the patient was explicitly told to do in the event of a particular sign. The doctor who comes takes that into account and may, depending on what they find, advise getting back in touch with the hospital team or the specialist rather than handling the situation alone at home.
 
-The service is above all for patients who have just left hospital and for whom getting to a practice quickly is difficult: a still-fragile convalescence, reduced mobility, post-operative tiredness, or simply no transport available in the first few days. It applies as much after surgery as after a stay for a medical condition.
+The service is above all for patients who have just left hospital and for whom getting to a practice quickly is difficult: a still-fragile convalescence, reduced mobility, post-operative tiredness, or simply no transport available in the first few days. It applies as much after surgery as after a stay for a medical condition. If the person cannot be left alone in the first days, a [stay-in home nurse](/en/garde-malade-a-domicile) can be with them.
 
 After the call, the person who answers takes the reason for the hospital stay, the address and when you are available, then gives the time before the doctor arrives and the fee that applies, given before the visit is confirmed. The doctor who comes is a GP registered with the Ordre National des Médecins.
 

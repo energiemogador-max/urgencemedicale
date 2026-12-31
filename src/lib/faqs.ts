@@ -40,6 +40,12 @@ interface FaqText {
    * without borrowing anyone's name.
    */
   sos: (brand: string) => FaqEntry;
+  /**
+   * The signed "feuille de soins", confirmed by the operator on 2026-12-31.
+   * The insurer decides on the refund: never promise one, nor an amount or a
+   * delay.
+   */
+  claimForm: FaqEntry;
 }
 
 const FR: FaqText = {
@@ -68,12 +74,13 @@ const FR: FaqText = {
       answer: `Ce service ne remplace pas les services d'urgence. Si l'état de la personne vous inquiète fortement ou semble se dégrader rapidement, appelez directement ${secours} plutôt que d'attendre une visite à domicile.`,
     },
   ],
+  // Worded with "SOS médecin", as people search it by town and by neighbourhood.
   city: (city, hours) => ({
-    question: `Un médecin peut-il venir chez moi à ${city} ?`,
-    answer: `Oui, le service couvre ${city} ${hours}. Le délai estimé avant l'arrivée du médecin vous est communiqué au téléphone, avant que vous ne confirmiez la visite.`,
+    question: `Y a-t-il un SOS médecin à ${city} ?`,
+    answer: `Oui : un médecin se déplace à domicile à ${city}, ${hours}. Le délai estimé avant son arrivée vous est communiqué au téléphone, avant que vous ne confirmiez la visite.`,
   }),
   quartier: (q, r) => ({
-    question: `Quel est le délai d'intervention à ${q} ?`,
+    question: `SOS médecin à ${q} : quel délai d'intervention ?`,
     answer: `L'intervention à ${q} est annoncée en ${r} minutes. Le délai réel est confirmé au téléphone au moment de l'appel, en fonction de l'heure et de la circulation.`,
   }),
   specialty: (name) => ({
@@ -90,6 +97,11 @@ const FR: FaqText = {
       question: "Faut-il une ordonnance ?",
       answer:
         "Oui. Les soins infirmiers sont réalisés sur prescription médicale : l'ordonnance définit les actes à effectuer et leur fréquence. Si vous n'en avez pas, une consultation à domicile permet d'abord au médecin d'établir le traitement.",
+    },
+    "garde-malade-a-domicile": {
+      question: "Qui reste auprès du malade ?",
+      answer:
+        "Un infirmier. Il est présent chez vous pendant toute la durée convenue au téléphone : il veille sur la personne, fait les soins prescrits et note ce qu'il observe, pour la famille et pour le médecin.",
     },
     ambulance: {
       question: "Faut-il appeler une ambulance privée ou les secours ?",
@@ -128,8 +140,9 @@ const FR: FaqText = {
    * price depends on and when it is given. Its one amount is the Casablanca
    * starting price the operator set on 2026-12-31 (content/ambulance.ts).
    *
-   * Nursing gets it too, with no amount: the operator has not published one,
-   * so the answer says what it depends on and when it is given.
+   * Nursing and garde-malade get it too, with no amount: the operator has
+   * not published one, so the answer says what it depends on and when it is
+   * given.
    */
   serviceExtra: {
     "soins-infirmiers-a-domicile": [
@@ -142,6 +155,18 @@ const FR: FaqText = {
         question: "L'infirmier peut-il venir tous les jours ?",
         answer:
           "Oui, selon ce que prévoit l'ordonnance. Les horaires de passage sont convenus dès le premier appel, à heure régulière quand le traitement le demande.",
+      },
+    ],
+    "garde-malade-a-domicile": [
+      {
+        question: "Combien coûte un garde-malade à domicile ?",
+        answer:
+          "Il n'y a pas de prix unique : le tarif dépend du nombre d'heures, des soins à faire et de la durée. Il vous est annoncé au téléphone avant le premier jour, et rien ne commence sans votre accord.",
+      },
+      {
+        question: "Faut-il une ordonnance pour un garde-malade ?",
+        answer:
+          "Pour les soins, oui : injections, perfusions et pansements se font sur prescription médicale. Si vous cherchez seulement une présence auprès de la personne, appelez : nous l'organisons avec vous au téléphone.",
       },
     ],
     ambulance: [
@@ -166,6 +191,11 @@ const FR: FaqText = {
     question: "Êtes-vous SOS Médecins ?",
     answer: `Non. Nous sommes ${brand}, un service distinct, avec nos propres médecins, nommés sur la page Nos médecins, et des tarifs publiés à l'avance. Beaucoup de personnes disent « SOS médecin » pour désigner un médecin qui se déplace en urgence à domicile : c'est ce service que nous assurons.`,
   }),
+  claimForm: {
+    question: "Le médecin remet-il une feuille de soins pour la mutuelle ou l'AMO ?",
+    answer:
+      "Oui. Le médecin vous remet une feuille de soins signée. Envoyez-la avec l'ordonnance à votre mutuelle ou à votre caisse d'assurance maladie : c'est elle qui décide du remboursement et de son montant. Si elle a son propre formulaire, préparez-le avant l'arrivée du médecin.",
+  },
 };
 
 const EN: FaqText = {
@@ -217,6 +247,11 @@ const EN: FaqText = {
       answer:
         "Yes. Nursing care is carried out on a medical prescription, which sets out the procedures and how often they are done. If you do not have one, a home consultation first lets a doctor decide on the treatment.",
     },
+    "garde-malade-a-domicile": {
+      question: "Who stays with the patient?",
+      answer:
+        "A nurse. They are at your home for the whole time agreed on the phone: they watch over the patient, carry out the prescribed care and write down what they notice, for the family and for the doctor.",
+    },
     ambulance: {
       question: "Should I call a private ambulance or the emergency services?",
       answer: `If there is any doubt about how serious it is — difficulty breathing, loss of consciousness, severe chest pain, heavy bleeding, an accident — call ${secours} immediately: those services have resuscitation equipment and priority on the road. Private transport is for patients whose condition is known and stable and who need to be taken to an appointment, between two facilities, or back home.`,
@@ -260,6 +295,18 @@ const EN: FaqText = {
           "Yes, according to what the prescription says. Visit times are agreed on the first call, at a regular hour when the treatment requires it.",
       },
     ],
+    "garde-malade-a-domicile": [
+      {
+        question: "How much does a stay-in home nurse cost?",
+        answer:
+          "There is no single price: the fee depends on the number of hours, the care needed and how long it lasts. It is given on the phone before the first day, and nothing starts without your agreement.",
+      },
+      {
+        question: "Do I need a prescription for a stay-in nurse?",
+        answer:
+          "For the care itself, yes: injections, infusions and dressings are done on a medical prescription. If you only need someone to stay with the person, call and we arrange it with you on the phone.",
+      },
+    ],
     ambulance: [
       {
         question: "How much does a private ambulance cost?",
@@ -282,6 +329,11 @@ const EN: FaqText = {
     question: "Are you SOS Médecins?",
     answer: `No. We are ${brand}, a separate service with our own doctors, named on the Our doctors page, and fees published in advance. Many people say “SOS médecin” for any doctor who comes to the home urgently: that is the service we provide.`,
   }),
+  claimForm: {
+    question: "Does the doctor give a signed claim form (feuille de soins) for my insurance?",
+    answer:
+      "Yes. The doctor gives you a signed feuille de soins, the form Moroccan health insurers ask for. Send it with the prescription to your insurer or health fund: they decide whether and how much to refund. If yours has its own form, have it ready before the doctor arrives. For travel insurance, ask your insurer first which documents it needs.",
+  },
 };
 
 const AR: FaqText = {
@@ -333,6 +385,11 @@ const AR: FaqText = {
       answer:
         "نعم. تُقدَّم العلاجات التمريضية بناءً على وصفة طبية، وهي التي تحدد الإجراءات وعدد مراتها. وإن لم تكن لديك وصفة، فإن استشارة في المنزل تتيح للطبيب أولًا تحديد العلاج.",
     },
+    "garde-malade-a-domicile": {
+      question: "من يبقى بجانب المريض؟",
+      answer:
+        "ممرض. يكون حاضرًا في منزلك طوال المدة المتفق عليها عبر الهاتف: يسهر على الشخص، وينجز العلاجات الموصوفة، ويدوّن ما يلاحظه، للأسرة وللطبيب.",
+    },
     ambulance: {
       question: "هل أتصل بسيارة إسعاف خاصة أم بمصالح الإسعاف؟",
       answer: `إذا كان هناك أي شك في خطورة الحالة — صعوبة في التنفس، أو فقدان الوعي، أو ألم شديد في الصدر، أو نزيف حاد، أو حادث — فاتصل فورًا بالرقم ${secours}: فهذه المصالح تتوفر على وسائل الإنعاش وأولوية المرور. أما النقل الخاص فهو للمرضى الذين تكون حالتهم معروفة ومستقرة ويحتاجون إلى التنقل نحو فحص، أو بين مؤسستين، أو للعودة إلى منازلهم.`,
@@ -376,6 +433,18 @@ const AR: FaqText = {
           "نعم، حسب ما تنص عليه الوصفة. ويُتفق على أوقات الزيارة منذ المكالمة الأولى، في ساعة قارة حين يتطلب العلاج ذلك.",
       },
     ],
+    "garde-malade-a-domicile": [
+      {
+        question: "كم تكلف مرافقة المريض في المنزل؟",
+        answer:
+          "لا يوجد سعر موحد: يتوقف على عدد الساعات والعلاجات المطلوبة والمدة. ويُعلن لك عبر الهاتف قبل اليوم الأول، ولا يبدأ شيء دون موافقتك.",
+      },
+      {
+        question: "هل تلزم وصفة طبية لمرافقة المريض؟",
+        answer:
+          "بالنسبة للعلاجات، نعم: فالحقن والمحاليل الوريدية والضمادات تُنجز بناءً على وصفة طبية. أما إذا كنت تحتاج فقط إلى من يبقى بجانب الشخص، فاتصل بنا ونرتب ذلك معك عبر الهاتف.",
+      },
+    ],
     ambulance: [
       {
         question: "كم تكلف سيارة إسعاف خاصة؟",
@@ -398,6 +467,11 @@ const AR: FaqText = {
     question: "هل أنتم SOS Médecins؟",
     answer: `لا. نحن ${brand}، خدمة مختلفة، بأطبائنا الخاصين المذكورة أسماؤهم في صفحة أطبائنا، وبأسعار منشورة مسبقًا. ويستعمل كثيرون عبارة «SOS médecin» للإشارة إلى أي طبيب يتنقل إلى المنزل بشكل مستعجل: وهذه هي الخدمة التي نقدمها.`,
   }),
+  claimForm: {
+    question: "هل يسلم الطبيب ورقة العلاجات من أجل التعاضدية أو التأمين الصحي (AMO)؟",
+    answer:
+      "نعم. يسلمك الطبيب ورقة علاجات موقّعة (feuille de soins). أرسلها مع الوصفة إلى تعاضديتك أو إلى صندوق التأمين الصحي: فهو من يقرر التعويض ومبلغه. وإذا كانت له استمارة خاصة به، فحضّرها قبل وصول الطبيب.",
+  },
 };
 
 const TEXTS: Record<Locale, FaqText> = { fr: FR, en: EN, ar: AR };
@@ -418,16 +492,16 @@ export function faqs(locale: Locale = "fr") {
 
   return {
     /** For pages with no topic of their own (/tarifs, /a-propos, /reserver). */
-    generalFaqs: (): FaqEntry[] => common(),
+    generalFaqs: (): FaqEntry[] => [...common(), x.claimForm],
     /* The SOS answer goes only where people land from "SOS médecin" searches:
        the homepage and the city hubs, not on every page. */
-    homeFaqs: (): FaqEntry[] => [...common(), sos()],
-    cityFaqs: (cityName: string): FaqEntry[] => [x.city(cityName, t.hoursProse), ...common(), sos()],
+    homeFaqs: (): FaqEntry[] => [...common(), x.claimForm, sos()],
+    cityFaqs: (cityName: string): FaqEntry[] => [x.city(cityName, t.hoursProse), ...common(), x.claimForm, sos()],
     quartierFaqs: (quartierName: string, responseTimeMinutes: string): FaqEntry[] => [
       x.quartier(quartierName, t.range(responseTimeMinutes)),
       ...common(),
     ],
-    specialtyFaqs: (specialtyName: string): FaqEntry[] => [x.specialty(specialtyName), ...common()],
+    specialtyFaqs: (specialtyName: string): FaqEntry[] => [x.specialty(specialtyName), ...common(), x.claimForm],
     /**
      * The second question differs per service because the honest answer does:
      * nursing care runs on a prescription, transport is booked around a

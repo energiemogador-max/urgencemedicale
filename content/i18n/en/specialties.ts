@@ -48,6 +48,8 @@ The geriatrician carries out a full clinical examination and takes the time for 
 
 The most frequent reasons for a visit are follow-up of an already diagnosed long-term condition (high blood pressure, diabetes or heart failure, for example), reviewing a prescription that includes several medicines, a recent loss of independence, difficulty moving that has become too great for a journey to a practice, or follow-up after a hospital stay. The geriatrician can also refer for a cardiology opinion or to hospital care when the examination calls for it.
 
+When the person can no longer be left alone, a nurse can stay with them at home: see our [stay-in home nurse](/en/garde-malade-a-domicile) service.
+
 Every geriatrician who makes home visits is registered with the Ordre National des Médecins, and their registration number is shown on the Our doctors page. The fee and the time before the doctor arrives are given before the visit is confirmed.
 
 You do not need to have seen a geriatrician before to use this service, whether for a first assessment or for one-off follow-up while the usual doctor is away. A written report of the consultation can be passed on to the family or to the regular doctor, with the agreement of the person examined.

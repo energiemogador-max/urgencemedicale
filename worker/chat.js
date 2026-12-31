@@ -81,7 +81,8 @@ const ALLOWED_HOSTS = new Set([
 /**
  * Les faits que l'assistant a le droit d'énoncer.
  *
- * Source de vérité : content/business.ts et content/pricing.ts. Les prix et
+ * Source de vérité : content/business.ts, content/pricing.ts et
+ * content/ambulance.ts (prix de départ d'une ambulance). Les prix et
  * les villes sont recopiés ici parce que le Worker est du JavaScript simple et
  * ne peut pas importer la couche de contenu en TypeScript. S'ils changent
  * là-bas, ils doivent changer ici — c'est le prix d'un assistant qui n'invente
@@ -99,6 +100,7 @@ const FACTS = {
   dayWindow: "07h00-20h00",
   nightPrice: "700 MAD",
   nightWindow: "20h00-07h00",
+  ambulancePrice: "400 MAD",
   delay: "10-15 min",
   samu: "141",
   civil: "15",
@@ -292,7 +294,11 @@ function systemPrompt(locale) {
     `- Délai d'intervention habituel : ${FACTS.delay}`,
     `- Service disponible 24h/24 et 7j/7.`,
     // Confirmed by the operator on 2026-12-01.
-    `- Ambulance privée disponible 24h/24, y compris en urgence : patient assis ou allongé, vers l'hôpital, entre deux établissements ou à domicile. Le délai et le tarif sont annoncés au téléphone. Pour une détresse vitale, la règle URGENCE VITALE ci-dessous s'applique.`,
+    `- Ambulance privée disponible 24h/24, y compris en urgence : patient assis ou allongé, vers l'hôpital, entre deux établissements ou à domicile. Dans Casablanca, à partir de ${FACTS.ambulancePrice} ; tout autre trajet, et tout transport médicalisé, est annoncé au téléphone, comme le délai. Pour une détresse vitale, la règle URGENCE VITALE ci-dessous s'applique.`,
+    // Confirmés par l'exploitant le 2026-12-31.
+    `- Le médecin remet une feuille de soins signée, à envoyer avec l'ordonnance à la mutuelle ou à la caisse d'assurance maladie (AMO). C'est elle qui décide du remboursement : tu n'annonces jamais un remboursement, un montant remboursé ni un délai.`,
+    `- Infirmier à domicile, sur ordonnance : injections, perfusions, pansements. Tarif annoncé au téléphone avant le premier passage.`,
+    `- Garde-malade à domicile à Casablanca : un infirmier reste auprès du malade, chez lui, pendant la durée convenue. Les horaires et le tarif se fixent au téléphone : tu ne promets ni garde de nuit, ni présence 24h/24, ni prix. Pour une autre ville, invite à appeler.`,
     `- Les médecins sont inscrits à l'Ordre National des Médecins.`,
     `- Si on te demande une information que tu n'as pas, dis-le et invite à appeler.`,
     ``,

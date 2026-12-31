@@ -382,8 +382,8 @@ export function AssistantIaPage({ locale = "fr" }: { locale?: Locale }) {
       <Section title={t.canTitle}>
         <ul className="grid gap-2 sm:grid-cols-2">
           {t.can.map((item) => (
-            <li key={item} className="crescent-marker rounded-lg border border-border bg-surface px-4 py-3 text-ink-muted">
-              <span>{item}</span>
+            <li key={item} className="rounded-lg border border-border bg-surface px-4 py-3 text-ink-muted">
+              <span className="crescent-marker block">{item}</span>
             </li>
           ))}
         </ul>

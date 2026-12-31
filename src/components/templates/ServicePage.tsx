@@ -57,7 +57,10 @@ export function ServicePage({
           isAmbulance
             ? ambulanceHeroFacts(locale, true)
             : [
-                { label: t.facts.availability, value: t.hours247 },
+                // Garde-malade: who stays, not "24h/24" — its hours are agreed on the phone.
+                service.slug === "garde-malade-a-domicile"
+                  ? { label: t.facts.presence, value: t.facts.nurseStays }
+                  : { label: t.facts.availability, value: t.hours247 },
                 { label: t.facts.request, value: t.facts.byPhone },
                 { label: t.facts.fee, value: t.facts.feeBeforeIntervention },
               ]

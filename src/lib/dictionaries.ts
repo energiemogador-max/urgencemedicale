@@ -159,6 +159,9 @@ export interface Dict {
     feeBeforeIntervention: string;
     fromPrice: (amount: string, currency: string) => string;
     citiesCount: (n: number) => string;
+    /** Garde-malade: who is there. No hours: none is confirmed. */
+    presence: string;
+    nurseStays: string;
     namedDoctors: (n: number) => string;
     namedDoctorsValue: (n: number) => string;
   };
@@ -382,6 +385,8 @@ const fr: Dict = {
     feeBeforeIntervention: "Annoncé avant l'intervention",
     fromPrice: (a, c) => `dès ${a} ${c}`,
     citiesCount: (n) => `${n} villes`,
+    presence: "Présence",
+    nurseStays: "Un infirmier reste chez vous",
     namedDoctors: (n) => (n > 1 ? "Médecins nommés" : "Médecin nommé"),
     namedDoctorsValue: (n) => `${n} · n° d'Ordre publié`,
   },
@@ -393,7 +398,7 @@ const fr: Dict = {
     servicesTitle: (c) => `Services à domicile à ${c}`,
     situationsTitle: (c) => `Motifs de consultation à ${c}`,
     priceTitle: (c) => `Combien coûte un médecin à domicile à ${c} ?`,
-    priceLead: "Déplacement, examen complet, ordonnance et certificat compris.",
+    priceLead: "Déplacement, examen complet, ordonnance, certificat et feuille de soins signée compris.",
   },
   quartier: {
     // "Médecin généraliste" like the page title since 2026-11-12: the
@@ -433,13 +438,18 @@ const fr: Dict = {
      * site says: the page was seen on Google and hardly ever opened. The hours
      * stay in the description. English and Arabic keep the old wording, to
      * compare.
+     *
+     * "SOS médecin" (operator's decision, 2026-12-31) leads every city but
+     * Casablanca: there the homepage carries it, and this page keeps "médecin
+     * à domicile", so the two do not compete for one search.
+     *
+     * The phrase is used the way the Moroccan public uses it — for any doctor
+     * who comes to the home urgently. It is never our name, never a claim to
+     * be the SOS Médecins organisation (the city FAQ says so in as many
+     * words), and never written directly before "Casablanca": those three
+     * words together are another company's registered name.
      */
-    cityHub: (c, p) => `Médecin à domicile ${c} dès ${p}`,
-    /*
-     * "SOS médecin" is used here the way the Moroccan public uses it — for any
-     * doctor who comes to the home urgently — and never as a claim to be the
-     * SOS Médecins organisation; the city FAQ says so in as many words.
-     */
+    cityHub: (c, p) => (c === "Casablanca" ? `Médecin à domicile ${c} dès ${p}` : `SOS médecin à domicile ${c} dès ${p}`),
     cityDescription: (c, r, p) =>
       `Besoin d'un SOS médecin à ${c} ? Un médecin inscrit à l'Ordre vient chez vous en ${r} min, 24h/24, dès ${p}, tarif confirmé avant la visite.`,
     situationCityDescription: {
@@ -463,8 +473,12 @@ const fr: Dict = {
     serviceTitle: {
       ambulance: "Ambulance privée en urgence 24h/24",
       "soins-infirmiers-a-domicile": "Infirmier à domicile : injection, pansement",
+      "garde-malade-a-domicile": "Garde-malade à domicile Casablanca",
     },
-    serviceHero: { ambulance: "Ambulance privée 24h/24, y compris en urgence" },
+    serviceHero: {
+      ambulance: "Ambulance privée 24h/24, y compris en urgence",
+      "garde-malade-a-domicile": "Garde-malade à domicile à Casablanca",
+    },
     serviceDescription: {
       ambulance:
         "Ambulance privée 24h/24, y compris en urgence : patient assis ou allongé, vers l'hôpital ou entre deux cliniques. Délai et tarif annoncés au téléphone.",
@@ -473,6 +487,8 @@ const fr: Dict = {
         "Transport médicalisé 24h/24 : infirmier à bord, médecin sur demande, oxygène, défibrillateur et moniteur cardiaque. Tarif annoncé avant le départ.",
       "evacuation-sanitaire":
         "Évacuation sanitaire par la route vers Rabat, Marrakech ou Agadir : ambulance médicalisée, infirmier à bord, médecin sur demande. Tarif annoncé à l'avance.",
+      "garde-malade-a-domicile":
+        "Garde-malade à domicile à Casablanca : un infirmier reste auprès de votre proche, fait les soins prescrits et veille sur lui. Tarif annoncé au téléphone.",
     },
     serviceCityTitle: {
       ambulance: (c, p) => (p ? `Ambulance ${c} dès ${p}, 24h/24 et en urgence` : `Ambulance ${c} 24h/24, privée et en urgence`),
@@ -624,6 +640,8 @@ const en: Dict = {
     feeBeforeIntervention: "Quoted before the service",
     fromPrice: (a, c) => `from ${a} ${c}`,
     citiesCount: (n) => `${n} cities`,
+    presence: "Presence",
+    nurseStays: "A nurse stays at your home",
     namedDoctors: (n) => (n > 1 ? "Named doctors" : "Named doctor"),
     namedDoctorsValue: (n) => `${n} · Ordre number published`,
   },
@@ -635,7 +653,7 @@ const en: Dict = {
     servicesTitle: (c) => `Home services in ${c}`,
     situationsTitle: (c) => `Common reasons to call a doctor in ${c}`,
     priceTitle: (c) => `How much does a home doctor cost in ${c}?`,
-    priceLead: "Travel, full examination, prescription and certificate included.",
+    priceLead: "Travel, full examination, prescription, certificate and signed insurance form (feuille de soins) included.",
   },
   quartier: {
     heroTitle: (q) => `Doctor at home in ${q},`,
@@ -688,10 +706,15 @@ const en: Dict = {
         `Home nurse in ${c}: a nurse comes to your home for prescribed injections, infusions and dressings. Fee quoted in advance.`,
     },
     serviceTitle: { ambulance: "Private ambulance, 24/7 and at short notice" },
-    serviceHero: { ambulance: "Private ambulance, 24/7, urgent calls included" },
+    serviceHero: {
+      ambulance: "Private ambulance, 24/7, urgent calls included",
+      "garde-malade-a-domicile": "Stay-in home nurse in Casablanca",
+    },
     serviceDescription: {
       ambulance:
         "Private ambulance 24/7, urgent calls included: patient sitting or lying down, to hospital or between clinics. Waiting time and fee given by phone.",
+      "garde-malade-a-domicile":
+        "Stay-in home nurse in Casablanca: a nurse stays with your relative, carries out the prescribed care and watches over them. Fee given on the phone.",
     },
     serviceCityTitle: {
       ambulance: (c, p) => (p ? `Ambulance in ${c} from ${p}, 24/7, urgent calls` : `Ambulance in ${c}, 24/7 and at short notice`),
@@ -827,6 +850,8 @@ const ar: Dict = {
     feeBeforeIntervention: "يُعلن قبل التدخل",
     fromPrice: (a, c) => `ابتداءً من ${a} ${c}`,
     citiesCount: (n) => `${n} مدن`,
+    presence: "الحضور",
+    nurseStays: "ممرض يبقى في منزلك",
     namedDoctors: (n) => (n > 1 ? "أطباء بأسمائهم" : "طبيب باسمه"),
     namedDoctorsValue: (n) => `${n} · رقم التسجيل منشور`,
   },
@@ -838,7 +863,7 @@ const ar: Dict = {
     servicesTitle: (c) => `الخدمات المنزلية في ${c}`,
     situationsTitle: (c) => `دواعي طلب الطبيب في ${c}`,
     priceTitle: (c) => `كم تكلف زيارة الطبيب المنزلية في ${c}؟`,
-    priceLead: "يشمل السعر التنقل والفحص الكامل والوصفة والشهادة.",
+    priceLead: "يشمل السعر التنقل والفحص الكامل والوصفة والشهادة وورقة العلاجات الموقّعة.",
   },
   quartier: {
     heroTitle: (q) => `طبيب في المنزل في ${q}،`,
@@ -893,11 +918,17 @@ const ar: Dict = {
     serviceTitle: {
       ambulance: "إسعاف خاص على مدار الساعة، حتى في الحالات المستعجلة",
       "soins-infirmiers-a-domicile": "ممرض في المنزل: حقن، ضمادات، محاليل",
+      "garde-malade-a-domicile": "مرافقة المريض في المنزل بالدار البيضاء",
     },
-    serviceHero: { ambulance: "إسعاف خاص على مدار الساعة، حتى في الحالات المستعجلة" },
+    serviceHero: {
+      ambulance: "إسعاف خاص على مدار الساعة، حتى في الحالات المستعجلة",
+      "garde-malade-a-domicile": "مرافقة المريض في المنزل بالدار البيضاء",
+    },
     serviceDescription: {
       ambulance:
         "إسعاف خاص على مدار الساعة، حتى في الحالات المستعجلة وفي الليل: مريض جالس أو ممدد، نحو المستشفى أو بين مصحتين. تُعلن لك المدة والسعر عبر الهاتف.",
+      "garde-malade-a-domicile":
+        "مرافقة المريض في المنزل بالدار البيضاء: ممرض يبقى بجانب قريبك، وينجز العلاجات الموصوفة ويسهر عليه. يُعلن السعر عبر الهاتف.",
     },
     serviceCityTitle: {
       ambulance: (c, p) => (p ? `إسعاف في ${c} ابتداءً من ${p}، على مدار الساعة` : `إسعاف مستعجل في ${c} على مدار الساعة`),

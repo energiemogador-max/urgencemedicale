@@ -214,6 +214,7 @@ export type Situation = z.infer<typeof SituationSchema>;
 export const SERVICE_SLUGS = [
   "ambulance",
   "soins-infirmiers-a-domicile",
+  "garde-malade-a-domicile",
   "oxygenotherapie-a-domicile",
   "hospitalisation-a-domicile",
   "evacuation-sanitaire",

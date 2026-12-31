@@ -44,6 +44,8 @@ Home nursing care covers the everyday procedures a nurse carries out on a doctor
 
 This kind of care is above all for situations where travelling is the real obstacle: an older person with reduced mobility, a patient convalescing after a hospital stay, someone laid up by a fracture or an operation, or simply a treatment that needs a daily visit for several days. Having the nurse come then avoids a repeated round trip which, over a week of care, becomes a disproportionate burden.
 
+If the person cannot be left alone between two visits, a nurse can also stay with them: see our [stay-in home nurse](/en/garde-malade-a-domicile) service.
+
 **Arranging the visits**
 
 How it works is simple. You call and say what care has been prescribed and where you are; the prescription is needed, because it determines what is to be done. The nurse confirms the visit and comes with the necessary equipment. At each visit they write down what was done, which keeps things continuous if several visits are planned or if another professional takes over.
@@ -59,6 +61,71 @@ Home care does not replace the medical consultation that prescribed it, nor foll
 **The fee**
 
 The fee depends on the procedures prescribed and the number of visits; it is given on the phone before anything is done, as it is for home consultations. In a life-threatening emergency this service is not the right answer: contact the emergency services directly.`,
+    },
+    "garde-malade-a-domicile": {
+      name: "Stay-in home nurse",
+      shortDescription: "A nurse stays with your relative, at home, for the time agreed.",
+      intro:
+        "A nurse stays with your relative at home in Casablanca, instead of coming and going. The nurse watches over them, carries out the prescribed care and tells the doctor what changes. The hours and the fee are agreed with you on the phone, before anything starts.",
+      body: `**A nurse who stays, not a short visit**
+
+A [home nurse](/en/soins-infirmiers-a-domicile) comes for a specific procedure, then leaves. A stay-in nurse, known in Morocco as a garde-malade, remains: they are in the home for the whole time agreed, close to the patient. With us, that person is a nurse. You can sleep, work or go out without leaving your relative alone.
+
+**Who is it for?**
+
+- an older person who can no longer be left alone;
+- a patient coming home from a clinic or hospital after an operation;
+- someone who is bedridden or very weak;
+- a treatment that needs several procedures in the same day;
+- an exhausted family that needs someone to take over.
+
+Not sure whether you need someone to stay or just a visit? Describe the situation on the phone and we talk it through with you.
+
+**What the nurse does**
+
+- stays close to the patient and watches how they are doing;
+- carries out the prescribed care: injections, infusions, dressings;
+- takes the vital signs: blood pressure, temperature, oxygen saturation;
+- makes sure the treatment is taken on time;
+- writes down what was done and what was noticed, for the family and for the doctor.
+
+The nurse follows the prescription and does not change it. If the patient's condition changes, the decision belongs to the [doctor](/en/nos-medecins), and a home visit or [regular follow-up](/en/suivi-medical-personnalise) can be arranged.
+
+Washing, meals, help getting up: tell us on the phone what your relative needs from day to day. You are told what is included before anything starts.
+
+**How to arrange a stay-in nurse in Casablanca**
+
+Everything is settled on the phone. Have ready:
+
+- the patient's age and what has changed recently;
+- what they can still do alone: getting up, walking, eating, going to the toilet;
+- the current prescription and, if there is one, the discharge report;
+- the hours you want, and for how long;
+- the address, the floor and how to get in.
+
+You are then told whether a nurse can be there at the hours you want, and for what fee. Nothing starts without your agreement. In Rabat, Mohammedia, Bouskoura or Dar Bouazza, call as well: you are told whether a nurse can stay at your home.
+
+**Getting the home ready**
+
+A few minutes are enough: a chair or an armchair near the bed, a soft light, a clean table for the equipment. Put the prescription, the medicines, the latest results and the family's phone numbers in one place.
+
+Take a moment to talk about the person too: their habits, what worries them, the language they prefer, when they eat. For someone elderly or disoriented, those details make a stranger in the house easier to accept.
+
+**Stay-in nurse, visiting nurse or hospital-at-home?**
+
+- One procedure and that is all: a [nurse who visits](/en/soins-infirmiers-a-domicile/casablanca).
+- Someone who cannot be left alone: a nurse who stays.
+- Heavier care over several days or weeks, decided and followed by a doctor: [hospital-at-home](/en/hospitalisation-a-domicile).
+
+You can move from one to another. After an operation, for example, someone staying for the first days often gives way to short visits once the patient is better.
+
+**The fee**
+
+It depends on the number of hours, the care needed and how long it lasts. It is given on the phone before the first day, and you decide knowing the amount. Ask for the total over the whole period, not only for one day: that is the figure that matters to a family.
+
+**What a stay-in nurse does not replace**
+
+They do not replace the doctor or the emergency services. Chest pain, difficulty breathing, loss of consciousness, heavy bleeding: call 141 (SAMU) or 15 (Civil Protection) straight away.`,
     },
     "oxygenotherapie-a-domicile": {
       name: "Home oxygen therapy",
@@ -88,7 +155,7 @@ Setting it up always starts with a medical decision. A doctor assesses whether t
 
 In practice, care of this kind combines nursing visits for the prescribed procedures, medical visits for clinical examination and adjusting treatment, and written handovers between everyone involved so that each knows what has been done since the previous visit. That continuity is what makes hospital-at-home different from a series of isolated interventions: it is one record followed over time, not a set of unconnected calls.
 
-The home itself is part of the equation. A place where the person can be settled comfortably, access that works for repeated visits, and preferably a relative present, all weigh on whether it is feasible. The family are not carers and do not take the place of professionals, but their presence changes what is possible, and the doctor takes that into account at the assessment.
+The home itself is part of the equation. A place where the person can be settled comfortably, access that works for repeated visits, and preferably a relative present, all weigh on whether it is feasible. The family are not carers and do not take the place of professionals, but their presence changes what is possible, and the doctor takes that into account at the assessment. When no relative can stay, a [stay-in home nurse](/en/garde-malade-a-domicile) can be there instead.
 
 The family are kept informed throughout. The visits are the moment to explain where the patient stands, what is expected before the next visit, and what should prompt a call without waiting. That last point is important: between two visits, if the person's condition gets worse, do not wait for the scheduled time.
 

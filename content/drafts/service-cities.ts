@@ -117,6 +117,8 @@ L'infirmier se déplace dans toute la ville, du centre aux quartiers les plus é
 
 Pour un patient qui sort d'une clinique ou d'un hôpital de l'agglomération, les soins à domicile font le lien entre la sortie et le rétablissement, sans retour en établissement pour chaque pansement. Un [suivi médical après l'hospitalisation](/suivi-post-hospitalisation) peut s'y ajouter.
 
+Si votre proche ne peut pas rester seul les premiers jours, un infirmier peut aussi rester chez vous au lieu de passer : voyez notre service de [garde-malade à domicile](/garde-malade-a-domicile).
+
 **Le tarif d'un infirmier à domicile à Casablanca**
 
 Il n'y a pas de prix unique : il dépend des soins prescrits et du nombre de passages. Appelez avec l'ordonnance sous les yeux : le montant vous est annoncé au téléphone, avant le premier passage, et vous confirmez en le connaissant.`,

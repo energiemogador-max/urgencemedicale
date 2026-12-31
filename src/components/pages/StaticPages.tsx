@@ -69,7 +69,7 @@ const TARIFS = {
     heading: "Tarifs du médecin à domicile",
     metaTitle: (day: string, night: string) => `Prix médecin à domicile Casablanca : ${day} à ${night} MAD`,
     description: (day: string, night: string) =>
-      `Médecin à domicile : ${day} MAD le jour (7h-20h) et le week-end, ${night} MAD la nuit et les jours fériés, déplacement compris. Tarif annoncé avant la visite.`,
+      `Médecin à domicile : ${day} MAD le jour (7h-20h) et le week-end, ${night} MAD la nuit et les jours fériés, déplacement et feuille de soins compris.`,
     lead: "Le tarif applicable vous est annoncé au téléphone avant que vous ne confirmiez la visite, et ne change pas à l'arrivée du médecin.",
     includedTitle: "Ce que comprend la consultation",
     included: [
@@ -77,6 +77,7 @@ const TARIFS = {
       "L'examen clinique complet sur place",
       "L'ordonnance si le médecin la juge nécessaire",
       "Le compte-rendu de la consultation",
+      "Une feuille de soins signée, pour votre mutuelle ou votre caisse (AMO)",
     ],
     available: (h: string) => `Service disponible ${h}, week-ends et jours fériés compris.`,
     banner: "Ce tarif vous convient ?",
@@ -94,6 +95,7 @@ const TARIFS = {
       "A full clinical examination on the spot",
       "A prescription if the doctor considers one necessary",
       "A written report of the consultation",
+      "A signed feuille de soins, the claim form for your health insurer",
     ],
     available: (h: string) => `Service available ${h}, weekends and public holidays included.`,
     banner: "Does this fee work for you?",
@@ -111,6 +113,7 @@ const TARIFS = {
       "فحص سريري كامل على عين المكان",
       "وصفة طبية إذا رأى الطبيب ضرورتها",
       "تقرير مكتوب عن الاستشارة",
+      "ورقة علاجات موقّعة، للتعاضدية أو لصندوق التأمين الصحي (AMO)",
     ],
     available: (h: string) => `الخدمة متاحة ${h}، بما في ذلك نهاية الأسبوع وأيام العطل.`,
     banner: "هل يناسبك هذا السعر؟",
@@ -148,8 +151,8 @@ export function TarifsPage({ locale = "fr" }: { locale?: Locale }) {
       <Section title={x.includedTitle}>
         <ul className="grid gap-2 sm:grid-cols-2">
           {x.included.map((item) => (
-            <li key={item} className="crescent-marker rounded-lg border border-border bg-surface px-4 py-3 text-ink-muted">
-              <span>{item}</span>
+            <li key={item} className="rounded-lg border border-border bg-surface px-4 py-3 text-ink-muted">
+              <span className="crescent-marker block">{item}</span>
             </li>
           ))}
         </ul>

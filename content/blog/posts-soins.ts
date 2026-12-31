@@ -112,6 +112,8 @@ Le week-end n'est pas facturé plus cher qu'un jour de semaine : seules la nuit 
 
 Le déplacement du médecin et la consultation complète : interrogatoire, examen clinique, décision sur la conduite à tenir, et rédaction de ce qui en découle — ordonnance, certificat médical, ou courrier d'orientation. Un [certificat médical](/certificat-medical) établi lors de la visite n'est pas facturé à part.
 
+Le médecin vous remet aussi une feuille de soins signée. Envoyez-la avec l'ordonnance à votre mutuelle ou à votre caisse d'assurance maladie (AMO) : c'est elle qui décide du remboursement et de son montant.
+
 **Ce qui n'est pas compris**
 
 Les médicaments, achetés en pharmacie avec l'ordonnance. Les examens complémentaires, s'ils sont prescrits : analyses, imagerie. Certains actes réalisés à domicile ont leur propre tarif, annoncé avant la visite : un [électrocardiogramme](/ecg-domicile), une [prise de sang](/prise-de-sang-domicile), des [soins infirmiers](/soins-infirmiers-a-domicile), un [transport en ambulance](/ambulance). Pour ceux-là, il n'y a pas de prix unique publié, parce qu'ils dépendent de ce qui est demandé : le montant vous est donné au téléphone avant confirmation.
@@ -129,8 +131,9 @@ Que vous fassiez appel à nous ou à un autre service, posez ces questions avant
 - Qui est le médecin qui se déplace, et peut-on vérifier son inscription à l'Ordre ?
 - Quel délai d'arrivée est réaliste, maintenant, dans mon quartier ?
 - Un certificat ou une ordonnance sont-ils facturés en plus ?
+- Le médecin remet-il une feuille de soins signée, pour la mutuelle ?
 
-Chez nous, les réponses sont : 500 ou 700 dirhams selon l'heure ; déplacement compris ; médecins nommés avec leur numéro d'inscription à l'Ordre sur la page [Nos médecins](/nos-medecins) ; arrivée annoncée en 10 à 15 minutes en ville, confirmée au téléphone ; ordonnance et certificat compris.
+Chez nous, les réponses sont : 500 ou 700 dirhams selon l'heure ; déplacement compris ; médecins nommés avec leur numéro d'inscription à l'Ordre sur la page [Nos médecins](/nos-medecins) ; arrivée annoncée en 10 à 15 minutes en ville, confirmée au téléphone ; ordonnance et certificat compris ; feuille de soins signée remise.
 
 **Un médecin à domicile, plus cher que le cabinet ?**
 
@@ -165,6 +168,11 @@ Fièvre, douleur, certificat, enfant ou adulte : le prix de la consultation est 
         question: "Le déplacement est-il facturé en plus ?",
         answer:
           "Non, il est compris dans le prix de la consultation, de même que l'ordonnance et un éventuel certificat médical.",
+      },
+      {
+        question: "Le médecin remet-il une feuille de soins ?",
+        answer:
+          "Oui, une feuille de soins signée. Envoyez-la avec l'ordonnance à votre mutuelle ou à votre caisse (AMO) : c'est elle qui décide du remboursement et de son montant.",
       },
       {
         question: "Le prix change-t-il selon la ville ?",
@@ -428,6 +436,8 @@ Une perfusion à domicile se prépare : le produit et le matériel prescrits doi
 
 Entre deux passages, c'est souvent la famille qui voit la personne au quotidien. Notez ce qui vous semble inhabituel — fièvre, douleur, plaie qui change, fatigue — et dites-le à l'infirmier au passage suivant. Si quelque chose vous inquiète sans attendre, appelez : un médecin peut se déplacer.
 
+Quand la famille ne peut pas rester, ou qu'elle est épuisée, un infirmier peut rester auprès de la personne au lieu de passer : c'est notre service de [garde-malade à domicile](/garde-malade-a-domicile).
+
 **Les questions à poser avant le premier soin**
 
 - à quelle heure l'infirmier passera-t-il, et combien de jours ;
@@ -458,6 +468,7 @@ Il n'y a pas de tarif unique : il dépend des soins prescrits, de leur fréquenc
     links: [
       { href: "/soins-infirmiers-a-domicile", label: "Infirmier à domicile" },
       { href: "/soins-infirmiers-a-domicile/casablanca", label: "Infirmier à domicile à Casablanca" },
+      { href: "/garde-malade-a-domicile", label: "Garde-malade à domicile" },
       { href: "/suivi-medical-personnalise", label: "Suivi médical personnalisé" },
     ],
   },

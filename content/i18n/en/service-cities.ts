@@ -35,6 +35,8 @@ The nurse travels across the whole city, from the centre to the furthest distric
 
 For a patient leaving a clinic or hospital in the city, home care bridges the gap between discharge and recovery, without a return to the facility for every dressing. [Medical follow-up after hospital](/en/suivi-post-hospitalisation) can be added to it.
 
+If your relative cannot be left alone in the first days, a nurse can also stay at your home instead of visiting: see our [stay-in home nurse](/en/garde-malade-a-domicile) service.
+
 **What a home nurse costs in Casablanca**
 
 There is no single price: it depends on the care prescribed and the number of visits. Call with the prescription in front of you: the amount is given on the phone, before the first visit, and you confirm knowing it.`,

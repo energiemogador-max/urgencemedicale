@@ -15,6 +15,9 @@ import { dayPriceMad } from "../pricing";
  * opened, it began with the city's size and its port. It now answers what a caller asks (how, what, who,
  * how fast) before describing the city. Its delay and price are read from
  * content/business.ts and content/pricing.ts, so they cannot drift.
+ *
+ * The same day, the four other cities on the site got an opening that answers
+ * first, with the words people type there ("sos médecin dar bouazza").
  */
 export const CITY_DRAFTS: Record<string, Pick<City, "intro" | "body">> = {
   casablanca: {
@@ -30,9 +33,10 @@ Il n'est pas nécessaire d'être déjà patient : chaque visite est une consulta
 - un examen clinique complet, avec vos traitements et vos derniers résultats sous les yeux ;
 - un traitement ou une ordonnance, selon ce qu'il constate ;
 - un [certificat médical](/certificat-medical) après l'examen, si votre état le justifie ;
+- une feuille de soins signée, pour votre mutuelle ou votre caisse ;
 - une orientation vers un spécialiste, un examen ou un service hospitalier quand la maison ne suffit pas.
 
-On l'appelle surtout pour une fièvre, une douleur, une infection, un malaise, un [enfant fiévreux la nuit](/fievre-enfant-nuit/casablanca) ou une personne âgée qui ne peut plus sortir. Un [ECG](/ecg-domicile/casablanca) et une [prise de sang](/prise-de-sang-domicile/casablanca) se font aussi à domicile, et un [infirmier](/soins-infirmiers-a-domicile/casablanca) peut passer ensuite pour les soins prescrits.
+On l'appelle surtout pour une fièvre, une douleur, une infection, un malaise, un [enfant fiévreux la nuit](/fievre-enfant-nuit/casablanca) ou une personne âgée qui ne peut plus sortir. Un [ECG](/ecg-domicile/casablanca) et une [prise de sang](/prise-de-sang-domicile/casablanca) se font aussi à domicile, et un [infirmier](/soins-infirmiers-a-domicile/casablanca) peut passer ensuite pour les soins prescrits, ou [rester auprès du malade](/garde-malade-a-domicile).
 
 **Un médecin que vous pouvez vérifier avant d'ouvrir**
 
@@ -50,8 +54,7 @@ Douleur dans la poitrine, difficulté à respirer, perte de connaissance, saigne
   },
 
   rabat: {
-    intro:
-      "Faire venir un médecin à domicile à Rabat est possible à toute heure, jour et nuit, dans les quartiers du centre comme en périphérie. Capitale administrative et politique du Maroc, Rabat connaît en général une circulation plus fluide que Casablanca, ce qui joue en faveur de délais d'arrivée réguliers d'un bout à l'autre de la ville.",
+    intro: `Besoin d'un SOS médecin à Rabat ? Un médecin à domicile vient vous examiner, 24h/24 et 7j/7, dès ${dayPriceMad} MAD. Il arrive en ${business.defaultResponseTimeMinutes} minutes, de l'Agdal à Yacoub El Mansour, où l'on circule en général mieux qu'à Casablanca. Le délai et le tarif vous sont confirmés au téléphone, avant que vous ne validiez la visite.`,
     body: `Rabat est la capitale administrative et politique du Maroc, siège des ministères, du Parlement et de nombreuses ambassades. La ville s'organise autour de larges avenues et de quartiers résidentiels bien délimités, avec une présence importante de fonctionnaires et de familles installées durablement, ce qui donne à Rabat un rythme urbain plus posé que celui de la capitale économique.
 
 Rabat est bâtie à l'embouchure du fleuve Bouregreg, qui la sépare de Salé, sa ville jumelle sur l'autre rive. Cette configuration signifie que le médecin doit identifier précisément de quel côté du fleuve se trouve votre adresse : les deux villes sont proches à vol d'oiseau mais reliées par un nombre limité de ponts et une ligne de tramway, ce qui peut allonger le trajet aux heures de pointe.
@@ -148,8 +151,7 @@ Où que vous soyez à Témara, le médecin qui se déplace jusqu'à vous est ins
   },
 
   mohammedia: {
-    intro:
-      "Un médecin peut venir vous examiner à domicile à Mohammedia, jour et nuit, entre les quartiers résidentiels, la zone portuaire et le front de mer. Ville côtière entre Casablanca et Rabat, Mohammedia combine une activité industrielle et portuaire avec un caractère balnéaire, et sa circulation reste en général plus calme que celle de sa grande voisine.",
+    intro: `Besoin d'un SOS médecin à Mohammedia ? Un médecin à domicile vient vous examiner, de jour comme de nuit, dès ${dayPriceMad} MAD. Il arrive en ${business.defaultResponseTimeMinutes} minutes, des quartiers résidentiels au port et au front de mer. Le délai et le tarif vous sont confirmés au téléphone, avant que vous ne validiez la visite.`,
     body: `Mohammedia se situe sur la côte, entre Casablanca et Rabat, et combine deux visages : une activité industrielle et portuaire historique d'un côté, et un caractère de ville balnéaire de l'autre, avec une plage et une marina appréciées des habitants de la région le week-end. Cette double identité se retrouve dans l'organisation de la ville, entre quartiers résidentiels calmes et secteurs plus actifs près du port.
 
 La taille de Mohammedia reste modeste comparée à Casablanca, ce qui se traduit par une circulation généralement plus fluide, y compris aux heures où les grands axes casablancais sont chargés. Les quartiers résidentiels sont pour la plupart d'accès direct en voiture, ce qui facilite les trajets du médecin à toute heure du jour ou de la nuit.
@@ -232,8 +234,7 @@ Le médecin qui se déplace à El Jadida est inscrit à l'Ordre National des Mé
   },
 
   bouskoura: {
-    intro:
-      "Un médecin à domicile intervient à Bouskoura jour et nuit, week-ends et jours fériés compris, dans les résidences et lotissements de cette ville en développement au sud de Casablanca. Bouskoura s'est urbanisée rapidement ces dernières années, avec de nombreux ensembles résidentiels récents et une proximité directe avec l'aéroport Mohammed V.",
+    intro: `Besoin d'un SOS médecin à Bouskoura ? Un médecin à domicile vient vous examiner, week-ends et jours fériés compris, dès ${dayPriceMad} MAD. Il arrive en ${business.defaultResponseTimeMinutes} minutes dans les résidences et lotissements de la commune : donnez le code ou prévenez le gardien dès l'appel. Le délai et le tarif vous sont confirmés au téléphone, avant que vous ne validiez la visite.`,
     body: `Bouskoura s'est développée comme une extension résidentielle au sud de Casablanca, portée par la construction de nombreux lotissements et résidences fermées ces deux dernières décennies. La commune est aussi connue pour sa forêt, un espace vert apprécié des habitants de la région casablancaise, et pour la présence de plusieurs golfs dans ses environs.
 
 La proximité de Bouskoura avec l'aéroport international Mohammed V en fait une zone traversée par un trafic spécifique, notamment sur les axes reliant l'aéroport à Casablanca. Le médecin en tient compte dans son estimation de délai, en particulier aux heures où ce trafic est le plus dense, tôt le matin et en fin de journée.
@@ -246,8 +247,7 @@ Le médecin qui se déplace à Bouskoura est inscrit à l'Ordre National des Mé
   },
 
   "dar-bouazza": {
-    intro:
-      "À Dar Bouazza, un médecin à domicile se déplace à toute heure, le long de cette zone littorale en pleine expansion au sud-ouest de Casablanca. Dar Bouazza a connu ces dernières années un développement résidentiel rapide, avec de nombreuses villas et résidences construites sur la route côtière reliant Casablanca à El Jadida.",
+    intro: `Besoin d'un SOS médecin à Dar Bouazza ? Un médecin à domicile vient vous examiner, à toute heure, dès ${dayPriceMad} MAD. Il arrive en ${business.defaultResponseTimeMinutes} minutes, tout le long de la côte : un repère clair, une résidence ou un axe proche, l'aide à trouver la bonne adresse. Le délai et le tarif vous sont confirmés au téléphone, avant que vous ne validiez la visite.`,
     body: `Dar Bouazza s'est transformée en une zone résidentielle prisée sur le littoral au sud-ouest de Casablanca, portée par la construction de nombreuses villas et résidences le long de la côte. Ce développement s'est fait progressivement, sur un axe relativement étiré le long de la route reliant Casablanca à El Jadida, ce qui donne à la zone une géographie particulière, plus linéaire que celle d'un quartier urbain classique.
 
 Cette configuration allongée veut dire que deux adresses à Dar Bouazza peuvent être séparées par une distance importante, même si elles portent le même nom de secteur. Il est donc utile de préciser des repères clairs — un lotissement, une résidence, un axe proche — pour que le médecin identifie rapidement le bon emplacement le long de la côte.

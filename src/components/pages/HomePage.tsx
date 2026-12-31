@@ -78,12 +78,13 @@ interface HomeText {
 const TEXT: Record<Locale, HomeText> = {
   fr: {
     /*
-     * 43 characters, the most that still leaves room for the phone number
-     * (src/lib/seo.ts). The description carries what searchers compare on —
-     * delay, hours, price — plus the "SOS médecin" wording they type; see
-     * Dict.meta.cityDescription for how that phrase is used.
+     * 40 characters: up to 43 leaves room for the phone number
+     * (src/lib/seo.ts). "SOS médecin" is in the title since 2026-12-31, the
+     * operator's decision; Dict.meta.cityHub says how the phrase may be used.
+     * Rabat left the title: it has its own page. The description carries what
+     * searchers compare on — delay, hours, price.
      */
-    metaTitle: "Médecin à domicile 24h/24 Casablanca, Rabat",
+    metaTitle: "SOS médecin à domicile Casablanca 24h/24",
     metaDescription: (r, p) =>
       `Besoin d'un SOS médecin à Casablanca ou Rabat ? Un médecin inscrit à l'Ordre vient chez vous en ${r} min, 24h/24, dès ${p}.`,
     /*
@@ -96,7 +97,7 @@ const TEXT: Record<Locale, HomeText> = {
     heroTailOnOwnLine: true,
     heroAccent: "en urgence,",
     heroLead: (c) =>
-      `Urgence médicale, de jour comme de nuit : un médecin inscrit à l'Ordre National des Médecins vient chez vous à ${c}. Le tarif applicable vous est annoncé au téléphone avant que vous ne confirmiez la visite.`,
+      `Urgence médicale, besoin d'un SOS médecin ? De jour comme de nuit, un médecin inscrit à l'Ordre National des Médecins vient chez vous à ${c}. Le tarif applicable vous est annoncé au téléphone avant que vous ne confirmiez la visite.`,
     citySeparator: ", ",
     imageAlt: "Médecin en blouse blanche avec un stéthoscope",
     featDoctors: "Médecins",
@@ -124,7 +125,8 @@ const TEXT: Record<Locale, HomeText> = {
       "Chacun est nommé, avec son numéro d'inscription à l'Ordre National des Médecins — public, et vérifiable avant d'ouvrir votre porte.",
     ordreLabel: "N° d'Ordre National",
     doctorsLink: "Lire la présentation de chaque médecin",
-    pricesLead: "Publiés à l'avance, contrairement à l'usage du secteur.",
+    pricesLead:
+      "Publiés à l'avance, contrairement à l'usage du secteur. Le médecin remet une feuille de soins signée, pour votre mutuelle ou votre caisse.",
     pricesLink: "Détail des tarifs",
     situationsTitle: "Motifs de consultation fréquents",
     specialtiesTitle: "Spécialités disponibles",
@@ -176,7 +178,8 @@ const TEXT: Record<Locale, HomeText> = {
       "Each one is named, with their registration number at the Ordre National des Médecins — public, and checkable before you open your door.",
     ordreLabel: "Ordre National No.",
     doctorsLink: "Read each doctor's profile",
-    pricesLead: "Published in advance, unlike the usual practice in this sector.",
+    pricesLead:
+      "Published in advance, unlike the usual practice in this sector. The doctor gives you a signed claim form (feuille de soins) for your health insurer.",
     pricesLink: "Fee details",
     situationsTitle: "Common reasons to call a doctor",
     specialtiesTitle: "Specialties available",
@@ -222,7 +225,8 @@ const TEXT: Record<Locale, HomeText> = {
       "كل واحد منهم مذكور باسمه، مع رقم تسجيله في الهيئة الوطنية للطبيبات والأطباء — رقم عمومي يمكنك التحقق منه قبل أن تفتح بابك.",
     ordreLabel: "رقم التسجيل في الهيئة",
     doctorsLink: "اقرأ تقديم كل طبيب",
-    pricesLead: "منشورة مسبقًا، على خلاف المعتاد في هذا القطاع.",
+    pricesLead:
+      "منشورة مسبقًا، على خلاف المعتاد في هذا القطاع. ويسلمك الطبيب ورقة علاجات موقّعة، للتعاضدية أو لصندوق التأمين الصحي.",
     pricesLink: "تفاصيل الأسعار",
     situationsTitle: "دواعي الاتصال الأكثر شيوعًا",
     specialtiesTitle: "التخصصات المتوفرة",
