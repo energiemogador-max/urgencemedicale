@@ -5,4 +5,6 @@ export const FACTS: Record<
 >;
 export function hasRedFlag(text: string): boolean;
 export function isNumberQuestion(text: string): boolean;
+export function asksForAPrice(text: string): boolean;
+export function visibleText(content: string | null | undefined): string;
 export function languageOf(text: string, locale: string): string;

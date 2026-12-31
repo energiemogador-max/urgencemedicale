@@ -55,6 +55,26 @@ try{
   var input = document.getElementById('chat-input');
   var sendBtn = document.getElementById('chat-send');
 
+  /* Our number inside a reply is a call link, written as on the button below
+     the conversation, whichever way the model spaced it. */
+  var call = panel.querySelector('a[href^="tel:"]');
+  var ours = new RegExp('(?:(?:\\\\+|00)212|0)' + call.href.slice(-9).replace(/\\d/g, '[ .\\u00a0-]?$&'), 'g');
+
+  function write(p, text) {
+    var found = (text.match(ours) || []).length;
+    text.split(ours).forEach(function (part, i) {
+      p.appendChild(document.createTextNode(part));
+      if (i >= found) return;
+      var a = document.createElement('a');
+      a.href = call.href;
+      a.setAttribute('data-tap', 'chat');
+      a.dir = 'ltr';
+      a.className = 'whitespace-nowrap font-bold underline';
+      a.textContent = call.querySelector('[dir="ltr"]').textContent;
+      p.appendChild(a);
+    });
+  }
+
   var messages = []; // { role, content } sent to the API — no DOM in here.
   var busy = false;
   var greeted = false;
@@ -83,7 +103,8 @@ try{
     // never innerHTML: a reply is untrusted text, not markup. The no-break space
     // keeps the groups of a phone number in order in Arabic (src/lib/phone.ts).
     p.dir = 'auto'; // the assistant answers in the language of the message, not of the page
-    p.textContent = text.replace(/(\\d) (?=\\d)/g, '$1\\u00a0');
+    text = text.replace(/(\\d) (?=\\d)/g, '$1\\u00a0');
+    if (role === 'user') p.textContent = text; else write(p, text);
     b.appendChild(p);
     // 141 and 15 as buttons under the fixed replies of worker/chat.js.
     // "secours": public numbers, which the visit tracker ignores.

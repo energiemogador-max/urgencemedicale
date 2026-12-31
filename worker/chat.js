@@ -35,43 +35,31 @@ import phone from "../content/phone.json";
 export { CHAT_PATH };
 
 /*
- * Modèles essayés dans l'ordre. Le premier est celui choisi par l'opérateur,
- * spécialisé santé. Sa variante ":free" a été retirée d'OpenRouter
- * (2026-10-12) : l'endpoint répondait 404 et le chat affichait une erreur 502
- * à chaque message. Il est désormais payant (≈ 0,04 $ / M de tokens en entrée,
- * 0,12 $ / M en sortie, soit ≈ 0,0002 $ par message) et demande du crédit sur
- * le compte OpenRouter. Derrière lui, d'autres modèles prennent le relais
- * si le précédent est retiré, à court de crédit, limité ou vide : un modèle
- * qui disparaît ne doit plus jamais couper l'assistant.
+ * Modèles essayés dans l'ordre : le suivant prend le relais si le précédent
+ * est retiré, à court de crédit, limité, trop lent ou vide. Un modèle qui
+ * disparaît ne doit jamais couper l'assistant. Les deux premiers sont payants
+ * et demandent du crédit sur le compte OpenRouter ; le dernier est gratuit,
+ * donc souvent saturé (429) : il ne peut pas être le seul secours.
  *
- * 2026-11-14 : « inclusionai/ling-3.0-flash-sante » n'existe plus sur
- * OpenRouter (absent de /api/v1/models). Chaque message l'essayait d'abord et
- * attendait son échec avant que ling-3.1-flash réponde, pour 9 à 11 secondes
- * par réponse. Retiré : ling-3.1-flash, qui répondait déjà à tout, passe en
- * tête. Vérifier la liste quand un modèle tombe :
- * https://openrouter.ai/api/v1/models
+ * Quand un modèle tombe, vérifier la liste, les prix et la réflexion par
+ * défaut : https://openrouter.ai/api/v1/models
  */
-const MODELS = ["inclusionai/ling-3.1-flash", "google/gemma-4-31b-it:free"];
+const MODELS = ["inclusionai/ling-3.1-flash", "google/gemma-4-31b-it", "google/gemma-4-31b-it:free"];
 const ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
 
 /** Bornes : une conversation d'assistance, pas un terrain de jeu gratuit. */
 const MAX_MESSAGES = 12;
 const MAX_CHARS = 1500;
 /**
- * inclusionai/ling-3.0-flash-sante est un modele "reasoning" : le
- * fournisseur (Novita, via OpenRouter) facture au budget une reflexion
- * interne qui n'est jamais montree, AVANT le premier mot de reponse. Verifie
- * en direct : a 300 et 400 tokens, les trois questions medicales testees
- * revenaient toutes avec finish_reason "length" et un content vide ou
- * coupe — le pire echec possible, et precisement sur les questions de sante
- * qui comptent le plus. reasoning.exclude et reasoning.effort sont ignores
- * par ce fournisseur, qui consomme systematiquement ~300 tokens de reflexion
- * quoi qu'on demande ; le seul levier qui fonctionne est un budget total
- * assez large. 900 est le plancher au-dessus duquel les trois cas testes
- * finissent par "stop" avec une reponse complete et conforme aux
- * garde-fous ; 1000 garde une marge.
+ * Une réponse tient en 200 tokens. Le reste est une marge : un modèle qui
+ * réfléchit avant de répondre compte cette réflexion cachée dans le même
+ * budget et peut le finir sans avoir écrit un mot. Vu dans les journaux le
+ * 2026-12-31 (finish_reason "length", contenu vide) : 3 questions en arabe sur
+ * 10 n'avaient pas de réponse. La réflexion est donc coupée, voir ask().
  */
 const MAX_TOKENS = 1000;
+/** Au-delà, on passe au modèle suivant : personne n'attend une minute pour un prix. */
+const MODEL_TIMEOUT_MS = 12_000;
 
 /** Origines autorisées à appeler l'endpoint — sinon la clé sert à tout le monde. */
 const ALLOWED_HOSTS = new Set([
@@ -99,6 +87,8 @@ export const FACTS = {
   phoneDisplay: phone.call.replace(/^(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})$/, "$1 $2 $3 $4 $5"),
   phoneHref: `+212${phone.call.slice(1)}`,
   cities: "Casablanca, Rabat, Mohammedia, Bouskoura, Dar Bouazza",
+  // Le modèle, laissé seul, écrivait « دار بوازز ».
+  citiesArabic: "الدار البيضاء، الرباط، المحمدية، بوسكورة، دار بوعزة",
   dayPrice: "500 MAD",
   dayWindow: "07h00-20h00",
   nightPrice: "700 MAD",
@@ -231,6 +221,32 @@ const FALLBACK_REPLY = {
   ar: `أفضل أن يجيبك طبيب على سؤالك بدقة. اتصل بالرقم ${FACTS.phoneDisplay}: يمكن لطبيب أن يأتي إليك، على مدار الساعة.`,
 };
 
+/** Le même repli pour qui demandait un prix : nos prix, plutôt qu'une phrase qui n'y répond pas. */
+const dh = (price) => price.replace("MAD", "درهم");
+const PRICE_REPLY = {
+  fr:
+    `Médecin à domicile : ${FACTS.dayPrice} le jour et le week-end, ${FACTS.nightPrice} la nuit et les jours fériés. ` +
+    `Infirmier, pour une injection ou un pansement : à partir de ${FACTS.nurseVisit}. ` +
+    `Garde-malade à Casablanca : à partir de ${FACTS.stayInDay} la journée et de ${FACTS.stayInNight} la nuit. ` +
+    `Ambulance dans Casablanca : à partir de ${FACTS.ambulancePrice}. ` +
+    `Pour le prix exact, appelez le ${FACTS.phoneDisplay}, 24h/24.`,
+  en:
+    `Doctor at home: ${FACTS.dayPrice} by day and at weekends, ${FACTS.nightPrice} at night and on public holidays. ` +
+    `Nurse, for an injection or a wound dressing: from ${FACTS.nurseVisit}. ` +
+    `Stay-in nurse in Casablanca: from ${FACTS.stayInDay} a day and ${FACTS.stayInNight} a night. ` +
+    `Ambulance within Casablanca: from ${FACTS.ambulancePrice}. ` +
+    `For the exact price, call ${FACTS.phoneDisplay}, 24/7.`,
+  ar:
+    `طبيب في المنزل: ${dh(FACTS.dayPrice)} نهارًا وفي نهاية الأسبوع، و${dh(FACTS.nightPrice)} ليلًا وأيام العطل. ` +
+    `ممرض من أجل حقنة أو تغيير ضماد: ابتداءً من ${dh(FACTS.nurseVisit)}. ` +
+    `مرافقة المريض بالدار البيضاء: ابتداءً من ${dh(FACTS.stayInDay)} للنهار و${dh(FACTS.stayInNight)} لليل. ` +
+    `سيارة إسعاف داخل الدار البيضاء: ابتداءً من ${dh(FACTS.ambulancePrice)}. ` +
+    `لمعرفة السعر الدقيق، اتصل بالرقم ${FACTS.phoneDisplay}، على مدار الساعة.`,
+};
+/** Mots entiers en lettres latines ("fee" est dans "feel"), darija comprise ; morceaux de mots en arabe. */
+const PRICE_WORDS = /\b(prix|tarifs?|combien|cou(t|ts|te|tent)|prices?|costs?|fees?|how much|b?ch[7h]al|taman)\b/;
+const PRICE_WORDS_ARABIC = ["شحال", "ثمن", "سعر", "أسعار", "اسعار", "تكلف"];
+
 /** Normalise pour la détection : sans accents, sans ponctuation, en minuscules. */
 function flatten(text) {
   return text
@@ -330,6 +346,12 @@ export function isNumberQuestion(text) {
   return has(ASKS_A_NUMBER) && has(RESCUE_WORDS);
 }
 
+/** Demande-t-on un prix ? Ne sert qu'au repli : sinon c'est le modèle qui répond, avec les mêmes prix. */
+export function asksForAPrice(text) {
+  const flat = flatten(text).replace(/combien de temps/g, " ");
+  return PRICE_WORDS.test(flat) || PRICE_WORDS_ARABIC.some((w) => flat.includes(flatten(w)));
+}
+
 /**
  * La langue du message, plutôt que celle de la page : qui écrivait en arabe
  * sur la page française recevait une réponse en français. Sur la page arabe,
@@ -363,7 +385,7 @@ function systemPrompt(locale) {
     ``,
     `FAITS AUTORISÉS — n'en invente aucun autre, ne devine jamais un prix ni un délai :`,
     `- Téléphone : ${FACTS.phoneDisplay}`,
-    `- Villes desservies : ${FACTS.cities}`,
+    `- Villes desservies : ${FACTS.cities}. En arabe : ${FACTS.citiesArabic}.`,
     `- Tarif journée et week-end (${FACTS.dayWindow}) : ${FACTS.dayPrice}`,
     `- Tarif nuit et jours fériés (${FACTS.nightWindow}) : ${FACTS.nightPrice}`,
     `- Le tarif est annoncé au téléphone avant que le patient confirme, et ne change pas à l'arrivée.`,
@@ -466,17 +488,22 @@ export async function handleChat(request, env) {
   /*
    * Aucun modèle n'a répondu. Un message d'erreur affiché à un visiteur qui
    * vient de décrire un souci de santé serait le pire rendu possible : on rend
-   * plutôt la même invitation à appeler qui accompagne toute réponse, jamais un
-   * échec silencieux. Le détail de chaque échec est dans les logs du Worker.
+   * plutôt la même invitation à appeler qui accompagne toute réponse, ou nos
+   * prix s'il en demandait un, jamais un échec silencieux. Le détail de chaque
+   * échec est dans les logs du Worker.
    */
-  return json({ reply: FALLBACK_REPLY[locale], urgent: false, fallback: true });
+  const reply = asksForAPrice(last.content) ? PRICE_REPLY[locale] : FALLBACK_REPLY[locale];
+  return json({ reply, urgent: false, fallback: true });
 }
 
 /**
  * Un essai auprès d'un modèle. Renvoie le texte de la réponse, ou null pour
  * passer au suivant : modèle retiré (404), crédit épuisé (402), limite (429),
- * panne amont (5xx), réponse illisible, ou contenu vide (un modèle "reasoning"
- * peut épuiser MAX_TOKENS avant le premier mot de réponse).
+ * panne amont (5xx), attente trop longue, réponse illisible, ou contenu vide.
+ *
+ * `reasoning.effort: "none"` coupe la réflexion, que ling-3.1-flash fait par
+ * défaut : elle finissait parfois tout le budget (voir MAX_TOKENS) et triplait
+ * l'attente (7,8 s en moyenne, contre 2,4 s sans elle). https://openrouter.ai/docs/use-cases/reasoning-tokens
  */
 async function ask(key, model, messages) {
   let upstream;
@@ -490,7 +517,8 @@ async function ask(key, model, messages) {
         "http-referer": "https://urgencemedicale.ma",
         "x-title": "Urgence Medicale",
       },
-      body: JSON.stringify({ model, max_tokens: MAX_TOKENS, temperature: 0.3, messages }),
+      body: JSON.stringify({ model, max_tokens: MAX_TOKENS, temperature: 0.3, reasoning: { effort: "none" }, messages }),
+      signal: AbortSignal.timeout(MODEL_TIMEOUT_MS),
     });
   } catch (error) {
     console.error("chat:", model, "appel impossible", error instanceof Error ? error.message : String(error));
@@ -511,11 +539,25 @@ async function ask(key, model, messages) {
     return null;
   }
 
-  // The widget renders text, not Markdown: strip what a model adds anyway
-  // ("**06 01 99 12 96**" showed its asterisks to a visitor).
-  const reply = data?.choices?.[0]?.message?.content
-    ?.replace(/\*\*|__|^#+\s*/gm, "")
-    .trim();
+  const choice = data?.choices?.[0];
+  // Coupée par MAX_TOKENS, ce n'est pas une réponse : au suivant.
+  const reply = choice?.finish_reason === "length" ? "" : visibleText(choice?.message?.content);
   if (!reply) console.error("chat:", model, "réponse vide", JSON.stringify(data).slice(0, 300));
   return reply || null;
+}
+
+/**
+ * What a visitor may read of a model's answer.
+ *
+ * Even with reasoning switched off, a model sometimes types its notes into the
+ * answer and closes them with </think> (seen on 2026-12-31: "The user is
+ * asking about the cost of… According to my instructions…"). Only what follows
+ * is for the visitor; notes left open mean there is no answer.
+ *
+ * The widget renders text, not Markdown, so that goes too ("**06 01 99 12 96**"
+ * showed its asterisks to a visitor).
+ */
+export function visibleText(content) {
+  const text = (content ?? "").split("</think>").pop();
+  return text.includes("<think>") ? "" : text.replace(/\*\*|__|^#+\s*/gm, "").trim();
 }
