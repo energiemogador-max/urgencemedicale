@@ -1,5 +1,5 @@
 import { RelatedGuides } from "@/components/RelatedGuides";
-import type { City, Service } from "@content/schema";
+import type { City, Service, ServiceSlug } from "@content/schema";
 import { TrustBlock } from "@/components/TrustBlock";
 import { toWhatsAppHref } from "@/lib/phone";
 import { CallBanner } from "@/components/CallBanner";
@@ -7,10 +7,10 @@ import { JsonLd } from "@/components/JsonLd";
 import { Prose } from "@/components/Prose";
 import { FaqBlock } from "@/components/FaqBlock";
 import { Breadcrumbs, CardLink, Section } from "@/components/ui";
-import { PageHero } from "@/components/PageHero";
+import { PageHero, type HeroFact } from "@/components/PageHero";
 import { AmbulanceVisuals } from "@/components/AmbulanceVisuals";
 import { AmbulanceFleet, ambulanceHeroFacts } from "@/components/AmbulanceFleet";
-import { stayInNurseHeroFacts } from "@/lib/stay-in-nurse-facts";
+import { nurseVisitHeroFacts, stayInNurseHeroFacts } from "@/lib/nurse-facts";
 import { api } from "@/lib/locale-content";
 import { paths } from "@/lib/urls";
 import { faqs } from "@/lib/faqs";
@@ -18,6 +18,25 @@ import { localizedPath, type Locale } from "@/lib/i18n";
 import { dict } from "@/lib/dictionaries";
 import { buildService } from "@/lib/schema-org/service";
 import { buildBreadcrumbList } from "@/lib/schema-org/breadcrumbs";
+
+/** A service with a starting price of its own shows it first. The others are quoted on the phone. */
+function heroFacts(slug: ServiceSlug, locale: Locale): HeroFact[] {
+  const t = dict(locale);
+  switch (slug) {
+    case "ambulance":
+      return ambulanceHeroFacts(locale, true);
+    case "soins-infirmiers-a-domicile":
+      return nurseVisitHeroFacts(locale);
+    case "garde-malade-a-domicile":
+      return stayInNurseHeroFacts(locale);
+    default:
+      return [
+        { label: t.facts.availability, value: t.hours247 },
+        { label: t.facts.request, value: t.facts.byPhone },
+        { label: t.facts.fee, value: t.facts.feeBeforeIntervention },
+      ];
+  }
+}
 
 export function ServicePage({
   service,
@@ -34,7 +53,6 @@ export function ServicePage({
   const t = dict(locale);
   const L = (p: string) => localizedPath(p, locale);
   const isAmbulance = service.slug === "ambulance";
-  const isStayInNurse = service.slug === "garde-malade-a-domicile";
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-10">
@@ -55,17 +73,7 @@ export function ServicePage({
         phoneDisplay={content.business.phoneDisplay}
         phoneHref={content.business.phoneHref}
         whatsappHref={toWhatsAppHref(content.business.whatsappNumber)}
-        facts={
-          isAmbulance
-            ? ambulanceHeroFacts(locale, true)
-            : isStayInNurse
-              ? stayInNurseHeroFacts(locale)
-              : [
-                  { label: t.facts.availability, value: t.hours247 },
-                  { label: t.facts.request, value: t.facts.byPhone },
-                  { label: t.facts.fee, value: t.facts.feeBeforeIntervention },
-                ]
-        }
+        facts={heroFacts(service.slug, locale)}
       />
       {/* No response time here: that is the doctor's commitment, not this service's. */}
       <TrustBlock locale={locale} {...getTrustBlockProps()} responseTimeMinutes={undefined} />

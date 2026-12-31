@@ -1,5 +1,6 @@
 import type { TranslationPart } from "../types";
 import { ambulanceFleet, enList } from "../../ambulance";
+import { nurseVisit } from "../../nurse-visit";
 import { stayInNurse } from "../../stay-in-nurse";
 
 /** English service pages (/en/{service}). */
@@ -34,12 +35,19 @@ Once those are known, the fee is given before departure, so that nothing is disc
     },
     "soins-infirmiers-a-domicile": {
       name: "Home nursing care",
-      shortDescription: "A nurse at your home: injections, dressings, infusions and nursing follow-up.",
-      intro:
-        "A nurse can come to your home to carry out the care your doctor has prescribed, without you having to go to a practice or a clinic. That is particularly useful for care repeated over several days, or for someone who finds travelling difficult.",
+      shortDescription: `A nurse at your home, on prescription: injection or wound dressing from ${nurseVisit.amountMad} MAD, infusions, follow-up.`,
+      intro: `A nurse comes to your home to carry out the care your doctor has prescribed, with no trip to a practice or a clinic. An injection or a wound dressing at home starts at ${nurseVisit.amountMad} MAD. That is useful for care repeated over several days, or for someone who finds travelling difficult.`,
       body: `**What does a nurse do at home?**
 
 Home nursing care covers the everyday procedures a nurse carries out on a doctor's prescription: injections, setting up and monitoring an infusion, dressings and changes of dressings, taking vital signs, help with keeping to a treatment. The nurse works from the prescription written by the doctor — they do not prescribe themselves and do not change a treatment that is under way.
+
+**How much does a home nurse cost?**
+
+- An injection: from ${nurseVisit.amountMad} MAD.
+- A wound dressing: from ${nurseVisit.amountMad} MAD.
+- An infusion, several visits or other care: the amount is worked out with you on the phone.
+
+Read us the prescription when you call: it sets the care and the number of visits, and so the price. You know the amount before the first visit, and nothing starts without your agreement.
 
 **Who is it for?**
 
@@ -59,9 +67,7 @@ When several visits are planned, the time is agreed at the first one so that it 
 
 Home care does not replace the medical consultation that prescribed it, nor follow-up by the regular doctor. If the person's condition changes during the course of care, it is the doctor who should be asked to reassess the situation — the nurse can flag it, but the medical decision is the doctor's.
 
-**The fee**
-
-The fee depends on the procedures prescribed and the number of visits; it is given on the phone before anything is done, as it is for home consultations. In a life-threatening emergency this service is not the right answer: contact the emergency services directly.`,
+In a life-threatening emergency this service is not the right answer: call 141 (SAMU) or 15 (Civil Protection) directly.`,
     },
     "garde-malade-a-domicile": {
       name: "Stay-in home nurse",
@@ -132,7 +138,7 @@ Take a moment to talk about the person too: their habits, what worries them, the
 
 **Stay-in nurse, visiting nurse or hospital-at-home?**
 
-- One procedure and that is all: a [nurse who visits](/en/soins-infirmiers-a-domicile/casablanca).
+- One procedure and that is all: a [nurse who visits](/en/soins-infirmiers-a-domicile/casablanca), from ${nurseVisit.amountMad} MAD for an injection or a wound dressing.
 - Someone who cannot be left alone: a nurse who stays.
 - Heavier care over several days or weeks, decided and followed by a doctor: [hospital-at-home](/en/hospitalisation-a-domicile).
 

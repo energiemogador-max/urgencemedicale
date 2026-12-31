@@ -1,10 +1,12 @@
 import type { CitySlug, ServiceSlug } from "../schema";
 import { ambulanceFleet, frList } from "../ambulance";
+import { nurseVisit } from "../nurse-visit";
 
 /**
  * Real prose for service x city spoke pages. Same rules as every other
  * combination file: genuinely distinct per city, no invented operational
- * facts, no nursing or medical instruction, no prices.
+ * facts, no nursing or medical instruction, and no price but the two starting
+ * prices the operator gave (content/ambulance.ts, content/nurse-visit.ts).
  * Key as `${serviceSlug}:${citySlug}`.
  */
 export const SERVICE_CITY_DRAFTS: Partial<Record<string, { intro: string; body: string }>> = {
@@ -88,7 +90,7 @@ En urgence, l'ambulance part à toute heure. Devant une détresse vitale, en rev
    */
   "soins-infirmiers-a-domicile:casablanca": {
     intro:
-      "Un infirmier à domicile à Casablanca pour une injection, un pansement ou une perfusion, sur ordonnance. Il passe chez vous à l'heure convenue, une seule fois ou tous les jours. Le tarif vous est annoncé au téléphone, avant le premier passage.",
+      `Un infirmier à domicile à Casablanca pour une injection (piqûre) ou un pansement, à partir de ${nurseVisit.amountMad} MAD, ou pour une perfusion, sur ordonnance. Il passe chez vous à l'heure convenue, une seule fois ou tous les jours. Le montant exact vous est donné au téléphone, avant le premier passage.`,
     body: `**Les soins qu'un infirmier fait chez vous**
 
 Il réalise ce que porte l'ordonnance, sans rien y changer :
@@ -119,9 +121,13 @@ Pour un patient qui sort d'une clinique ou d'un hôpital de l'agglomération, le
 
 Si votre proche ne peut pas rester seul les premiers jours, un infirmier peut aussi rester chez vous au lieu de passer : voyez notre service de [garde-malade à domicile](/garde-malade-a-domicile).
 
-**Le tarif d'un infirmier à domicile à Casablanca**
+**Le prix d'un infirmier à domicile à Casablanca**
 
-Il n'y a pas de prix unique : il dépend des soins prescrits et du nombre de passages. Appelez avec l'ordonnance sous les yeux : le montant vous est annoncé au téléphone, avant le premier passage, et vous confirmez en le connaissant.`,
+- Injection (piqûre) : à partir de ${nurseVisit.amountMad} MAD.
+- Pansement : à partir de ${nurseVisit.amountMad} MAD.
+- Perfusion, série de passages ou autre soin : montant donné au téléphone, selon l'ordonnance.
+
+Appelez avec l'ordonnance sous les yeux : vous connaissez le prix avant le premier passage, et vous confirmez ensuite. Pour comparer avec les prix affichés ailleurs, lisez notre guide sur le [prix d'un infirmier à domicile au Maroc](/conseils/prix-infirmier-a-domicile-maroc).`,
   },
   "soins-infirmiers-a-domicile:rabat": {
     intro:
@@ -132,7 +138,9 @@ Les actes réalisés suivent la prescription : injections, perfusions, pansement
 
 Les quartiers résidentiels de Rabat — Agdal, Hassan, Souissi, Yacoub El Mansour — présentent des profils d'accès variés, entre immeubles à gardien et villas en retrait de la rue. Préciser le nom de la résidence et les modalités d'accès dès l'appel permet à l'infirmier d'arriver directement, ce qui est particulièrement utile lorsqu'un passage quotidien est prévu à heure régulière.
 
-La proximité de Salé, de l'autre côté du Bouregreg, entre également en compte : les deux villes forment une même agglomération au quotidien, mais le nombre limité de ponts peut allonger un trajet aux heures de pointe. Le tarif est fonction des actes et du nombre de passages, et il est annoncé avant la première intervention.`,
+La proximité de Salé, de l'autre côté du Bouregreg, entre également en compte : les deux villes forment une même agglomération au quotidien, mais le nombre limité de ponts peut allonger un trajet aux heures de pointe.
+
+À Rabat, une injection (piqûre) ou un pansement à domicile commence à ${nurseVisit.amountMad} MAD. Pour une perfusion ou une série de passages, le tarif dépend de l'ordonnance : il est annoncé avant la première intervention.`,
   },
   "soins-infirmiers-a-domicile:marrakech": {
     intro:
@@ -249,7 +257,9 @@ Des passages répétés se préparent une fois pour toutes. Donnez dès le premi
 
 Beaucoup de foyers se sont installés récemment dans la commune et n'y ont pas encore de médecin traitant, et l'été une partie des logements est louée à la saison. Dans les deux cas, gardez à portée de main l'ordonnance et les comptes-rendus disponibles : ce sont eux qui disent ce qui doit être fait, et à quelle fréquence.
 
-Les passages peuvent être organisés à heure régulière, ce qui compte pour un traitement dont l'horaire est fixé par la prescription. Le prix tient compte des gestes à réaliser et du nombre de visites prévues ; il vous est indiqué avant que le premier soin ne commence.`,
+Les passages peuvent être organisés à heure régulière, ce qui compte pour un traitement dont l'horaire est fixé par la prescription.
+
+Une injection (piqûre) ou un pansement à domicile à Dar Bouazza commence à ${nurseVisit.amountMad} MAD. Au-delà, le prix tient compte des gestes à réaliser et du nombre de visites prévues ; il vous est indiqué avant que le premier soin ne commence.`,
   },
   "soins-infirmiers-a-domicile:bouskoura": {
     intro:
@@ -260,7 +270,9 @@ L'habitat de Bouskoura est en grande partie récent, organisé en résidences fe
 
 Le trafic entre l'aéroport Mohammed V et Casablanca est le facteur d'horaire propre à Bouskoura, plus dense tôt le matin et en fin de journée. Quand la prescription impose une heure précise — une injection le matin, une perfusion à surveiller en soirée —, on en tient compte pour fixer l'heure de passage plutôt que de la découvrir en route.
 
-Bouskoura compte beaucoup de jeunes familles qui ont choisi la commune pour son cadre plus vert : les soins à domicile évitent d'avoir à s'organiser, pour chaque soin, entre le travail, les enfants et le trajet. Le coût varie selon les actes et le nombre de passages, et il vous est annoncé avant la première visite.`,
+Bouskoura compte beaucoup de jeunes familles qui ont choisi la commune pour son cadre plus vert : les soins à domicile évitent d'avoir à s'organiser, pour chaque soin, entre le travail, les enfants et le trajet.
+
+Comptez à partir de ${nurseVisit.amountMad} MAD pour une injection (piqûre) ou un pansement à Bouskoura. Pour une perfusion ou des soins répétés, le coût varie selon les actes et le nombre de passages, et il vous est annoncé avant la première visite.`,
   },
   "soins-infirmiers-a-domicile:mohammedia": {
     intro:
@@ -271,6 +283,8 @@ Mohammedia se prête bien aux passages réguliers : la circulation y est en gén
 
 L'accès au logement varie d'un quartier à l'autre, et il vaut la peine de le décrire au premier appel. Au centre et à Hassania, beaucoup d'immeubles n'ont pas d'ascenseur : pour une personne qui ne descend plus les escaliers, c'est l'infirmier qui monte. À Al Alia, la numérotation n'est pas toujours continue d'un ensemble d'immeubles à l'autre, et le nom de l'ensemble évite une recherche. Au Quartier du Parc, un repère visible — l'angle de rue, la couleur du portail — est plus utile qu'un numéro, surtout pour un passage en soirée.
 
-Posez l'ordonnance et les derniers comptes-rendus à un endroit convenu d'avance : l'infirmier les consulte avant chaque acte, et toute modification du traitement décidée par le médecin doit y apparaître. Le montant se calcule selon les soins prescrits et la fréquence des visites, et vous le connaissez avant le premier passage.`,
+Posez l'ordonnance et les derniers comptes-rendus à un endroit convenu d'avance : l'infirmier les consulte avant chaque acte, et toute modification du traitement décidée par le médecin doit y apparaître.
+
+À Mohammedia, le prix d'une injection (piqûre) ou d'un pansement à domicile commence à ${nurseVisit.amountMad} MAD. Pour les autres soins, le montant se calcule selon l'ordonnance et la fréquence des visites, et vous le connaissez avant le premier passage.`,
   },
 };

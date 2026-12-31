@@ -201,8 +201,9 @@ export type Situation = z.infer<typeof SituationSchema>;
  * homepage strip with nowhere to click through to, and they open keyword
  * territory the doctor-visit taxonomy does not reach at all.
  *
- * No prices here: the published tiers are consultation rates, and quoting
- * them against nursing or transport would be inventing a price.
+ * No prices here: the published tiers are consultation rates. A service whose
+ * starting price the operator gave has it in its own file (content/ambulance.ts,
+ * content/nurse-visit.ts, content/stay-in-nurse.ts).
  */
 /**
  * Injection, pansement and perfusion are deliberately NOT slugs here. They

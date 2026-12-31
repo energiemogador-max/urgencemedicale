@@ -1,4 +1,7 @@
 import type { TranslationPart } from "../types";
+import { ambulanceFleet } from "../../ambulance";
+import { nurseVisit } from "../../nurse-visit";
+import { stayInNurse } from "../../stay-in-nurse";
 
 /** English: business details, languages, price tiers, doctors, about page. */
 export const misc: TranslationPart = {
@@ -75,7 +78,7 @@ On site, the examination is complete. Depending on what the doctor finds, they g
 
 Publishing prices is still rare in this sector in Morocco, where the usual answer is "call us". We do the opposite for a simple reason: someone looking for a doctor at two in the morning should not have to negotiate, or discover the amount once the doctor is on the doorstep.
 
-Nursing care, oxygen therapy, hospital-at-home and medical transport do not follow this scale: they depend on the procedures, the equipment or the distance, and are priced on the phone before anything is arranged.
+Three other services have a published starting price: a nurse who comes for an injection or a wound dressing, from ${nurseVisit.amountMad} dirhams; in Casablanca, an ambulance from ${ambulanceFleet.fromPrice.amountMad} dirhams and a stay-in nurse from ${stayInNurse.day.amountMad} dirhams a day. Oxygen therapy, hospital-at-home and long journeys depend on the equipment, the care or the distance: they are priced on the phone, before anything is arranged.
 
 **Beyond the consultation**
 

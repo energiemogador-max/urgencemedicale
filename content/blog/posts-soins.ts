@@ -1,5 +1,6 @@
 import type { BlogPost } from "./types";
 import { ambulanceFleet } from "../ambulance";
+import { nurseVisit } from "../nurse-visit";
 import { stayInNurse } from "../stay-in-nurse";
 
 /**
@@ -9,10 +10,11 @@ import { stayInNurse } from "../stay-in-nurse";
  * casablanca", "ou faire un electrocardiogramme", "infirmier à domicile
  * casablanca", "soins infirmiers à domicile", "prise de sang".
  *
- * Published prices: the consultation (500 / 700 MAD) and, for Casablanca only,
- * the starting prices of an ambulance (content/ambulance.ts) and of a
- * garde-malade (content/stay-in-nurse.ts). For every other act the guides say
- * what the page says: the fee is quoted before confirmation.
+ * Published prices: the consultation (500 / 700 MAD), the starting price of an
+ * injection or a dressing (content/nurse-visit.ts) and, for Casablanca only,
+ * those of an ambulance (content/ambulance.ts) and of a garde-malade
+ * (content/stay-in-nurse.ts). For every other act the guides say what the page
+ * says: the fee is quoted before confirmation.
  */
 
 const { day, night } = stayInNurse;
@@ -128,9 +130,13 @@ Le médecin vous remet aussi une feuille de soins signée. Envoyez-la avec l'ord
 
 **Ce qui n'est pas compris**
 
-Les médicaments, achetés en pharmacie avec l'ordonnance. Les examens complémentaires, s'ils sont prescrits : analyses, imagerie. Certains actes réalisés à domicile ont leur propre tarif, annoncé avant la visite : un [électrocardiogramme](/ecg-domicile), une [prise de sang](/prise-de-sang-domicile), des [soins infirmiers](/soins-infirmiers-a-domicile). Pour ceux-là, il n'y a pas de prix unique publié, parce qu'ils dépendent de ce qui est prescrit : le montant vous est donné au téléphone avant confirmation.
+Les médicaments, achetés en pharmacie avec l'ordonnance. Les examens complémentaires, s'ils sont prescrits : analyses, imagerie. Certains actes réalisés à domicile ont leur propre tarif, annoncé avant la visite : un [électrocardiogramme](/ecg-domicile), une [prise de sang](/prise-de-sang-domicile). Pour ceux-là, il n'y a pas de prix unique publié, parce qu'ils dépendent de ce qui est prescrit : le montant vous est donné au téléphone avant confirmation.
 
-Deux autres services ont un prix de départ à Casablanca : un [transport en ambulance](/ambulance/casablanca), à partir de ${ambulanceFleet.fromPrice.amountMad} dirhams, et la présence d'un infirmier [garde-malade](/garde-malade-a-domicile), à partir de ${day.amountMad} dirhams la journée et ${night.amountMad} dirhams la nuit.
+Trois autres services ont un prix de départ :
+
+- un [infirmier à domicile](/soins-infirmiers-a-domicile), pour une injection ou un pansement : à partir de ${nurseVisit.amountMad} dirhams ;
+- un [transport en ambulance](/ambulance/casablanca) dans Casablanca : à partir de ${ambulanceFleet.fromPrice.amountMad} dirhams ;
+- un infirmier [garde-malade](/garde-malade-a-domicile) à Casablanca : à partir de ${day.amountMad} dirhams la journée et ${night.amountMad} dirhams la nuit.
 
 **Pourquoi publier les prix ?**
 
@@ -462,7 +468,7 @@ Quand la famille ne peut pas rester, ou qu'elle est épuisée, un infirmier peut
 
 **Combien ça coûte ?**
 
-Il n'y a pas de tarif unique : il dépend des soins prescrits, de leur fréquence et de leur durée. Le montant vous est annoncé au téléphone avant que les soins ne soient mis en place. Pour mémoire, la consultation médicale à domicile est à 500 dirhams le jour et 700 dirhams la nuit — voir la page [Tarifs](/tarifs).`,
+Une injection ou un pansement à domicile commence à ${nurseVisit.amountMad} dirhams. Pour une perfusion, une série de passages ou un autre soin, le montant dépend de l'ordonnance : il vous est annoncé au téléphone avant que les soins ne soient mis en place. Notre guide sur le [prix d'un infirmier à domicile](/conseils/prix-infirmier-a-domicile-maroc) aide à comparer. Pour mémoire, la consultation médicale à domicile est à 500 dirhams le jour et 700 dirhams la nuit — voir la page [Tarifs](/tarifs).`,
     faq: [
       {
         question: "Faut-il une ordonnance pour un infirmier à domicile ?",
@@ -477,7 +483,7 @@ Il n'y a pas de tarif unique : il dépend des soins prescrits, de leur fréquenc
       {
         question: "Combien coûtent les soins infirmiers à domicile ?",
         answer:
-          "Le tarif dépend des soins, de leur fréquence et de leur durée ; il est annoncé au téléphone avant la mise en place des soins.",
+          `Une injection ou un pansement commence à ${nurseVisit.amountMad} dirhams. Pour les autres soins, le tarif dépend de l'ordonnance, de la fréquence et de la durée ; il est annoncé au téléphone avant la mise en place des soins.`,
       },
     ],
     links: [
@@ -485,6 +491,125 @@ Il n'y a pas de tarif unique : il dépend des soins prescrits, de leur fréquenc
       { href: "/soins-infirmiers-a-domicile/casablanca", label: "Infirmier à domicile à Casablanca" },
       { href: "/garde-malade-a-domicile", label: "Garde-malade à domicile" },
       { href: "/suivi-medical-personnalise", label: "Suivi médical personnalisé" },
+    ],
+  },
+  /*
+   * Other people's prices, read on 2026-12-31 on five Moroccan sites: four give
+   * a price per act, one by the hour. The ranges run from the lowest amount
+   * shown to the highest, "à partir de" prices included. The travel, night and
+   * two-hour rules are quoted from the two sites that state them. Read them
+   * again before changing a figure here, and change the date with it.
+   * Dressing at 200-300 MAD and what is reimbursed: La Vie éco, 2024-01-08.
+   */
+  {
+    slug: "prix-infirmier-a-domicile-maroc",
+    title: "Combien coûte un infirmier à domicile au Maroc ?",
+    metaTitle: "Prix d'un infirmier à domicile au Maroc",
+    description: `Injection ou pansement à domicile dès ${nurseVisit.amountMad} dirhams chez nous : les prix affichés au Maroc, ce qui s'y ajoute, et les questions à poser avant d'accepter.`,
+    published: "2026-12-31",
+    category: "soins-examens",
+    intro: `Chez nous, une injection (piqûre) ou un pansement à domicile commence à ${nurseVisit.amountMad} dirhams. Au Maroc, les prix affichés en ligne pour ces deux soins vont de 70 à 250 dirhams. Mais ils ne comptent pas tous la même chose : le déplacement, la nuit ou le matériel s'ajoutent parfois à la fin. Voici comment comparer, et quoi demander avant de dire oui.`,
+    body: `**Nos prix**
+
+- Une injection (piqûre) : à partir de ${nurseVisit.amountMad} dirhams.
+- Un pansement : à partir de ${nurseVisit.amountMad} dirhams.
+- Une perfusion, une série de passages ou un autre soin : le montant se calcule avec vous au téléphone, l'ordonnance sous les yeux.
+
+Ce sont des prix de départ. Vous connaissez le montant exact avant le premier passage, et rien ne commence sans votre accord. Le détail du service est sur la page [Infirmier à domicile](/soins-infirmiers-a-domicile).
+
+**Les prix affichés au Maroc**
+
+Nous avons relevé les prix publiés par cinq sites marocains le 31 décembre 2026 :
+
+- une injection : de 70 à 189 dirhams ;
+- un pansement : de 100 à 250 dirhams ;
+- une perfusion : de 300 à 500 dirhams ;
+- un soin d'escarre ou un sondage : de 200 à 500 dirhams ;
+- un infirmier ou une infirmière à l'heure, à Casablanca : de 150 à 180 dirhams.
+
+En janvier 2024, le journal La Vie éco donnait de 200 à 300 dirhams pour un pansement ou le soin d'une escarre.
+
+Ce sont des prix affichés en ligne, pas des devis. Ils changent, et beaucoup sont des prix « à partir de ».
+
+**Ce qui s'ajoute parfois au prix affiché**
+
+Le prix d'un soin n'est pas toujours ce que vous payez. Voici ce que nous avons lu sur ces sites :
+
+- Le déplacement. Deux sites le comptent à part : de 30 à 80 dirhams, selon la distance.
+- La nuit, le week-end et les jours fériés. L'un d'eux annonce 20 à 50 % de plus.
+- Le matériel. Pour une perfusion, il peut être facturé séparément.
+- La durée. Celui qui facture à l'heure prévient que la plupart des prestataires demandent deux heures au minimum.
+
+Un exemple : une injection affichée à 110 dirhams peut dépasser 200 dirhams un dimanche, une fois la majoration et le déplacement ajoutés. Comparez donc des totaux, pas des prix d'appel.
+
+**Pourquoi une perfusion coûte plus cher qu'une piqûre**
+
+Une injection ou un pansement simple prend quelques minutes. Une perfusion se pose, puis se surveille : elle prend plus de temps. Il faut aussi réunir le produit et le matériel prescrits avant l'arrivée de l'infirmier. C'est pourquoi nous donnons son prix au téléphone : dites-nous ce que porte l'ordonnance, la durée prévue et le nombre de jours.
+
+**Et si les soins durent plusieurs jours ?**
+
+Demandez le total pour toute l'ordonnance, pas seulement le prix d'un passage. Donnez le nombre de soins par jour, le nombre de jours et l'heure souhaitée, puis convenez d'un horaire fixe dès le premier passage.
+
+Si votre proche a besoin de quelqu'un près de lui, et pas seulement d'un soin, regardez plutôt le [garde-malade à domicile](/garde-malade-a-domicile). À Casablanca, un infirmier reste à partir de ${day.amountMad} dirhams la journée et ${night.amountMad} dirhams la nuit. Notre guide sur le [prix d'un garde-malade](/conseils/prix-garde-malade-a-domicile-maroc) compare les deux.
+
+**Il faut une ordonnance, et elle a aussi un prix**
+
+L'infirmier fait ce que le médecin a prescrit : le produit, la dose et le nombre de jours viennent de l'ordonnance. Si vous en avez déjà une, après une consultation ou une sortie de clinique, elle suffit.
+
+Sinon, un médecin doit d'abord examiner la personne. Chez nous, un [médecin à domicile](/medecin-a-domicile/casablanca) coûte 500 dirhams le jour et le week-end, 700 dirhams la nuit et les jours fériés, ordonnance comprise. Notre guide sur l'[ordonnance pour des soins infirmiers](/conseils/soins-infirmiers-a-domicile-ordonnance) explique la suite.
+
+**Est-ce plus cher que d'aller au cabinet ?**
+
+Souvent, oui. Si la personne sort sans difficulté, un cabinet infirmier ou un centre de santé revient en général moins cher. Le passage à domicile se justifie quand le trajet est le vrai problème : une personne âgée qui ne descend plus l'escalier, une sortie d'hôpital, une jambe immobilisée, un traitement qui demande un soin chaque jour.
+
+**Est-ce remboursé ?**
+
+Pas toujours. En janvier 2024, La Vie éco écrivait que tous les soins à domicile ne sont pas remboursés : une partie des dépenses peut l'être, par exemple pour une injection, mais une perfusion ne l'est pas automatiquement. Appelez votre caisse ou votre mutuelle avant de commencer, demandez quels papiers fournir, et gardez l'ordonnance.
+
+**Les questions à poser avant d'accepter**
+
+- Quel est le total, déplacement compris ?
+- Y a-t-il un supplément la nuit, le week-end ou un jour férié ?
+- Faut-il acheter le matériel en pharmacie : seringue, compresses, tubulure ?
+- Qui vient, et avec quel diplôme ?
+- À quelle heure, et qui appeler en cas de retard ?
+- Pour plusieurs jours de soins, quel est le total ?
+- Peut-on demander une infirmière plutôt qu'un infirmier ?
+
+Demandez la réponse par écrit. Un message WhatsApp suffit.
+
+**Avant d'appeler**
+
+Gardez l'ordonnance sous les yeux et dites si les produits prescrits sont déjà achetés. Préparez l'adresse, l'étage, le code de l'immeuble et un numéro joignable. Nos infirmiers se déplacent à [Casablanca](/soins-infirmiers-a-domicile/casablanca), [Rabat](/soins-infirmiers-a-domicile/rabat), [Mohammedia](/soins-infirmiers-a-domicile/mohammedia), [Bouskoura](/soins-infirmiers-a-domicile/bouskoura) et [Dar Bouazza](/soins-infirmiers-a-domicile/dar-bouazza).
+
+**Ce qu'un infirmier ne remplace pas**
+
+Ni un médecin, ni les secours. Si la personne va moins bien entre deux soins, un médecin doit l'examiner. Douleur dans la poitrine, difficulté à respirer, perte de connaissance, saignement important : appelez le 141 (SAMU) ou le 15 (Protection civile).`,
+    faq: [
+      {
+        question: "Quel est le prix d'une piqûre à domicile au Maroc ?",
+        answer: `Chez nous, à partir de ${nurseVisit.amountMad} dirhams. En ligne, les prix affichés le 31 décembre 2026 allaient de 70 à 189 dirhams, mais le déplacement ou la nuit s'ajoutent parfois : demandez toujours le total.`,
+      },
+      {
+        question: "Combien coûte un pansement à domicile ?",
+        answer: `Chez nous, à partir de ${nurseVisit.amountMad} dirhams. Les prix affichés en ligne vont de 100 à 250 dirhams, et La Vie éco donnait de 200 à 300 dirhams en janvier 2024.`,
+      },
+      {
+        question: "Combien coûte une perfusion à domicile ?",
+        answer:
+          "De 300 à 500 dirhams d'après les prix affichés en ligne. Chez nous, le montant se donne au téléphone, l'ordonnance sous les yeux, car il dépend du produit, de la durée et du nombre de jours.",
+      },
+      {
+        question: "Faut-il une ordonnance pour une injection à domicile ?",
+        answer:
+          "Oui. L'infirmier réalise ce que le médecin a prescrit. Sans ordonnance, un médecin peut d'abord venir examiner la personne : 500 dirhams le jour et le week-end, 700 dirhams la nuit et les jours fériés.",
+      },
+    ],
+    links: [
+      { href: "/soins-infirmiers-a-domicile", label: "Infirmier à domicile" },
+      { href: "/soins-infirmiers-a-domicile/casablanca", label: "Infirmier à domicile à Casablanca" },
+      { href: "/garde-malade-a-domicile", label: "Garde-malade à domicile" },
+      { href: "/tarifs", label: "Nos tarifs" },
     ],
   },
   /*
@@ -544,7 +669,7 @@ Une famille qui paie une garde-malade tous les mois devient son employeur. La lo
 
 - Votre proche a surtout besoin de compagnie, d'un repas et de quelqu'un près de lui : une aide à domicile suffit, et elle coûte moins cher.
 - Il a des soins prescrits, il sort de l'hôpital, ou son état doit être surveillé : prenez un infirmier qui reste.
-- Il n'a besoin que d'un soin par jour, une injection ou un pansement : ne payez pas une présence. Un [infirmier qui passe](/soins-infirmiers-a-domicile/casablanca) suffit.
+- Il n'a besoin que d'un soin par jour, une injection ou un pansement : ne payez pas une présence. Un [infirmier qui passe](/soins-infirmiers-a-domicile/casablanca) suffit, à partir de ${nurseVisit.amountMad} dirhams.
 - Les soins sont lourds et décidés par un médecin pour plusieurs semaines : demandez une [hospitalisation à domicile](/hospitalisation-a-domicile).
 
 Vous hésitez ? Racontez-nous une journée de votre proche au téléphone. Nous vous disons si un infirmier est utile ou non.

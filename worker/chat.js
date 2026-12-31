@@ -83,18 +83,19 @@ const ALLOWED_HOSTS = new Set([
 /**
  * Les faits que l'assistant a le droit d'énoncer.
  *
- * Source de vérité : content/business.ts, content/pricing.ts et
- * content/ambulance.ts (prix de départ d'une ambulance). Les prix et
- * les villes sont recopiés ici parce que le Worker est du JavaScript simple et
- * ne peut pas importer la couche de contenu en TypeScript. S'ils changent
- * là-bas, ils doivent changer ici — c'est le prix d'un assistant qui n'invente
- * pas de prix.
+ * Source de vérité : content/business.ts, content/pricing.ts,
+ * content/ambulance.ts, content/nurse-visit.ts et content/stay-in-nurse.ts.
+ * Les prix et les villes sont recopiés ici parce que le Worker est du
+ * JavaScript simple et ne peut pas importer la couche de contenu en
+ * TypeScript. S'ils changent là-bas, ils doivent changer ici — c'est le prix
+ * d'un assistant qui n'invente pas de prix. Un prix oublié fait échouer la
+ * construction du site (scripts/validate-assistant.ts).
  *
  * Le numéro, lui, est lu dans content/phone.json, le fichier que le bouton
  * « Modifier le numéro » du tableau de bord met à jour : l'assistant ne peut
  * pas annoncer un autre numéro que celui des pages.
  */
-const FACTS = {
+export const FACTS = {
   phoneDisplay: phone.call.replace(/^(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})$/, "$1 $2 $3 $4 $5"),
   phoneHref: `+212${phone.call.slice(1)}`,
   cities: "Casablanca, Rabat, Mohammedia, Bouskoura, Dar Bouazza",
@@ -103,6 +104,8 @@ const FACTS = {
   nightPrice: "700 MAD",
   nightWindow: "20h00-07h00",
   ambulancePrice: "400 MAD",
+  // content/nurse-visit.ts : une injection ou un pansement
+  nurseVisit: "200 MAD",
   // content/stay-in-nurse.ts
   stayInDay: "500 MAD",
   stayInNight: "700 MAD",
@@ -370,7 +373,7 @@ function systemPrompt(locale) {
     `- Ambulance privée disponible 24h/24, y compris en urgence : patient assis ou allongé, vers l'hôpital, entre deux établissements ou à domicile. Dans Casablanca, à partir de ${FACTS.ambulancePrice} ; tout autre trajet, et tout transport médicalisé, est annoncé au téléphone, comme le délai. Pour une détresse vitale, la règle URGENCE VITALE ci-dessous s'applique.`,
     // Confirmés par l'exploitant le 2026-12-31.
     `- Le médecin remet une feuille de soins signée, à envoyer avec l'ordonnance à la mutuelle ou à la caisse d'assurance maladie (AMO). C'est elle qui décide du remboursement : tu n'annonces jamais un remboursement, un montant remboursé ni un délai.`,
-    `- Infirmier à domicile, sur ordonnance : injections, perfusions, pansements. Tarif annoncé au téléphone avant le premier passage.`,
+    `- Infirmier à domicile, sur ordonnance : injections (piqûres), pansements, perfusions, dans les villes desservies. Une injection ou un pansement : à partir de ${FACTS.nurseVisit}. Une perfusion, plusieurs passages ou un autre soin : tarif donné au téléphone avant le premier passage. Tu ne calcules aucun total, et tu ne dis pas si le déplacement ou le matériel est compris : cela se confirme au téléphone. Si la personne préfère une infirmière, elle le dit à l'appel : tu ne promets pas qu'il y en aura une.`,
     `- Garde-malade à domicile : un infirmier reste auprès du malade, chez lui, à Casablanca, Rabat, Mohammedia, Bouskoura ou Dar Bouazza. Le jour (8 heures), la nuit (12 heures) ou 24h/24 avec plusieurs infirmiers qui se relaient. À Casablanca, à partir de ${FACTS.stayInDay} la journée et de ${FACTS.stayInNight} la nuit ; pour 24h/24, plusieurs semaines ou une autre ville, le tarif est donné au téléphone. La disponibilité se confirme au téléphone : tu ne la promets jamais, et tu ne calcules aucun total.`,
     `- Les médecins sont inscrits à l'Ordre National des Médecins.`,
     `- Numéros publics, si on te les demande : ${FACTS.samu} (SAMU), ${FACTS.civil} (Protection civile : pompiers et ambulances), ${FACTS.police} ou ${FACTS.police112} (police), ${FACTS.gendarmerie} (gendarmerie, hors des villes).`,

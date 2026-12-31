@@ -20,6 +20,7 @@ import { inlineList } from "@/lib/lists";
 import { frenchSpacing } from "@/components/Prose";
 import { ambulanceFleet } from "@content/ambulance";
 import { business as businessFacts } from "@content/business";
+import { nurseVisit } from "@content/nurse-visit";
 import { stayInNurse } from "@content/stay-in-nurse";
 import { faqs } from "@/lib/faqs";
 import { EMERGENCY_NUMBERS, EMERGENCY_SOURCES } from "@/lib/emergency";
@@ -69,8 +70,8 @@ function Crumbs({ locale, label, path }: { locale: Locale; label: string; path: 
  * data, so they can never disagree with the page.
  *
  * `others`: the starting prices published elsewhere on the site (ambulance,
- * garde-malade), which this page did not mention until 2026-12-31. Each amount
- * comes from its own content file and is for Casablanca only.
+ * garde-malade, a nurse's visit), which this page did not mention until
+ * 2026-12-31. Each amount comes from its own content file.
  */
 type FromPrice = (mad: string) => string;
 
@@ -111,8 +112,8 @@ const TARIFS = {
       },
       {
         path: paths.serviceCity("soins-infirmiers-a-domicile", "casablanca"),
-        title: "Infirmier à domicile : selon l'ordonnance",
-        text: "Injection, perfusion ou pansement : le montant est annoncé avant le premier passage.",
+        title: `Infirmier, injection ou pansement : ${from(nurseVisit.amountMad)}`,
+        text: "Il passe chez vous, sur ordonnance. Perfusion ou plusieurs passages : montant donné au téléphone.",
       },
     ],
     banner: "Ce tarif vous convient ?",
@@ -153,8 +154,8 @@ const TARIFS = {
       },
       {
         path: paths.serviceCity("soins-infirmiers-a-domicile", "casablanca"),
-        title: "Home nurse: depends on the prescription",
-        text: "Injection, infusion or dressing: the amount is given before the first visit.",
+        title: `Home nurse, injection or wound dressing: ${from(nurseVisit.amountMad)}`,
+        text: "At your home, on prescription. Infusion or several visits: amount given on the phone.",
       },
     ],
     banner: "Does this fee work for you?",
@@ -195,8 +196,8 @@ const TARIFS = {
       },
       {
         path: paths.serviceCity("soins-infirmiers-a-domicile", "casablanca"),
-        title: "ممرض في المنزل: حسب الوصفة",
-        text: "حقنة أو محلول وريدي أو ضماد: يُعلن المبلغ قبل الزيارة الأولى.",
+        title: `ممرض، حقنة أو تغيير ضماد: ${from(nurseVisit.amountMad)}`,
+        text: "يأتي إلى منزلك بناءً على وصفة. محلول وريدي أو عدة زيارات: يُعطى لك المبلغ عبر الهاتف.",
       },
     ],
     banner: "هل يناسبك هذا السعر؟",

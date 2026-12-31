@@ -15,9 +15,10 @@
  * doctor or to the emergency numbers), no figure, price or claim that the
  * service pages do not already make.
  *
- * One exception: prix-garde-malade-a-domicile-maroc compares prices published
- * by other sites, because that is the question it answers. It gives the date
- * they were read, says they are not ours, and names nobody.
+ * Two exceptions: prix-garde-malade-a-domicile-maroc and
+ * prix-infirmier-a-domicile-maroc compare prices published by other sites,
+ * because that is the question they answer. They give the date the prices were
+ * read, say they are not ours, and name nobody.
  */
 export interface BlogPost {
   slug: string;

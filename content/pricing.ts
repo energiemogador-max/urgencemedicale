@@ -14,9 +14,10 @@ import type { Pricing } from "./schema";
  * is 200 and 300 respectively. It is internal — never rendered publicly — and
  * drives the cash ledger in the admin dashboard.
  *
- * These are consultation rates only. Nursing acts, oxygen therapy, home
- * hospitalisation and medical transfers are priced per intervention and are
- * quoted on the phone — no page may reuse these figures for them.
+ * These are consultation rates only: no page may reuse these figures for
+ * another service. An ambulance, a nurse's visit and a garde-malade have
+ * starting prices of their own (content/ambulance.ts, content/nurse-visit.ts,
+ * content/stay-in-nurse.ts). Everything else is quoted on the phone.
  */
 export const pricing: Pricing = {
   currency: "MAD",

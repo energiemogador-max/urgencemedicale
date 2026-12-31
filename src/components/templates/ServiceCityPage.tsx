@@ -10,6 +10,7 @@ import { Breadcrumbs, CardLink, LinkGrid, Section } from "@/components/ui";
 import { PageHero } from "@/components/PageHero";
 import { AmbulanceVisuals } from "@/components/AmbulanceVisuals";
 import { AmbulanceFleet, ambulanceHeroFacts } from "@/components/AmbulanceFleet";
+import { nurseVisitHeroFacts } from "@/lib/nurse-facts";
 import { ambulanceFleet } from "@content/ambulance";
 import { api } from "@/lib/locale-content";
 import { paths } from "@/lib/urls";
@@ -72,11 +73,13 @@ export function ServiceCityPage({
         facts={
           isAmbulance
             ? ambulanceHeroFacts(locale, hasAmbulancePrice)
-            : [
-                { label: t.facts.zone, value: city.name },
-                { label: t.facts.availability, value: t.hours247 },
-                { label: t.facts.fee, value: t.facts.feeBeforeIntervention },
-              ]
+            : service.slug === "soins-infirmiers-a-domicile"
+              ? nurseVisitHeroFacts(locale, city.name)
+              : [
+                  { label: t.facts.zone, value: city.name },
+                  { label: t.facts.availability, value: t.hours247 },
+                  { label: t.facts.fee, value: t.facts.feeBeforeIntervention },
+                ]
         }
       />
       <TrustBlock locale={locale} {...getTrustBlockProps()} responseTimeMinutes={undefined} />

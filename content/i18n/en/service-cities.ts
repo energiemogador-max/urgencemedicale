@@ -1,12 +1,13 @@
 import type { TranslationPart } from "../types";
 import { ambulanceFleet, enList } from "../../ambulance";
+import { nurseVisit } from "../../nurse-visit";
 
 /** English service x city pages (/en/{service}/{city}). */
 export const serviceCities: TranslationPart = {
   serviceCities: {
     "soins-infirmiers-a-domicile/casablanca": {
       intro:
-        "A home nurse in Casablanca for an injection, a dressing or an infusion, on prescription. The nurse comes at the agreed time, once or every day. The fee is given on the phone, before the first visit.",
+        `A home nurse in Casablanca for an injection or a wound dressing, from ${nurseVisit.amountMad} MAD, or for an infusion, on prescription. The nurse comes at the agreed time, once or every day. The exact amount is given on the phone, before the first visit.`,
       body: `**What a nurse does at your home**
 
 The nurse carries out what the prescription says, without changing any of it:
@@ -39,7 +40,11 @@ If your relative cannot be left alone in the first days, a nurse can also stay a
 
 **What a home nurse costs in Casablanca**
 
-There is no single price: it depends on the care prescribed and the number of visits. Call with the prescription in front of you: the amount is given on the phone, before the first visit, and you confirm knowing it.`,
+- Injection: from ${nurseVisit.amountMad} MAD.
+- Wound dressing: from ${nurseVisit.amountMad} MAD.
+- Infusion, a series of visits or other care: amount given on the phone, according to the prescription.
+
+Call with the prescription in front of you: you know the price before the first visit, and only then do you confirm.`,
     },
     "soins-infirmiers-a-domicile/rabat": {
       intro:
@@ -50,7 +55,9 @@ The procedures carried out follow the prescription: injections, infusions, dress
 
 Rabat's residential districts — Agdal, Hassan, Souissi, Yacoub El Mansour — offer varied access, from buildings with a guard to villas set back from the street. Giving the name of the residence and the access arrangements when you call lets the nurse arrive directly, which is particularly useful when a daily visit is planned at a regular time.
 
-Salé, on the other side of the Bouregreg, also comes into it: the two cities are one place to live day to day, but the limited number of bridges can lengthen a journey at peak times. The fee depends on the procedures and the number of visits, and is given before the first one.`,
+Salé, on the other side of the Bouregreg, also comes into it: the two cities are one place to live day to day, but the limited number of bridges can lengthen a journey at peak times.
+
+In Rabat, an injection or a wound dressing at home starts at ${nurseVisit.amountMad} MAD. For an infusion or a series of visits, the fee depends on the prescription: it is given before the first one.`,
     },
     "soins-infirmiers-a-domicile/mohammedia": {
       intro:
@@ -61,7 +68,9 @@ Mohammedia lends itself to regular visits: traffic generally flows better than i
 
 Access to the home varies from district to district, and it is worth describing on the first call. In the centre and in Hassania, many buildings have no lift: for someone who no longer goes down stairs, it is the nurse who comes up. In Al Alia, numbering is not always continuous from one block to the next, and the name of the block saves a search. In the Quartier du Parc, a visible landmark — the street corner, the colour of the gate — is more useful than a number, especially for an evening visit.
 
-Leave the prescription and the latest reports in an agreed place: the nurse checks them before each procedure, and any change to the treatment decided by the doctor must appear there. The amount is worked out from the care prescribed and how often visits happen, and you know it before the first one.`,
+Leave the prescription and the latest reports in an agreed place: the nurse checks them before each procedure, and any change to the treatment decided by the doctor must appear there.
+
+In Mohammedia, an injection or a wound dressing at home starts at ${nurseVisit.amountMad} MAD. For other care, the amount is worked out from the prescription and how often visits happen, and you know it before the first one.`,
     },
     "soins-infirmiers-a-domicile/bouskoura": {
       intro:
@@ -72,7 +81,9 @@ Housing in Bouskoura is largely recent, organised in gated residences with a gua
 
 Traffic between Mohammed V airport and Casablanca is the timing factor specific to Bouskoura, heavier early in the morning and at the end of the day. When the prescription requires a precise time — an injection in the morning, an infusion to monitor in the evening — that is taken into account when the visit is scheduled, rather than discovered on the way.
 
-Bouskoura has many young families who chose the commune for its greener setting: home care saves having to organise work, children and a journey around every procedure. The cost varies with the procedures and the number of visits, and is given before the first one.`,
+Bouskoura has many young families who chose the commune for its greener setting: home care saves having to organise work, children and a journey around every procedure.
+
+Expect to pay from ${nurseVisit.amountMad} MAD for an injection or a wound dressing in Bouskoura. For an infusion or repeated care, the cost varies with the procedures and the number of visits, and is given before the first one.`,
     },
     "soins-infirmiers-a-domicile/dar-bouazza": {
       intro:
@@ -85,7 +96,9 @@ Repeated visits are worth setting up once and for all. On the first call, give t
 
 Many households have moved to the commune recently and do not yet have a regular doctor there, and in summer some of the housing is let by the season. In both cases, keep the prescription and any available reports to hand: they are what says what must be done, and how often.
 
-Visits can be arranged at a regular time, which matters for a treatment whose timing is set by the prescription. The price takes account of the procedures to be carried out and the number of visits planned; you are told it before the first one begins.`,
+Visits can be arranged at a regular time, which matters for a treatment whose timing is set by the prescription.
+
+An injection or a wound dressing at home in Dar Bouazza starts at ${nurseVisit.amountMad} MAD. Beyond that, the price takes account of the procedures to be carried out and the number of visits planned; you are told it before the first one begins.`,
     },
     "ambulance/casablanca": {
       intro: `An ambulance in Casablanca from ${ambulanceFleet.fromPrice.amountMad} MAD, 24/7, for urgent calls or booked trips, to a hospital, a clinic or home. The waiting time and the exact fee are given on the phone, before departure.`,

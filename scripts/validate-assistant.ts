@@ -1,13 +1,21 @@
-import { hasRedFlag, isNumberQuestion, languageOf } from "../worker/chat.js";
+import { ambulanceFleet } from "../content/ambulance";
+import { nurseVisit } from "../content/nurse-visit";
+import { pricing } from "../content/pricing";
+import { stayInNurse } from "../content/stay-in-nurse";
+import { FACTS, hasRedFlag, isNumberQuestion, languageOf } from "../worker/chat.js";
 
 /**
- * The assistant's fixed replies, checked before every build.
+ * The assistant's fixed replies and its prices, checked before every build.
  *
  * Two kinds of message never reach the model (worker/chat.js): a serious
  * sign, and someone asking for the number of an ambulance, the fire brigade
  * or the police. A change to the word lists that stops one of them being
  * recognised would show nowhere until a visitor in trouble met it, so the
  * messages below fail the build instead. Add the real ones that went wrong.
+ *
+ * The prices are typed a second time in the Worker, which cannot read the
+ * content files. An amount changed on the pages and forgotten there would have
+ * the assistant quote the old one, so a difference fails the build too.
  */
 const SERIOUS = [
   "mon père ne respire plus",
@@ -41,6 +49,8 @@ const ORDINARY = [
   "Vous venez en urgence la nuit ?",
   "mon fils a de la fièvre et il vomit",
   "Garde-malade la nuit à Rabat, quel prix ?",
+  "C'est combien une piqûre à domicile ?",
+  "بغيت شي ممرض يدير ليا إبرة فالدار، بشحال؟",
   "كم ثمن سيارة الإسعاف داخل الدار البيضاء؟",
   "How much is a doctor at night?",
 ];
@@ -52,7 +62,21 @@ const LANGUAGE: [text: string, page: string, expected: string][] = [
   ["bonjour", "fr", "fr"],
 ];
 
+const tier = (slug: string) => pricing.tiers.find((t) => t.slug === slug)?.amountMad;
+const PRICES: [name: keyof typeof FACTS, onThePages: string | undefined][] = [
+  ["dayPrice", tier("jour-weekend")],
+  ["nightPrice", tier("nuit-ferie")],
+  ["ambulancePrice", ambulanceFleet.fromPrice.amountMad],
+  ["nurseVisit", nurseVisit.amountMad],
+  ["stayInDay", stayInNurse.day.amountMad],
+  ["stayInNight", stayInNurse.night.amountMad],
+];
+
 const errors: string[] = [];
+for (const [name, amount] of PRICES) {
+  const expected = `${amount} ${pricing.currency}`;
+  if (FACTS[name] !== expected) errors.push(`worker/chat.js says ${name} is "${FACTS[name]}", the pages say "${expected}"`);
+}
 for (const m of SERIOUS) if (!hasRedFlag(m)) errors.push(`serious sign not recognised: "${m}"`);
 for (const m of ASKS_FOR_A_NUMBER) {
   if (hasRedFlag(m)) errors.push(`taken for a serious sign: "${m}"`);
@@ -72,5 +96,5 @@ if (errors.length > 0) {
   process.exit(1);
 }
 console.log(
-  `assistant: OK — ${SERIOUS.length + ASKS_FOR_A_NUMBER.length + ORDINARY.length} messages sorted as expected, ${LANGUAGE.length} languages.`
+  `assistant: OK — ${SERIOUS.length + ASKS_FOR_A_NUMBER.length + ORDINARY.length} messages sorted as expected, ${LANGUAGE.length} languages, ${PRICES.length} prices match the pages.`
 );

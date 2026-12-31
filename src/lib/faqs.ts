@@ -5,6 +5,7 @@ import { api } from "@/lib/locale-content";
 import type { Locale } from "@/lib/i18n";
 import { dict } from "@/lib/dictionaries";
 import { ambulanceFleet, arList, enList, frList } from "@content/ambulance";
+import { nurseVisit } from "@content/nurse-visit";
 import { stayInNurse } from "@content/stay-in-nurse";
 import { phoneInArabic } from "@/lib/phone";
 
@@ -143,16 +144,24 @@ const FR: FaqText = {
    * starting price the operator set on 2026-12-31 (content/ambulance.ts).
    *
    * Garde-malade gets it with its two starting prices
-   * (content/stay-in-nurse.ts). Nursing gets it with no amount: the operator
-   * has not published one, so the answer says what it depends on and when it
-   * is given.
+   * (content/stay-in-nurse.ts), and nursing with the one for an injection or a
+   * dressing (content/nurse-visit.ts).
+   *
+   * "Can I ask for a woman?": families ask it, for an injection as for a
+   * night, and people type "infirmière" as often as "infirmier". We do not
+   * know who is on duty, so the answer promises nothing.
    */
   serviceExtra: {
     "soins-infirmiers-a-domicile": [
       {
-        question: "Combien coûte un infirmier à domicile ?",
+        question: "Quel est le prix d'une piqûre ou d'un pansement à domicile ?",
         answer:
-          "Cela dépend des soins prescrits et du nombre de passages : une injection unique et un pansement à refaire plusieurs jours de suite n'ont pas le même tarif. Dites au téléphone ce que porte l'ordonnance : le montant vous est annoncé avant le premier passage, et rien ne commence sans votre accord.",
+          `Une injection (piqûre) ou un pansement à domicile commence à ${nurseVisit.amountMad} MAD. Pour une perfusion, plusieurs passages ou un autre soin, le montant dépend de l'ordonnance : lisez-la-nous au téléphone. Vous connaissez le prix avant le premier passage, et rien ne commence sans votre accord.`,
+      },
+      {
+        question: "Peut-on demander une infirmière plutôt qu'un infirmier ?",
+        answer:
+          "Dites-le dès l'appel : nous vous disons au téléphone si une infirmière est disponible à l'heure que vous souhaitez.",
       },
       {
         question: "L'infirmier peut-il venir tous les jours ?",
@@ -298,9 +307,14 @@ const EN: FaqText = {
   serviceExtra: {
     "soins-infirmiers-a-domicile": [
       {
-        question: "How much does a home nurse cost?",
+        question: "How much does an injection or a wound dressing at home cost?",
         answer:
-          "It depends on the care prescribed and the number of visits: a single injection and a dressing to change several days in a row do not cost the same. Read us the prescription on the phone: the amount is given before the first visit, and nothing starts without your agreement.",
+          `An injection or a wound dressing at home starts at ${nurseVisit.amountMad} MAD. For an infusion, several visits or other care, the amount depends on the prescription: read it to us on the phone. You know the price before the first visit, and nothing starts without your agreement.`,
+      },
+      {
+        question: "Can I ask for a female nurse?",
+        answer:
+          "Say so when you call: we tell you on the phone whether a woman nurse is available at the time you want.",
       },
       {
         question: "Can the nurse come every day?",
@@ -446,9 +460,14 @@ const AR: FaqText = {
   serviceExtra: {
     "soins-infirmiers-a-domicile": [
       {
-        question: "كم تكلف زيارة ممرض في المنزل؟",
+        question: "كم تكلف حقنة أو تغيير ضماد في المنزل؟",
         answer:
-          "يتوقف ذلك على العلاجات الموصوفة وعدد الزيارات: فحقنة واحدة وضماد يُجدَّد عدة أيام متتالية ليس لهما السعر نفسه. اقرأ لنا الوصفة عبر الهاتف: يُعلن لك المبلغ قبل الزيارة الأولى، ولا يبدأ شيء دون موافقتك.",
+          `يبدأ سعر حقنة (إبرة) أو تغيير ضماد في المنزل من ${nurseVisit.amountMad} درهم. أما المحلول الوريدي أو الزيارات المتعددة أو علاج آخر، فيتوقف مبلغها على الوصفة: اقرأها لنا عبر الهاتف. وتعرف السعر قبل الزيارة الأولى، ولا يبدأ شيء دون موافقتك.`,
+      },
+      {
+        question: "هل يمكنني طلب ممرضة بدل ممرض؟",
+        answer:
+          "أخبرنا بذلك منذ الاتصال: نخبرك عبر الهاتف إن كانت ممرضة متوفرة في الوقت الذي يناسبك.",
       },
       {
         question: "هل يمكن للممرض أن يأتي كل يوم؟",

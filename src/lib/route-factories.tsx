@@ -20,6 +20,7 @@ import { ServicePage } from "@/components/templates/ServicePage";
 import { ServiceCityPage } from "@/components/templates/ServiceCityPage";
 import { pageMetadata } from "@/lib/seo";
 import { ambulanceFleet } from "@content/ambulance";
+import { nurseVisit } from "@content/nurse-visit";
 
 /**
  * Shared logic behind the `{specialty}-a-domicile/`, `{situation}/` and
@@ -306,6 +307,13 @@ export function serviceCityStaticParams(serviceSlug: ServiceSlug): { city: CityS
   return content.serviceCities.filter((sc) => sc.serviceSlug === serviceSlug).map((sc) => ({ city: sc.citySlug }));
 }
 
+/** The ambulance's is for trips inside one city. The nurse's is the same in every town. */
+function publishedStartingPrice(service: ServiceSlug, city: CitySlug): string | undefined {
+  if (service === "soins-infirmiers-a-domicile") return nurseVisit.amountMad;
+  if (service === "ambulance" && city === ambulanceFleet.fromPrice.citySlug) return ambulanceFleet.fromPrice.amountMad;
+  return undefined;
+}
+
 export function serviceCityMetadata(serviceSlug: ServiceSlug, citySlug: string, locale: Locale = "fr"): Metadata {
   const a = api(locale);
   const service = a.getServiceBySlug(serviceSlug);
@@ -314,11 +322,8 @@ export function serviceCityMetadata(serviceSlug: ServiceSlug, citySlug: string, 
   if (!service || !city || !sc) return {};
   const t = dict(locale);
   const snippet = t.meta.serviceCityDescription[service.slug];
-  // The only published ambulance price is for trips inside one city.
-  const fromPrice =
-    service.slug === "ambulance" && city.slug === ambulanceFleet.fromPrice.citySlug
-      ? `${ambulanceFleet.fromPrice.amountMad} ${t.currency}`
-      : undefined;
+  const amountMad = publishedStartingPrice(service.slug, city.slug);
+  const fromPrice = amountMad ? `${amountMad} ${t.currency}` : undefined;
   return pageMetadata({
     title: t.meta.serviceCityTitle[service.slug]?.(city.name, fromPrice) ?? t.meta.serviceCity(service.name, city.name),
     description: snippet ? snippet(city.name, fromPrice) : sc.intro,

@@ -13,7 +13,7 @@ import { FaqBlock } from "@/components/FaqBlock";
 import { CallBanner } from "@/components/CallBanner";
 import { PageHero, type HeroFact } from "@/components/PageHero";
 import { ambulanceHeroFacts } from "@/components/AmbulanceFleet";
-import { stayInNurseHeroFacts } from "@/lib/stay-in-nurse-facts";
+import { nurseVisitHeroFacts, stayInNurseHeroFacts } from "@/lib/nurse-facts";
 import { Breadcrumbs, CardLink, Section } from "@/components/ui";
 import { buildBreadcrumbList } from "@/lib/schema-org/breadcrumbs";
 import { buildArticle } from "@/lib/schema-org/article";
@@ -91,6 +91,7 @@ export function blogPostMetadata(post: BlogPost): Metadata {
 function guideFacts(post: BlogPost): HeroFact[] {
   const { business, pricing } = content;
   const service = post.links[0]?.href;
+  if (service === paths.service("soins-infirmiers-a-domicile")) return nurseVisitHeroFacts("fr");
   if (service === paths.service("garde-malade-a-domicile")) return stayInNurseHeroFacts("fr");
   if (service === paths.service("ambulance")) return ambulanceHeroFacts("fr", true);
   if (service === paths.service("evacuation-sanitaire")) return ambulanceHeroFacts("fr", false);

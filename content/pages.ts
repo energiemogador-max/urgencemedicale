@@ -1,4 +1,7 @@
 import type { AboutPage } from "./schema";
+import { ambulanceFleet } from "./ambulance";
+import { nurseVisit } from "./nurse-visit";
+import { stayInNurse } from "./stay-in-nurse";
 
 /**
  * Rendered on the homepage and on /a-propos.
@@ -41,7 +44,7 @@ Sur place, l'examen est complet. Selon ce que le médecin constate, il remet un 
 
 Publier ses prix reste rare dans ce secteur au Maroc, où l'usage est de renvoyer à un appel. Nous faisons l'inverse, pour une raison simple : quelqu'un qui cherche un médecin à deux heures du matin ne devrait pas avoir à négocier, ni à découvrir le montant une fois le médecin sur le palier.
 
-Les soins infirmiers, l'oxygénothérapie, l'hospitalisation à domicile et les transports sanitaires ne suivent pas cette grille : ils dépendent des actes, du matériel ou de la distance, et sont chiffrés au téléphone avant toute intervention.
+Trois autres services ont un prix de départ publié : un infirmier qui passe pour une injection ou un pansement, à partir de ${nurseVisit.amountMad} dirhams ; à Casablanca, une ambulance à partir de ${ambulanceFleet.fromPrice.amountMad} dirhams et un infirmier garde-malade à partir de ${stayInNurse.day.amountMad} dirhams la journée. L'oxygénothérapie, l'hospitalisation à domicile et les longs trajets dépendent du matériel, des soins ou de la distance : ils sont chiffrés au téléphone, avant toute intervention.
 
 **Au-delà de la consultation**
 

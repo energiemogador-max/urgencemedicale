@@ -1,6 +1,7 @@
 import { GEO_MULTIPLIED_SERVICE_SLUGS } from "./schema";
 import type { Service } from "./schema";
 import { ambulanceFleet, frList } from "./ambulance";
+import { nurseVisit } from "./nurse-visit";
 import { stayInNurse } from "./stay-in-nurse";
 
 /**
@@ -72,13 +73,20 @@ Une fois ces éléments connus, le tarif vous est annoncé avant le départ, pou
      * H1 said "Soins infirmiers à domicile", which nobody searched for.
      */
     name: "Infirmier à domicile",
-    shortDescription: "Soins infirmiers chez vous, sur ordonnance : injections, pansements, perfusions et suivi.",
+    shortDescription: `Un infirmier chez vous, sur ordonnance : injection ou pansement dès ${nurseVisit.amountMad} MAD, perfusion, suivi.`,
     geoMultiplied: true,
-    intro:
-      "Un infirmier peut se déplacer à votre domicile pour réaliser les soins prescrits par votre médecin, sans vous rendre en cabinet ou en clinique. C'est particulièrement utile pour des soins répétés sur plusieurs jours, ou pour une personne dont les déplacements sont difficiles.",
+    intro: `Un infirmier vient chez vous faire les soins prescrits par votre médecin, sans trajet vers un cabinet ou une clinique. Une injection (piqûre) ou un pansement à domicile commence à ${nurseVisit.amountMad} MAD. C'est utile pour des soins répétés sur plusieurs jours, ou pour une personne qui se déplace difficilement.`,
     body: `**Quels soins un infirmier fait-il à domicile ?**
 
-Les soins infirmiers à domicile couvrent les actes courants qu'un infirmier réalise sur prescription médicale : injections, pose et surveillance de perfusion, pansements et réfection de pansements, prise de constantes, aide à l'observance d'un traitement. L'infirmier intervient sur la base de l'ordonnance établie par le médecin — il ne prescrit pas lui-même et ne modifie pas un traitement en cours.
+Les soins infirmiers à domicile couvrent les actes courants qu'un infirmier ou une infirmière réalise sur prescription médicale : injections (les piqûres), pose et surveillance de perfusion, pansements et réfection de pansements, prise de constantes, aide à l'observance d'un traitement. L'infirmier intervient sur la base de l'ordonnance établie par le médecin — il ne prescrit pas lui-même et ne modifie pas un traitement en cours.
+
+**Combien coûte un infirmier à domicile ?**
+
+- Une injection (piqûre) : à partir de ${nurseVisit.amountMad} MAD.
+- Un pansement : à partir de ${nurseVisit.amountMad} MAD.
+- Une perfusion, plusieurs passages ou un autre soin : le montant se calcule avec vous au téléphone.
+
+Lisez-nous l'ordonnance quand vous appelez : c'est elle qui fixe les soins et le nombre de passages, donc le prix. Vous connaissez le montant avant le premier passage, et rien ne commence sans votre accord. Notre guide sur le [prix d'un infirmier à domicile](/conseils/prix-infirmier-a-domicile-maroc) compare les prix affichés au Maroc et dit ce qui s'y ajoute parfois.
 
 **Pour qui ?**
 
@@ -98,9 +106,7 @@ Lorsque plusieurs passages sont prévus, l'horaire est convenu dès le premier a
 
 Les soins à domicile ne remplacent pas la consultation médicale qui les a prescrits, ni le suivi par le médecin traitant. Si l'état de la personne évolue pendant la période de soins, c'est au médecin d'être sollicité pour réévaluer la situation — l'infirmier peut le signaler, mais la décision médicale lui revient.
 
-**Le tarif**
-
-Le tarif dépend des actes prescrits et du nombre de passages ; il vous est communiqué au téléphone avant toute intervention, comme pour les consultations à domicile. En cas d'urgence vitale, ce service n'est pas la bonne réponse : il faut contacter directement les secours.`,
+En cas d'urgence vitale, ce service n'est pas la bonne réponse : appelez directement le 141 (SAMU) ou le 15 (Protection civile).`,
   },
   /*
    * Garde-malade: a nurse who stays at the patient's home. Hours, cities and
@@ -178,7 +184,7 @@ Prenez aussi le temps de parler de la personne : ses habitudes, ce qui l'inquiè
 
 **Garde-malade, infirmier de passage ou hospitalisation à domicile ?**
 
-- Un soin à faire, et c'est tout : un [infirmier qui passe](/soins-infirmiers-a-domicile/casablanca).
+- Un soin à faire, et c'est tout : un [infirmier qui passe](/soins-infirmiers-a-domicile/casablanca), à partir de ${nurseVisit.amountMad} MAD pour une injection ou un pansement.
 - Une personne qu'on ne peut pas laisser seule : un garde-malade, qui reste.
 - Des soins lourds sur plusieurs jours ou semaines, décidés et suivis par un médecin : une [hospitalisation à domicile](/hospitalisation-a-domicile).
 

@@ -1,5 +1,6 @@
 import type { ServiceSlug, SituationSlug } from "@content/schema";
 import { ambulanceFleet } from "@content/ambulance";
+import { nurseVisit } from "@content/nurse-visit";
 import { stayInNurse } from "@content/stay-in-nurse";
 import type { Locale } from "@/lib/i18n";
 
@@ -160,6 +161,8 @@ export interface Dict {
     feeBeforeIntervention: string;
     fromPrice: (amount: string, currency: string) => string;
     citiesCount: (n: number) => string;
+    /** The two acts that share the nurse's starting price (content/nurse-visit.ts). */
+    injectionOrDressing: string;
     /** Garde-malade: who is there, and its two starting prices (content/stay-in-nurse.ts), for Casablanca only. */
     presence: string;
     nurseStays: string;
@@ -231,7 +234,7 @@ export interface Dict {
     situationCityDescription: Partial<
       Record<SituationSlug, (city: string, range: string, dayPrice: string, nightPrice: string) => string>
     >;
-    /** `fromPrice` is set only where a starting price is published (content/ambulance.ts). */
+    /** `fromPrice` is set only where a starting price is published (content/ambulance.ts, content/nurse-visit.ts). */
     serviceCityDescription: Partial<Record<ServiceSlug, (city: string, fromPrice?: string) => string>>;
     /**
      * Ambulance pages, worded the way people look for one: urgently. The
@@ -388,6 +391,7 @@ const fr: Dict = {
     feeBeforeIntervention: "Annoncé avant l'intervention",
     fromPrice: (a, c) => `dès ${a} ${c}`,
     citiesCount: (n) => `${n} villes`,
+    injectionOrDressing: "Injection ou pansement",
     presence: "Présence",
     nurseStays: "Un infirmier reste chez vous",
     dayInCasablanca: (h) => `Casablanca, jour (${h} h)`,
@@ -472,12 +476,12 @@ const fr: Dict = {
         p
           ? `Ambulance privée à ${c} dès ${p}, 24h/24, même en urgence : ${ambulanceFleet.vehicles} véhicules, infirmier à bord, médecin sur demande. Tarif confirmé au téléphone.`
           : `Ambulance privée à ${c} 24h/24, même en urgence : ${ambulanceFleet.vehicles} véhicules, patient assis ou allongé, vers l'hôpital ou la clinique. Délai et tarif au téléphone.`,
-      "soins-infirmiers-a-domicile": (c) =>
-        `Infirmier à domicile à ${c} : un infirmier vient chez vous pour les injections, perfusions et pansements prescrits. Tarif annoncé à l'avance.`,
+      "soins-infirmiers-a-domicile": (c, p) =>
+        `Infirmier à domicile à ${c}, 7j/7, sur ordonnance : injection (piqûre) ou pansement${p ? ` dès ${p}` : ""}, perfusion. Prix exact donné au téléphone.`,
     },
     serviceTitle: {
       ambulance: "Ambulance privée en urgence 24h/24",
-      "soins-infirmiers-a-domicile": "Infirmier à domicile : injection, pansement",
+      "soins-infirmiers-a-domicile": `Infirmier à domicile : injection, pansement dès ${nurseVisit.amountMad} MAD`,
       // Not the price: other sites show a lower one, for a helper. What sets ours apart is the nurse, day and night.
       "garde-malade-a-domicile": "Garde-malade à domicile Casablanca : infirmier jour et nuit",
     },
@@ -493,12 +497,14 @@ const fr: Dict = {
         "Transport médicalisé 24h/24 : infirmier à bord, médecin sur demande, oxygène, défibrillateur et moniteur cardiaque. Tarif annoncé avant le départ.",
       "evacuation-sanitaire":
         "Évacuation sanitaire par la route vers Rabat, Marrakech ou Agadir : ambulance médicalisée, infirmier à bord, médecin sur demande. Tarif annoncé à l'avance.",
+      "soins-infirmiers-a-domicile":
+        `Un infirmier vient chez vous à Casablanca, Rabat, Mohammedia, Bouskoura ou Dar Bouazza : injection ou pansement dès ${nurseVisit.amountMad} MAD, perfusion.`,
       "garde-malade-a-domicile":
         `Un infirmier reste auprès de votre proche à Casablanca, le jour, la nuit ou 24h/24. Dès ${stayInNurse.day.amountMad} MAD les ${stayInNurse.day.hours} h de jour, ${stayInNurse.night.amountMad} MAD les ${stayInNurse.night.hours} h de nuit.`,
     },
     serviceCityTitle: {
       ambulance: (c, p) => (p ? `Ambulance ${c} dès ${p}, 24h/24 et en urgence` : `Ambulance ${c} 24h/24, privée et en urgence`),
-      "soins-infirmiers-a-domicile": (c) => `Infirmier à domicile ${c} 7j/7`,
+      "soins-infirmiers-a-domicile": (c, p) => `Infirmier à domicile ${c}${p ? ` dès ${p}` : " 7j/7"}`,
     },
     serviceCityHero: { ambulance: "Ambulance privée 24h/24 et en urgence à" },
     /*
@@ -646,6 +652,7 @@ const en: Dict = {
     feeBeforeIntervention: "Quoted before the service",
     fromPrice: (a, c) => `from ${a} ${c}`,
     citiesCount: (n) => `${n} cities`,
+    injectionOrDressing: "Injection or wound dressing",
     presence: "Presence",
     nurseStays: "A nurse stays at your home",
     dayInCasablanca: (h) => `Casablanca, by day (${h} h)`,
@@ -710,11 +717,12 @@ const en: Dict = {
         p
           ? `Private ambulance in ${c} from ${p}, 24/7, urgent calls included: ${ambulanceFleet.vehicles} vehicles, nurse on board, doctor on request. Fee confirmed by phone.`
           : `Private ambulance in ${c} 24/7, urgent calls included: ${ambulanceFleet.vehicles} vehicles, patient sitting or lying down, to hospital or home. Fee given by phone.`,
-      "soins-infirmiers-a-domicile": (c) =>
-        `Home nurse in ${c}: a nurse comes to your home for prescribed injections, infusions and dressings. Fee quoted in advance.`,
+      "soins-infirmiers-a-domicile": (c, p) =>
+        `Home nurse in ${c}, 7 days a week, on prescription: injection or wound dressing${p ? ` from ${p}` : ""}, infusions. Exact fee given by phone.`,
     },
     serviceTitle: {
       ambulance: "Private ambulance, 24/7 and at short notice",
+      "soins-infirmiers-a-domicile": `Home nurse: injection or wound dressing from ${nurseVisit.amountMad} MAD`,
       "garde-malade-a-domicile": "Stay-in home nurse in Casablanca, day, night or 24/7",
     },
     serviceHero: {
@@ -724,11 +732,14 @@ const en: Dict = {
     serviceDescription: {
       ambulance:
         "Private ambulance 24/7, urgent calls included: patient sitting or lying down, to hospital or between clinics. Waiting time and fee given by phone.",
+      "soins-infirmiers-a-domicile":
+        `A nurse comes to your home in Casablanca, Rabat, Mohammedia, Bouskoura or Dar Bouazza: injection or wound dressing from ${nurseVisit.amountMad} MAD, infusions.`,
       "garde-malade-a-domicile":
         `A nurse stays with your relative in Casablanca, by day, by night or 24/7. From ${stayInNurse.day.amountMad} MAD for ${stayInNurse.day.hours} hours by day, ${stayInNurse.night.amountMad} MAD for ${stayInNurse.night.hours} hours by night.`,
     },
     serviceCityTitle: {
       ambulance: (c, p) => (p ? `Ambulance in ${c} from ${p}, 24/7, urgent calls` : `Ambulance in ${c}, 24/7 and at short notice`),
+      "soins-infirmiers-a-domicile": (c, p) => `Home nurse in ${c}${p ? ` from ${p}` : ", 7 days a week"}`,
     },
     serviceCityHero: { ambulance: "24/7 ambulance, urgent calls included, in" },
     situationDescription: {
@@ -861,6 +872,7 @@ const ar: Dict = {
     feeBeforeIntervention: "يُعلن قبل التدخل",
     fromPrice: (a, c) => `ابتداءً من ${a} ${c}`,
     citiesCount: (n) => `${n} مدن`,
+    injectionOrDressing: "حقنة أو تغيير ضماد",
     presence: "الحضور",
     nurseStays: "ممرض يبقى في منزلك",
     dayInCasablanca: (h) => `الدار البيضاء، نهارًا (${h} ساعات)`,
@@ -925,12 +937,12 @@ const ar: Dict = {
         p
           ? `سيارة إسعاف خاصة في ${c} ابتداءً من ${p}، على مدار الساعة وحتى في الحالات المستعجلة: ${ambulanceFleet.vehicles} سيارات، ممرض على متنها، وطبيب عند الطلب. يُؤكد السعر عبر الهاتف.`
           : `سيارة إسعاف خاصة في ${c} على مدار الساعة، حتى في الحالات المستعجلة: ${ambulanceFleet.vehicles} سيارات، مريض جالس أو ممدد، نحو المستشفى أو المنزل. تُعلن لك المدة والسعر عبر الهاتف.`,
-      "soins-infirmiers-a-domicile": (c) =>
-        `ممرض في المنزل في ${c}: يأتي ممرض إلى منزلك للحقن والمحاليل الوريدية والضمادات الموصوفة. ونعلن السعر مسبقًا.`,
+      "soins-infirmiers-a-domicile": (c, p) =>
+        `ممرض في المنزل في ${c}، طوال أيام الأسبوع، بناءً على وصفة: حقنة (إبرة) أو تغيير ضماد${p ? ` ابتداءً من ${p}` : ""}، ومحاليل وريدية. السعر الدقيق عبر الهاتف.`,
     },
     serviceTitle: {
       ambulance: "إسعاف خاص على مدار الساعة، حتى في الحالات المستعجلة",
-      "soins-infirmiers-a-domicile": "ممرض في المنزل: حقن، ضمادات، محاليل",
+      "soins-infirmiers-a-domicile": `ممرض في المنزل: حقنة أو تغيير ضماد ابتداءً من ${nurseVisit.amountMad} درهم`,
       "garde-malade-a-domicile": "مرافقة المريض في المنزل بالدار البيضاء: ممرض ليلًا ونهارًا",
     },
     serviceHero: {
@@ -940,11 +952,14 @@ const ar: Dict = {
     serviceDescription: {
       ambulance:
         "إسعاف خاص على مدار الساعة، حتى في الحالات المستعجلة وفي الليل: مريض جالس أو ممدد، نحو المستشفى أو بين مصحتين. تُعلن لك المدة والسعر عبر الهاتف.",
+      "soins-infirmiers-a-domicile":
+        `يأتي ممرض إلى منزلك في الدار البيضاء أو الرباط أو المحمدية أو بوسكورة أو دار بوعزة: حقنة أو تغيير ضماد ابتداءً من ${nurseVisit.amountMad} درهم، ومحاليل وريدية.`,
       "garde-malade-a-domicile":
         `ممرض يبقى بجانب قريبك في الدار البيضاء، نهارًا أو ليلًا أو على مدار الساعة. ابتداءً من ${stayInNurse.day.amountMad} درهم لـ${stayInNurse.day.hours} ساعات نهارًا و${stayInNurse.night.amountMad} درهم لـ${stayInNurse.night.hours} ساعة ليلًا.`,
     },
     serviceCityTitle: {
       ambulance: (c, p) => (p ? `إسعاف في ${c} ابتداءً من ${p}، على مدار الساعة` : `إسعاف مستعجل في ${c} على مدار الساعة`),
+      "soins-infirmiers-a-domicile": (c, p) => `ممرض في المنزل في ${c}${p ? ` ابتداءً من ${p}` : ""}`,
     },
     serviceCityHero: { ambulance: "إسعاف على مدار الساعة وفي الحالات المستعجلة في" },
     situationDescription: {
