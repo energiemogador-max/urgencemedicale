@@ -82,8 +82,20 @@ try{
     p.style.whiteSpace = 'pre-wrap';
     // never innerHTML: a reply is untrusted text, not markup. The no-break space
     // keeps the groups of a phone number in order in Arabic (src/lib/phone.ts).
+    p.dir = 'auto'; // the assistant answers in the language of the message, not of the page
     p.textContent = text.replace(/(\\d) (?=\\d)/g, '$1\\u00a0');
     b.appendChild(p);
+    // 141 and 15 as buttons under the fixed replies of worker/chat.js.
+    // "secours": public numbers, which the visit tracker ignores.
+    (opts.tel || []).forEach(function (n, i) {
+      if (!/^\\d{2,3}$/.test(n)) return;
+      var a = document.createElement('a');
+      a.href = 'tel:' + n;
+      a.setAttribute('data-tap', 'secours');
+      a.className = 'mt-2 inline-block rounded-lg border-2 border-primary bg-surface px-5 py-1.5 text-lg font-black text-primary no-underline' + (i ? ' ms-2' : '');
+      a.textContent = n;
+      b.appendChild(a);
+    });
     wrap.appendChild(b);
     log.appendChild(wrap);
     log.scrollTop = log.scrollHeight;
@@ -216,7 +228,7 @@ try{
           return;
         }
         if (r.data.urgent) report('urgent');
-        bubble('assistant', r.data.reply, { urgent: !!r.data.urgent });
+        bubble('assistant', r.data.reply, { urgent: !!r.data.urgent, tel: r.data.tel });
         messages.push({ role: 'assistant', content: r.data.reply });
       })
       .catch(function () {

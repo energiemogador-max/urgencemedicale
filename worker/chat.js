@@ -26,6 +26,8 @@
  * réponse fixe avec les numéros de secours, sans aucun appel au modèle :
  * déterministe, immédiat, gratuit, et impossible à halluciner. C'est le seul
  * endroit du site où une latence de deux secondes serait inacceptable.
+ *
+ * Même chose pour qui demande un numéro de secours (isNumberQuestion).
  */
 
 import { CHAT_PATH } from "./chat-path.js";
@@ -105,8 +107,12 @@ const FACTS = {
   stayInDay: "500 MAD",
   stayInNight: "700 MAD",
   delay: "10-15 min",
+  // src/lib/emergency.ts
   samu: "141",
   civil: "15",
+  police: "19",
+  police112: "112",
+  gendarmerie: "177",
 };
 
 /**
@@ -156,6 +162,9 @@ const RED_FLAGS = [
   "جرعة زائدة", "ماء جافيل", "انتحار", "أقتل نفسي", "غرق", "حروق خطيرة",
 ];
 
+/** Affichés en boutons sous les réponses fixes : un appui suffit pour appeler. */
+const RESCUE_TEL = [FACTS.samu, FACTS.civil];
+
 /** Réponse fixe aux signes graves, dans les trois langues. */
 const EMERGENCY_REPLY = {
   fr:
@@ -171,6 +180,46 @@ const EMERGENCY_REPLY = {
     `اتصل فوراً بالرقم ${FACTS.samu} (المساعدة الطبية المستعجلة) أو ${FACTS.civil} (الوقاية المدنية). ` +
     `وإذا كان الشخص واعياً، ابق إلى جانبه واترك خطك حراً لمصالح الإسعاف.`,
 };
+
+/**
+ * "C'est quoi le numéro de l'ambulance ?" : réponse fixe, elle aussi.
+ *
+ * Testé en direct le 2026-12-31 : le modèle, qui a pour consigne de ne pas
+ * citer le 141 par précaution, donnait seulement notre numéro, disait ne pas
+ * connaître celui des secours, ou se perdait jusqu'à la phrase de repli. Or
+ * cette question amène beaucoup de monde sur le site, et qui la pose peut être
+ * pressé. Les secours publics d'abord, notre ambulance ensuite.
+ */
+const NUMBER_REPLY = {
+  fr:
+    `Si la vie de quelqu'un est en danger, appelez tout de suite le ${FACTS.samu} (SAMU) ou le ${FACTS.civil} (Protection civile). ` +
+    `Police : ${FACTS.police} ou ${FACTS.police112}. Gendarmerie, hors des villes : ${FACTS.gendarmerie}. ` +
+    `Pour une ambulance privée ou un médecin à domicile, sans danger immédiat, appelez-nous au ${FACTS.phoneDisplay}, 24h/24 : ` +
+    `un transport en ambulance commence à ${FACTS.ambulancePrice} dans Casablanca.`,
+  en:
+    `If someone's life is in danger, call ${FACTS.samu} (SAMU) or ${FACTS.civil} (Civil Protection) right away. ` +
+    `Police: ${FACTS.police} or ${FACTS.police112}. Gendarmerie, outside towns: ${FACTS.gendarmerie}. ` +
+    `For a private ambulance or a doctor at home, with no immediate danger, call us on ${FACTS.phoneDisplay}, 24/7: ` +
+    `an ambulance trip starts at ${FACTS.ambulancePrice} within Casablanca.`,
+  ar:
+    `إذا كانت حياة شخص في خطر، اتصل فورًا بالرقم ${FACTS.samu} (الإسعاف الطبي SAMU) أو ${FACTS.civil} (الوقاية المدنية). ` +
+    `الشرطة: ${FACTS.police} أو ${FACTS.police112}. الدرك، خارج المدن: ${FACTS.gendarmerie}. ` +
+    `ولسيارة إسعاف خاصة أو طبيب في المنزل، دون خطر مباشر، اتصل بنا على ${FACTS.phoneDisplay}، على مدار الساعة: ` +
+    `يبدأ النقل بسيارة الإسعاف من ${FACTS.ambulancePrice.replace("MAD", "درهم")} داخل الدار البيضاء.`,
+};
+
+/** Demander un numéro, ou comment joindre quelqu'un. */
+const ASKS_A_NUMBER = [
+  "numéro", "quel num", "le num", "number", "comment appeler", "comment joindre", "qui appeler", "appeler une ambulance", "appeler l'ambulance",
+  "how to call", "how do i call", "who to call", "who do i call", "who should i call", "call an ambulance",
+  "رقم", "أرقام", "ارقام", "نمرة", "كيف أتصل", "كيف اتصل", "بمن أتصل", "بمن اتصل", "أتصل بالإسعاف", "اتصل بالاسعاف",
+];
+/** Les secours. "urgence" seul compte aussi, sauf dans notre nom (voir isNumberQuestion). */
+const RESCUE_WORDS = [
+  "ambulance", "samu", "pompier", "protection civile", "police", "gendarm", "secours", "urgence",
+  "emergency", "fire brigade", "firefighter", "fire department", "civil protection",
+  "إسعاف", "اسعاف", "الوقاية المدنية", "مطافئ", "مطافي", "إطفاء", "اطفاء", "شرطة", "بوليس", "درك", "طوارئ", "مستعجلات",
+];
 
 /** Repli si le modèle rend un contenu vide malgré un statut 200 — jamais un silence. */
 const FALLBACK_REPLY = {
@@ -269,6 +318,27 @@ export function hasRedFlag(text) {
   return hasNearbyDistress(flat.split(" "));
 }
 
+/** Demande-t-on le numéro d'une ambulance, des pompiers, de la police… ? */
+export function isNumberQuestion(text) {
+  const flat = flatten(text)
+    .replace(/urgence medicale/g, " ") // notre nom : "le numéro d'Urgence Médicale" n'est pas cette question
+    .replace(/police d assurance/g, " ");
+  const has = (words) => words.some((w) => flat.includes(flatten(w)));
+  return has(ASKS_A_NUMBER) && has(RESCUE_WORDS);
+}
+
+/**
+ * La langue du message, plutôt que celle de la page : qui écrivait en arabe
+ * sur la page française recevait une réponse en français. Sur la page arabe,
+ * il faut trois mots en lettres latines pour passer au français : "SAMU" seul
+ * ne suffit pas.
+ */
+export function languageOf(text, locale) {
+  if (/[\u0600-\u06ff]/.test(text)) return "ar";
+  if (locale === "ar" && (text.match(/[a-zà-ÿ]{2,}/gi) ?? []).length >= 3) return "fr";
+  return locale;
+}
+
 function systemPrompt(locale) {
   const lang =
     locale === "ar" ? "arabe (arabe standard moderne)" : locale === "en" ? "anglais" : "français";
@@ -303,6 +373,7 @@ function systemPrompt(locale) {
     `- Infirmier à domicile, sur ordonnance : injections, perfusions, pansements. Tarif annoncé au téléphone avant le premier passage.`,
     `- Garde-malade à domicile : un infirmier reste auprès du malade, chez lui, à Casablanca, Rabat, Mohammedia, Bouskoura ou Dar Bouazza. Le jour (8 heures), la nuit (12 heures) ou 24h/24 avec plusieurs infirmiers qui se relaient. À Casablanca, à partir de ${FACTS.stayInDay} la journée et de ${FACTS.stayInNight} la nuit ; pour 24h/24, plusieurs semaines ou une autre ville, le tarif est donné au téléphone. La disponibilité se confirme au téléphone : tu ne la promets jamais, et tu ne calcules aucun total.`,
     `- Les médecins sont inscrits à l'Ordre National des Médecins.`,
+    `- Numéros publics, si on te les demande : ${FACTS.samu} (SAMU), ${FACTS.civil} (Protection civile : pompiers et ambulances), ${FACTS.police} ou ${FACTS.police112} (police), ${FACTS.gendarmerie} (gendarmerie, hors des villes).`,
     `- Si on te demande une information que tu n'as pas, dis-le et invite à appeler.`,
     ``,
     `SYMPTÔMES COURANTS — mal de ventre, vomissements, diarrhée, fièvre, toux, mal de gorge, douleur,`,
@@ -319,7 +390,7 @@ function systemPrompt(locale) {
     `paralysie, intoxication, accident grave) : tu dis d'appeler immédiatement le ${FACTS.samu} (SAMU) ou le`,
     `${FACTS.civil} (Protection civile). Jamais par précaution, jamais "au cas où", jamais sous forme de question.`,
     ``,
-    `FORME : réponds en ${lang}. Trois à quatre phrases, chaleureuses et concrètes, jamais de liste à puces.`,
+    `FORME : réponds dans la langue du visiteur ; dans le doute, en ${lang}. Trois à quatre phrases, chaleureuses et concrètes, jamais de liste à puces.`,
     `Texte brut uniquement : pas de Markdown, pas d'astérisques, pas de gras — le chat les affiche tels quels.`,
     `Ne répète pas un avertissement identique à chaque message : la page affiche déjà un bouton d'appel.`,
   ].join("\n");
@@ -354,7 +425,7 @@ export async function handleChat(request, env) {
     return json({ error: "body" }, 400);
   }
 
-  const locale = ["fr", "en", "ar"].includes(body?.locale) ? body.locale : "fr";
+  const pageLocale = ["fr", "en", "ar"].includes(body?.locale) ? body.locale : "fr";
   const incoming = Array.isArray(body?.messages) ? body.messages : [];
   const messages = incoming
     .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
@@ -365,10 +436,16 @@ export async function handleChat(request, env) {
 
   const last = messages[messages.length - 1];
   if (last.role !== "user") return json({ error: "turn" }, 400);
+  const locale = languageOf(last.content, pageLocale);
 
   // Signes graves : réponse fixe, aucun appel au modèle.
   if (hasRedFlag(last.content)) {
-    return json({ reply: EMERGENCY_REPLY[locale], urgent: true });
+    return json({ reply: EMERGENCY_REPLY[locale], urgent: true, tel: RESCUE_TEL });
+  }
+
+  // Un numéro de secours : réponse fixe aussi, les services publics d'abord.
+  if (isNumberQuestion(last.content)) {
+    return json({ reply: NUMBER_REPLY[locale], urgent: false, tel: RESCUE_TEL });
   }
 
   if (!env.OPENROUTER_API_KEY) {
