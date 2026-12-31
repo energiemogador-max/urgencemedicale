@@ -222,7 +222,8 @@ export interface Dict {
     situationCityDescription: Partial<
       Record<SituationSlug, (city: string, range: string, dayPrice: string, nightPrice: string) => string>
     >;
-    serviceCityDescription: Partial<Record<ServiceSlug, (city: string) => string>>;
+    /** `fromPrice` is set only where a starting price is published (content/ambulance.ts). */
+    serviceCityDescription: Partial<Record<ServiceSlug, (city: string, fromPrice?: string) => string>>;
     /**
      * Ambulance pages, worded the way people look for one: urgently. The
      * operator confirmed on 2026-12-01 that the ambulance takes urgent calls
@@ -234,7 +235,7 @@ export interface Dict {
     serviceTitle: Partial<Record<ServiceSlug, string>>;
     serviceHero: Partial<Record<ServiceSlug, string>>;
     serviceDescription: Partial<Record<ServiceSlug, string>>;
-    serviceCityTitle: Partial<Record<ServiceSlug, (city: string) => string>>;
+    serviceCityTitle: Partial<Record<ServiceSlug, (city: string, fromPrice?: string) => string>>;
     /** The words before the city in the spoke's H1: "Ambulance 24h/24 et en urgence à" + "Casablanca". */
     serviceCityHero: Partial<Record<ServiceSlug, string>>;
     /**
@@ -441,8 +442,10 @@ const fr: Dict = {
         `ECG à domicile à ${c} : un médecin enregistre l'électrocardiogramme chez vous en quelques minutes, puis interprète le tracé.`,
     },
     serviceCityDescription: {
-      ambulance: (c) =>
-        `Ambulance privée à ${c} 24h/24, même en urgence : ${ambulanceFleet.vehicles} véhicules, patient assis ou allongé, vers l'hôpital ou la clinique. Délai et tarif au téléphone.`,
+      ambulance: (c, p) =>
+        p
+          ? `Ambulance privée à ${c} dès ${p}, 24h/24, même en urgence : ${ambulanceFleet.vehicles} véhicules, infirmier à bord, médecin sur demande. Tarif confirmé au téléphone.`
+          : `Ambulance privée à ${c} 24h/24, même en urgence : ${ambulanceFleet.vehicles} véhicules, patient assis ou allongé, vers l'hôpital ou la clinique. Délai et tarif au téléphone.`,
       "soins-infirmiers-a-domicile": (c) =>
         `Infirmier à domicile à ${c} : un infirmier vient chez vous pour les injections, perfusions et pansements prescrits. Tarif annoncé à l'avance.`,
     },
@@ -452,7 +455,9 @@ const fr: Dict = {
       ambulance:
         "Ambulance privée 24h/24, y compris en urgence : patient assis ou allongé, vers l'hôpital ou entre deux cliniques. Délai et tarif annoncés au téléphone.",
     },
-    serviceCityTitle: { ambulance: (c) => `Ambulance ${c} 24h/24, privée et en urgence` },
+    serviceCityTitle: {
+      ambulance: (c, p) => (p ? `Ambulance ${c} dès ${p}, 24h/24 et en urgence` : `Ambulance ${c} 24h/24, privée et en urgence`),
+    },
     serviceCityHero: { ambulance: "Ambulance privée 24h/24 et en urgence à" },
     /*
      * "Généraliste", because that is the word people use: Search Console
@@ -653,8 +658,10 @@ const en: Dict = {
         `ECG at home in ${c}: a doctor records the electrocardiogram at your home in a few minutes, then interprets the trace.`,
     },
     serviceCityDescription: {
-      ambulance: (c) =>
-        `Private ambulance in ${c} 24/7, urgent calls included: ${ambulanceFleet.vehicles} vehicles, patient sitting or lying down, to hospital or home. Fee given by phone.`,
+      ambulance: (c, p) =>
+        p
+          ? `Private ambulance in ${c} from ${p}, 24/7, urgent calls included: ${ambulanceFleet.vehicles} vehicles, nurse on board, doctor on request. Fee confirmed by phone.`
+          : `Private ambulance in ${c} 24/7, urgent calls included: ${ambulanceFleet.vehicles} vehicles, patient sitting or lying down, to hospital or home. Fee given by phone.`,
       "soins-infirmiers-a-domicile": (c) =>
         `Home nurse in ${c}: a nurse comes to your home for prescribed injections, infusions and dressings. Fee quoted in advance.`,
     },
@@ -664,7 +671,9 @@ const en: Dict = {
       ambulance:
         "Private ambulance 24/7, urgent calls included: patient sitting or lying down, to hospital or between clinics. Waiting time and fee given by phone.",
     },
-    serviceCityTitle: { ambulance: (c) => `Ambulance in ${c}, 24/7 and at short notice` },
+    serviceCityTitle: {
+      ambulance: (c, p) => (p ? `Ambulance in ${c} from ${p}, 24/7, urgent calls` : `Ambulance in ${c}, 24/7 and at short notice`),
+    },
     serviceCityHero: { ambulance: "24/7 ambulance, urgent calls included, in" },
     situationDescription: {
       "certificat-medical": (r, p) =>
@@ -850,8 +859,10 @@ const ar: Dict = {
         `تخطيط القلب في المنزل في ${c}: يسجل الطبيب تخطيط القلب الكهربائي في منزلك خلال دقائق، ثم يقرأ النتيجة.`,
     },
     serviceCityDescription: {
-      ambulance: (c) =>
-        `سيارة إسعاف خاصة في ${c} على مدار الساعة، حتى في الحالات المستعجلة: ${ambulanceFleet.vehicles} سيارات، مريض جالس أو ممدد، نحو المستشفى أو المنزل. تُعلن لك المدة والسعر عبر الهاتف.`,
+      ambulance: (c, p) =>
+        p
+          ? `سيارة إسعاف خاصة في ${c} ابتداءً من ${p}، على مدار الساعة وحتى في الحالات المستعجلة: ${ambulanceFleet.vehicles} سيارات، ممرض على متنها، وطبيب عند الطلب. يُؤكد السعر عبر الهاتف.`
+          : `سيارة إسعاف خاصة في ${c} على مدار الساعة، حتى في الحالات المستعجلة: ${ambulanceFleet.vehicles} سيارات، مريض جالس أو ممدد، نحو المستشفى أو المنزل. تُعلن لك المدة والسعر عبر الهاتف.`,
       "soins-infirmiers-a-domicile": (c) =>
         `ممرض في المنزل في ${c}: يأتي ممرض إلى منزلك للحقن والمحاليل الوريدية والضمادات الموصوفة. ونعلن السعر مسبقًا.`,
     },
@@ -861,7 +872,9 @@ const ar: Dict = {
       ambulance:
         "إسعاف خاص على مدار الساعة، حتى في الحالات المستعجلة وفي الليل: مريض جالس أو ممدد، نحو المستشفى أو بين مصحتين. تُعلن لك المدة والسعر عبر الهاتف.",
     },
-    serviceCityTitle: { ambulance: (c) => `إسعاف مستعجل في ${c} على مدار الساعة` },
+    serviceCityTitle: {
+      ambulance: (c, p) => (p ? `إسعاف في ${c} ابتداءً من ${p}، على مدار الساعة` : `إسعاف مستعجل في ${c} على مدار الساعة`),
+    },
     serviceCityHero: { ambulance: "إسعاف على مدار الساعة وفي الحالات المستعجلة في" },
     situationDescription: {
       "certificat-medical": (r, p) =>

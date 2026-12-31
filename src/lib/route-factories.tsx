@@ -19,6 +19,7 @@ import { SituationCityPage } from "@/components/templates/SituationCityPage";
 import { ServicePage } from "@/components/templates/ServicePage";
 import { ServiceCityPage } from "@/components/templates/ServiceCityPage";
 import { pageMetadata } from "@/lib/seo";
+import { ambulanceFleet } from "@content/ambulance";
 
 /**
  * Shared logic behind the `{specialty}-a-domicile/`, `{situation}/` and
@@ -313,9 +314,14 @@ export function serviceCityMetadata(serviceSlug: ServiceSlug, citySlug: string, 
   if (!service || !city || !sc) return {};
   const t = dict(locale);
   const snippet = t.meta.serviceCityDescription[service.slug];
+  // The only published ambulance price is for trips inside one city.
+  const fromPrice =
+    service.slug === "ambulance" && city.slug === ambulanceFleet.fromPrice.citySlug
+      ? `${ambulanceFleet.fromPrice.amountMad} ${t.currency}`
+      : undefined;
   return pageMetadata({
-    title: t.meta.serviceCityTitle[service.slug]?.(city.name) ?? t.meta.serviceCity(service.name, city.name),
-    description: snippet ? snippet(city.name) : sc.intro,
+    title: t.meta.serviceCityTitle[service.slug]?.(city.name, fromPrice) ?? t.meta.serviceCity(service.name, city.name),
+    description: snippet ? snippet(city.name, fromPrice) : sc.intro,
     path: paths.serviceCity(service.slug, city.slug),
     locale,
   });

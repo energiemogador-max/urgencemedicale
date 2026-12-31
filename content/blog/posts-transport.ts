@@ -1,4 +1,5 @@
 import type { BlogPost } from "./types";
+import { ambulanceFleet } from "../ambulance";
 
 /**
  * Transport, and two local guides. Queries behind them (Search Console, 3
@@ -8,21 +9,22 @@ import type { BlogPost } from "./types";
  * généraliste belvedere casablanca" and a dozen more quartier variants;
  * "pharmacie de garde casablanca", "صيدلية الحراسة".
  *
- * No ambulance price is published anywhere on the site, so none is given here:
- * the guide explains what the price depends on.
+ * One ambulance price is published, since 2026-12-31: the starting price of a
+ * trip inside Casablanca (content/ambulance.ts). The guide gives that one and
+ * explains what the rest depends on.
  */
 export const TRANSPORT_POSTS: BlogPost[] = [
   {
     slug: "prix-ambulance-privee-maroc",
     title: "Prix d'une ambulance privée au Maroc : ce qui fait varier le tarif",
-    metaTitle: "Prix d'une ambulance privée au Maroc",
-    description:
-      "Distance, patient assis ou allongé, transport simple ou médicalisé : ce qui fixe le prix d'une ambulance privée au Maroc, et quoi demander.",
+    // Search Console (3 months to 2026-12-28): 167 impressions at position 5.9, no click, under a title with no figure.
+    metaTitle: `Prix ambulance Casablanca : dès ${ambulanceFleet.fromPrice.amountMad} MAD`,
+    description: `Dans Casablanca, dès ${ambulanceFleet.fromPrice.amountMad} MAD. Distance, patient assis ou allongé, transport simple ou médicalisé : ce qui fixe le prix d'une ambulance privée.`,
     published: "2026-10-07",
-    updated: "2026-12-01",
+    updated: "2026-12-31",
     category: "transport",
     intro:
-      "Il n'existe pas de prix unique pour une ambulance privée au Maroc : le montant dépend de la distance, du type de transport, du matériel nécessaire et des conditions d'accès. Un service sérieux vous l'annonce au téléphone, avant le départ, une fois qu'il connaît le trajet et l'état du patient. Ce guide explique ce qui fait varier le tarif — et rappelle qu'en cas d'urgence vitale, la question du prix ne se pose pas : on appelle le 141 ou le 15.",
+      `Il n'existe pas de prix unique pour une ambulance privée au Maroc : le montant dépend de la distance, du type de transport, du matériel nécessaire et des conditions d'accès. Chez nous, un transport dans Casablanca commence à ${ambulanceFleet.fromPrice.amountMad} MAD, et un service sérieux annonce le montant exact au téléphone, avant le départ, une fois qu'il connaît le trajet et l'état du patient. Ce guide explique ce qui fait varier le tarif — et rappelle qu'en cas d'urgence vitale, la question du prix ne se pose pas : on appelle le 141 ou le 15.`,
     body: `**D'abord : ambulance privée ou secours ?**
 
 S'il y a le moindre doute sur la gravité — difficulté à respirer, perte de connaissance, douleur violente dans la poitrine, saignement important, accident — appelez immédiatement le 141 (SAMU) ou le 15 (Protection civile). Ces services ont les moyens de réanimation et la priorité de circulation. L'ambulance privée s'adresse aux patients dont l'état est connu et stable et qui doivent être transportés : vers un examen, entre deux établissements, ou pour rentrer chez eux.
@@ -40,7 +42,7 @@ C'est pour cela qu'un prix « au hasard » donné avant de connaître ces élém
 
 **Ce que nous faisons**
 
-Nous ne publions pas de tarif unique pour l'[ambulance](/ambulance), parce qu'il n'en existe pas. Le montant vous est annoncé au téléphone avant le départ, une fois connus le point de départ, la destination exacte et l'état de la personne. Vous confirmez — ou non — en connaissant la somme.
+Dans Casablanca, un transport avec notre [ambulance](/ambulance/casablanca) commence à ${ambulanceFleet.fromPrice.amountMad} MAD. Au-delà de ce prix de départ, il n'existe pas de tarif unique : le montant exact vous est annoncé au téléphone avant le départ, une fois connus le point de départ, la destination exacte et l'état de la personne. Vous confirmez — ou non — en connaissant la somme.
 
 **Les questions à poser avant de confirmer**
 
@@ -79,7 +81,7 @@ L'ambulance intervient à [Casablanca](/ambulance/casablanca), [Rabat](/ambulanc
       {
         question: "Combien coûte une ambulance privée à Casablanca ?",
         answer:
-          "Il n'y a pas de prix unique : il dépend de la distance, du type de transport (assis ou allongé, simple ou médicalisé), du matériel et des conditions d'accès. Le montant est annoncé au téléphone avant le départ.",
+          `Chez nous, un transport dans Casablanca commence à ${ambulanceFleet.fromPrice.amountMad} MAD. Au-delà, il n'y a pas de prix unique : il dépend de la distance, du type de transport (assis ou allongé, simple ou médicalisé), du matériel et des conditions d'accès. Le montant est annoncé au téléphone avant le départ.`,
       },
       {
         question: "Faut-il payer une ambulance en cas d'urgence vitale ?",

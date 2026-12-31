@@ -43,7 +43,7 @@ const SERVICE_ENTRIES: Service[] = [
       "Une ambulance 24h/24 et 7j/7, y compris en urgence et la nuit, pour une personne dont l'état ne permet pas un véhicule ordinaire : vers les urgences d'un hôpital ou d'une clinique, entre deux établissements, ou pour un retour au domicile. La demande se fait par téléphone, et le délai vous est annoncé avant le départ.",
     body: `Notre ambulance roule 24h/24 et 7j/7, y compris en urgence : de jour comme de nuit, le week-end et les jours fériés, un appel suffit pour qu'un véhicule parte, et le délai vous est annoncé au téléphone selon l'heure et la destination.
 
-Nos ${ambulanceFleet.vehicles} ambulances partent de deux bases, le centre-ville de Casablanca et Dar Bouazza. Elles assurent les trajets dans l'agglomération comme les longues distances : Rabat, Marrakech, Agadir ou l'aéroport Mohammed V.
+Nos ${ambulanceFleet.vehicles} ambulances partent de deux bases, le centre-ville de Casablanca et Dar Bouazza. Elles assurent les trajets dans l'agglomération comme les longues distances : Rabat, Marrakech, Agadir ou l'aéroport Mohammed V. À bord, un ambulancier formé ; un infirmier peut accompagner le patient, et l'un de nos médecins peut faire le trajet sur demande.
 
 L'ambulance transporte une personne qui ne peut pas prendre un véhicule ordinaire, que le trajet soit pressant ou prévu : un patient à conduire aux urgences d'un hôpital ou d'une clinique, une personne âgée qui a chuté et ne peut plus se relever, un transfert urgent entre deux établissements, mais aussi un examen à heure fixe, un retour au domicile après une hospitalisation, ou le transfert vers une clinique qui dispose d'un plateau technique dont la première ne dispose pas. Le trajet se fait par la route, à l'intérieur du territoire marocain.
 
@@ -59,7 +59,7 @@ Pour un transport programmé — un examen à heure fixe, une sortie d'hospitali
 
 **Combien coûte une ambulance privée ?**
 
-Il n'existe pas de tarif unique, et un prix annoncé sans connaître le trajet ne voudrait rien dire. Le montant d'un transport sanitaire dépend de quelques éléments précis, qui sont justement ceux qu'on vous demande au téléphone : la distance entre le point de départ et la destination, le type de transport — patient assis ou allongé, transport simple ou médicalisé —, le matériel nécessaire pendant le trajet, comme l'oxygène ou une perfusion en cours, et les conditions d'accès aux deux extrémités, qui changent l'organisation du transport.
+Dans Casablanca, un transport commence à ${ambulanceFleet.fromPrice.amountMad} MAD. Au-delà, il n'existe pas de tarif unique, et un prix annoncé sans connaître le trajet ne voudrait rien dire. Le montant d'un transport sanitaire dépend de quelques éléments précis, qui sont justement ceux qu'on vous demande au téléphone : la distance entre le point de départ et la destination, le type de transport — patient assis ou allongé, transport simple ou médicalisé —, le matériel nécessaire pendant le trajet, comme l'oxygène ou une perfusion en cours, et les conditions d'accès aux deux extrémités, qui changent l'organisation du transport.
 
 Une fois ces éléments connus, le tarif vous est annoncé avant le départ, pour que rien ne se découvre à l'arrivée. Si un retour est prévu — après un examen, par exemple —, demandez que le montant de l'aller et du retour vous soit indiqué ensemble, avant de confirmer.`,
   },

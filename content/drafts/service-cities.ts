@@ -27,6 +27,8 @@ export const SERVICE_CITY_DRAFTS: Partial<Record<string, { intro: string; body: 
    * impressions, "ambulance ain sebaa" 52, "ambulance sidi moumen", "ambulance
    * waha"), all at positions 56-71 against a page that named two of them. Same
    * facts as before, no figure: the price paragraph sends to the guide.
+   * The same day the operator gave the fleet, the crew and the one price this
+   * file may state, the Casablanca starting price (content/ambulance.ts).
    */
   "ambulance:casablanca": {
     intro:
@@ -34,6 +36,8 @@ export const SERVICE_CITY_DRAFTS: Partial<Record<string, { intro: string; body: 
     body: `**Une ambulance privée à Casablanca, à toute heure**
 
 Le transport sanitaire répond à un besoin précis : déplacer une personne qui ne peut pas prendre un véhicule ordinaire. Un patient à conduire aux urgences en pleine nuit, une sortie d'hospitalisation avec un patient qui ne tient pas assis, un transfert entre deux établissements pour un examen, une admission programmée, un retour à domicile après une intervention — ce sont des trajets où la position allongée, la présence d'un accompagnant formé et un véhicule équipé changent tout.
+
+À bord, un ambulancier formé. Un infirmier peut accompagner le patient pendant le trajet, et l'un de nos médecins peut monter avec lui sur demande, pour un transport médicalisé.
 
 **Dans tous les quartiers de Casablanca**
 
@@ -55,7 +59,7 @@ L'ambulance ne s'arrête pas aux limites de la ville. Elle assure aussi les tran
 
 **Combien coûte une ambulance à Casablanca ?**
 
-Il n'y a pas de prix unique : le tarif dépend de la distance, du fait que le patient voyage assis ou allongé, du matériel nécessaire pendant le trajet et des conditions d'accès aux deux adresses. Il vous est annoncé au téléphone, avant le départ, et ne change pas à l'arrivée. Ce qui fait varier le prix est détaillé dans [notre guide sur le prix d'une ambulance privée au Maroc](/conseils/prix-ambulance-privee-maroc).
+Dans Casablanca, un transport en ambulance commence à ${ambulanceFleet.fromPrice.amountMad} MAD. Le tarif exact dépend de la distance, du fait que le patient voyage assis ou allongé, du matériel nécessaire pendant le trajet et des conditions d'accès aux deux adresses. Il vous est annoncé au téléphone, avant le départ, et ne change pas à l'arrivée. Ce qui fait varier le prix est détaillé dans [notre guide sur le prix d'une ambulance privée au Maroc](/conseils/prix-ambulance-privee-maroc).
 
 **En urgence, de jour comme de nuit**
 

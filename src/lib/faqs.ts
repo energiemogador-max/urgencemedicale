@@ -4,6 +4,7 @@ import { EMERGENCY_NUMBERS } from "@/lib/emergency";
 import { api } from "@/lib/locale-content";
 import type { Locale } from "@/lib/i18n";
 import { dict } from "@/lib/dictionaries";
+import { ambulanceFleet } from "@content/ambulance";
 
 /**
  * FAQ answers are assembled from values that already exist in the content
@@ -124,15 +125,15 @@ const FR: FaqText = {
    * Ambulance gets the price question because Search Console showed "prix
    * ambulance", "prix d'une ambulance" and "ambulance privée prix" sitting at
    * positions 62-70 with no page answering them. The answer states what the
-   * price depends on and when it is given; it states no amount, because none
-   * has been supplied.
+   * price depends on and when it is given. Its one amount is the Casablanca
+   * starting price the operator set on 2026-12-31 (content/ambulance.ts).
    */
   serviceExtra: {
     ambulance: [
       {
         question: "Combien coûte une ambulance privée ?",
         answer:
-          "Il n'y a pas de tarif unique : le montant dépend de la distance, du type de transport (patient assis ou allongé, transport simple ou médicalisé), du matériel nécessaire pendant le trajet et des conditions d'accès au départ et à l'arrivée. Il vous est annoncé au téléphone avant le départ.",
+          `Dans Casablanca, un transport commence à ${ambulanceFleet.fromPrice.amountMad} MAD. Au-delà, il n'y a pas de tarif unique : le montant dépend de la distance, du type de transport (patient assis ou allongé, transport simple ou médicalisé), du matériel nécessaire pendant le trajet et des conditions d'accès au départ et à l'arrivée. Il vous est annoncé au téléphone avant le départ.`,
       },
     ],
   },
@@ -226,7 +227,7 @@ const EN: FaqText = {
       {
         question: "How much does a private ambulance cost?",
         answer:
-          "There is no single fee: the amount depends on the distance, the type of transport (patient sitting or lying down, standard or medically equipped), the equipment needed during the journey and the access conditions at both ends. It is quoted on the phone before departure.",
+          `Within Casablanca, a trip starts at ${ambulanceFleet.fromPrice.amountMad} MAD. Beyond that there is no single fee: the amount depends on the distance, the type of transport (patient sitting or lying down, standard or medically equipped), the equipment needed during the journey and the access conditions at both ends. It is quoted on the phone before departure.`,
       },
     ],
   },
@@ -320,7 +321,7 @@ const AR: FaqText = {
       {
         question: "كم تكلف سيارة إسعاف خاصة؟",
         answer:
-          "لا يوجد سعر موحد: يتوقف المبلغ على المسافة، ونوع النقل (مريض جالس أو ممدد، نقل عادي أو مجهز طبيًا)، والمعدات اللازمة أثناء الرحلة، وظروف الوصول عند الانطلاق والوصول. ونعلنه لك عبر الهاتف قبل الانطلاق.",
+          `داخل الدار البيضاء، يبدأ النقل من ${ambulanceFleet.fromPrice.amountMad} درهم. وفي ما عدا ذلك لا يوجد سعر موحد: يتوقف المبلغ على المسافة، ونوع النقل (مريض جالس أو ممدد، نقل عادي أو مجهز طبيًا)، والمعدات اللازمة أثناء الرحلة، وظروف الوصول عند الانطلاق والوصول. ونعلنه لك عبر الهاتف قبل الانطلاق.`,
       },
     ],
   },
