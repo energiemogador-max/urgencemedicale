@@ -1,6 +1,6 @@
 {
   "casablanca": {
-    "collectedAt": "2026-12-31T18:06:03.664Z",
+    "collectedAt": "2026-12-31T23:53:12.993Z",
     "forDate": "2026-12-31",
     "entries": [
       {
@@ -14,11 +14,11 @@
         "sources": [
           {
             "name": "telecontact.ma",
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Al Farah Essalam",
@@ -39,7 +39,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
@@ -60,7 +60,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
@@ -81,7 +81,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
@@ -101,8 +101,12 @@
             "date": "2026-12-31"
           },
           {
-            "name": "telecontact.ma",
+            "name": "pharmacieenpermanence.ma",
             "date": "2026-12-31"
+          },
+          {
+            "name": "telecontact.ma",
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
@@ -153,7 +157,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
@@ -185,11 +189,11 @@
         "sources": [
           {
             "name": "telecontact.ma",
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Chadili",
@@ -219,8 +223,12 @@
             "date": "2026-12-31"
           },
           {
-            "name": "telecontact.ma",
+            "name": "pharmacieenpermanence.ma",
             "date": "2026-12-31"
+          },
+          {
+            "name": "telecontact.ma",
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
@@ -236,9 +244,13 @@
           {
             "name": "aidoctor.ma",
             "date": "2026-12-31"
+          },
+          {
+            "name": "pharmacieenpermanence.ma",
+            "date": "2026-12-31"
           }
         ],
-        "confirmed": false,
+        "confirmed": true,
         "stale": false
       },
       {
@@ -271,24 +283,10 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
-        "stale": false
-      },
-      {
-        "name": "Pharmacie des Mausolées",
-        "address": "30 Rue Mausolée 1°ét. N°30",
-        "phone": "+212522862899",
-        "kind": "inconnu",
-        "sources": [
-          {
-            "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-31"
-          }
-        ],
-        "confirmed": false,
         "stale": false
       },
       {
@@ -305,25 +303,15 @@
             "date": "2026-12-31"
           },
           {
-            "name": "telecontact.ma",
+            "name": "pharmacieenpermanence.ma",
             "date": "2026-12-31"
+          },
+          {
+            "name": "telecontact.ma",
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
-        "stale": false
-      },
-      {
-        "name": "Pharmacie des Sciences",
-        "address": "Route d'El Jadida C. Com. Alaimoune Ii",
-        "phone": "+212522994814",
-        "kind": "inconnu",
-        "sources": [
-          {
-            "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-31"
-          }
-        ],
-        "confirmed": false,
         "stale": false
       },
       {
@@ -341,7 +329,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
@@ -361,8 +349,12 @@
             "date": "2026-12-31"
           },
           {
-            "name": "telecontact.ma",
+            "name": "pharmacieenpermanence.ma",
             "date": "2026-12-31"
+          },
+          {
+            "name": "telecontact.ma",
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
@@ -382,8 +374,12 @@
             "date": "2026-12-31"
           },
           {
-            "name": "telecontact.ma",
+            "name": "pharmacieenpermanence.ma",
             "date": "2026-12-31"
+          },
+          {
+            "name": "telecontact.ma",
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
@@ -399,23 +395,13 @@
           {
             "name": "aidoctor.ma",
             "date": "2026-12-31"
-          }
-        ],
-        "confirmed": false,
-        "stale": false
-      },
-      {
-        "name": "Pharmacie Emile Zola",
-        "address": "",
-        "phone": "+212522242383",
-        "kind": "inconnu",
-        "sources": [
+          },
           {
             "name": "pharmacieenpermanence.ma",
             "date": "2026-12-31"
           }
         ],
-        "confirmed": false,
+        "confirmed": true,
         "stale": false
       },
       {
@@ -433,7 +419,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
@@ -447,20 +433,6 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-31"
-          }
-        ],
-        "confirmed": false,
-        "stale": false
-      },
-      {
-        "name": "Pharmacie Ghallef",
-        "address": "121 Rue Jabir Ansari - Ex Corot",
-        "phone": "+212522252851",
-        "kind": "inconnu",
-        "sources": [
-          {
-            "name": "pharmacieenpermanence.ma",
             "date": "2026-12-31"
           }
         ],
@@ -510,7 +482,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
@@ -531,7 +503,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
@@ -552,7 +524,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
@@ -584,11 +556,11 @@
         "sources": [
           {
             "name": "telecontact.ma",
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         ],
         "confirmed": false,
-        "stale": false
+        "stale": true
       },
       {
         "name": "Pharmacie Houar (Rifai)",
@@ -605,24 +577,10 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
-        "stale": false
-      },
-      {
-        "name": "Pharmacie Jacaranda",
-        "address": "1 X Rue El Gara (oukacha) Bd. Mly Slimane",
-        "phone": "+212522673006",
-        "kind": "inconnu",
-        "sources": [
-          {
-            "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-31"
-          }
-        ],
-        "confirmed": false,
         "stale": false
       },
       {
@@ -654,7 +612,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
@@ -675,7 +633,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
@@ -696,7 +654,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
@@ -704,7 +662,7 @@
       },
       {
         "name": "Pharmacie la Résidence",
-        "address": "149 bd Lahcen ou Ider ang. bd de la Résistance Quartier mers sultan 1",
+        "address": "149 Bd Lahcen Ou Ider Ang. Bd De La Résistance Quartier Mers Sultan 1",
         "phone": "+212522445750",
         "kind": "24h",
         "district": "el Fida et Mers Sultan",
@@ -716,8 +674,12 @@
             "date": "2026-12-31"
           },
           {
-            "name": "telecontact.ma",
+            "name": "pharmacieenpermanence.ma",
             "date": "2026-12-31"
+          },
+          {
+            "name": "telecontact.ma",
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
@@ -738,24 +700,10 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
-        "stale": false
-      },
-      {
-        "name": "Pharmacie Laayoune",
-        "address": "635 Bd De Goulmima Hassan",
-        "phone": "+212522262104",
-        "kind": "inconnu",
-        "sources": [
-          {
-            "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-31"
-          }
-        ],
-        "confirmed": false,
         "stale": false
       },
       {
@@ -788,24 +736,10 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
-        "stale": false
-      },
-      {
-        "name": "Pharmacie Mahmoud",
-        "address": "34 Lotiss. Saâda Iii Sidi Maârouf",
-        "phone": "+212522973981",
-        "kind": "inconnu",
-        "sources": [
-          {
-            "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-31"
-          }
-        ],
-        "confirmed": false,
         "stale": false
       },
       {
@@ -837,7 +771,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
@@ -866,13 +800,9 @@
           {
             "name": "aidoctor.ma",
             "date": "2026-12-31"
-          },
-          {
-            "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-31"
           }
         ],
-        "confirmed": true,
+        "confirmed": false,
         "stale": false
       },
       {
@@ -890,7 +820,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
@@ -954,8 +884,12 @@
             "date": "2026-12-31"
           },
           {
-            "name": "telecontact.ma",
+            "name": "pharmacieenpermanence.ma",
             "date": "2026-12-31"
+          },
+          {
+            "name": "telecontact.ma",
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
@@ -976,7 +910,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
@@ -996,8 +930,12 @@
             "date": "2026-12-31"
           },
           {
-            "name": "telecontact.ma",
+            "name": "pharmacieenpermanence.ma",
             "date": "2026-12-31"
+          },
+          {
+            "name": "telecontact.ma",
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
@@ -1033,7 +971,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
@@ -1069,7 +1007,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
@@ -1083,20 +1021,6 @@
         "sources": [
           {
             "name": "aidoctor.ma",
-            "date": "2026-12-31"
-          }
-        ],
-        "confirmed": false,
-        "stale": false
-      },
-      {
-        "name": "Pharmacie Tam",
-        "address": "302 Bd Oued Sebou (hay El Oulfa)",
-        "phone": "+212522901899",
-        "kind": "inconnu",
-        "sources": [
-          {
-            "name": "pharmacieenpermanence.ma",
             "date": "2026-12-31"
           }
         ],
@@ -1119,20 +1043,6 @@
         "stale": false
       },
       {
-        "name": "Pharmacie Touati",
-        "address": "Pharmacie Touati, Zone Industriel. Lissasfa, Riad Sofia T2 N°223",
-        "phone": "+212522652070",
-        "kind": "inconnu",
-        "sources": [
-          {
-            "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-31"
-          }
-        ],
-        "confirmed": false,
-        "stale": false
-      },
-      {
         "name": "Pharmacie Victoria",
         "address": "21 avenue de Nice ang. rue Ahmed Benbouchta Hassan",
         "phone": "+212522391466",
@@ -1147,7 +1057,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
@@ -1155,7 +1065,7 @@
       },
       {
         "name": "Pharmacie Vidal",
-        "address": "404 bd de la Grande Ceinture (A.Sebaa) El Gantour",
+        "address": "404 Bd De La Grande Ceinture (a.sebaa) El Gantour",
         "phone": "+212522343218",
         "kind": "24h",
         "district": "Ain Sebaa",
@@ -1167,25 +1077,15 @@
             "date": "2026-12-31"
           },
           {
-            "name": "telecontact.ma",
+            "name": "pharmacieenpermanence.ma",
             "date": "2026-12-31"
+          },
+          {
+            "name": "telecontact.ma",
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
-        "stale": false
-      },
-      {
-        "name": "Pharmacie Wouroud Essaada",
-        "address": "Pharmacie Wouroud Essaada, Hay El Oulfa, Résid. Essaada Gh 1 Mag.n° 11/12",
-        "phone": "+212522658596",
-        "kind": "inconnu",
-        "sources": [
-          {
-            "name": "pharmacieenpermanence.ma",
-            "date": "2026-12-31"
-          }
-        ],
-        "confirmed": false,
         "stale": false
       },
       {
@@ -1203,7 +1103,7 @@
           },
           {
             "name": "telecontact.ma",
-            "date": "2026-12-31"
+            "date": "2027-01-01"
           }
         ],
         "confirmed": true,
