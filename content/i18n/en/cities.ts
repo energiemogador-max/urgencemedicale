@@ -1,4 +1,9 @@
 import type { TranslationPart } from "../types";
+import { business } from "../../business";
+import { dayPriceMad } from "../../pricing";
+
+/** "10 à 15" as English writes it, like `range` in src/lib/dictionaries.ts. */
+const arrival = business.defaultResponseTimeMinutes.replace(" à ", " to ");
 
 /** English city hub pages (/en/medecin-a-domicile/{city}). */
 export const cities: TranslationPart = {
@@ -6,19 +11,35 @@ export const cities: TranslationPart = {
     casablanca: {
       name: "Casablanca",
       region: "Casablanca-Settat",
-      intro:
-        "In Casablanca a doctor can come to your home 24 hours a day, 7 days a week, from the city centre out to the furthest neighbourhoods. Casablanca is Morocco's largest city and its economic centre, with distances and traffic that vary a great deal from one area to another: the doctor takes that into account when estimating the arrival time, before you confirm the visit.",
-      body: `Morocco's economic capital and a port city, Casablanca covers a considerable area, from the port and the historic centre out to distant residential districts such as Californie and Sidi Maarouf and the outlying communes to the south. That size means a wide range of housing — dense city-centre blocks, gated residences with entry codes, villas on the outskirts — and journey times that can vary sharply depending on the hour and the district.
+      intro: `A doctor at your home in Casablanca, 24/7, from ${dayPriceMad} MAD. They arrive in ${arrival} minutes, examine, treat and write the prescription on the spot. The arrival time and the fee are confirmed on the phone, before you approve the visit.`,
+      body: `**How to get a doctor to your home in Casablanca**
 
-The city owes part of its twentieth-century growth to its port, one of the busiest in North Africa, which shaped the industrial and commercial development of the whole country. That port and industrial history partly explains why a single city holds modern business districts, industrial zones and very varied residential areas side by side, from the centre out to the outer communes.
+One call is enough, day or night. You give the address, the floor and what is wrong. You are told straight away how long it will take and what it will cost, and you confirm or not. The doctor then calls you before arriving, for the door code or the guard.
 
-Traffic is a real factor for a home visit. Main roads such as Boulevard Zerktouni, the approaches to the Corniche and the city centre slow down at peak times, on weekdays and on some weekends around the shopping areas and the seafront. The doctor builds that into the estimate, and night journeys, generally clearer, are often faster than the same trip in the middle of the day.
+You do not need to be an existing patient: every visit is a full consultation, with a written report to pass on to your regular doctor if you have one.
 
-Casablanca has a great many neighbourhoods with very different characters, from the historic centre to the newer residential areas in the south of the city. Some of them — Maarif, for instance — have their own page, with local landmarks and access details specific to that neighbourhood. If yours is on that list you will find more detail there; if not, what is described here for the city as a whole applies to your address.
+**What the doctor does on the spot**
 
-The service covers all of Casablanca, whether you live in a well-served central district or a more outlying residential area. It is for anyone who needs a doctor and cannot, or would rather not, travel, at any hour of the day or night.
+- a full clinical examination, with your treatments and latest results to hand;
+- a treatment or a prescription, depending on what they find;
+- a [medical certificate](/en/certificat-medical) after the examination, if your condition justifies it;
+- a referral to a specialist, a test or a hospital department when home is not enough.
 
-Whichever part of Casablanca you live in, the doctor who comes to you is registered with the Ordre National des Médecins. A call before arrival confirms the address and how to get into the building or residence, and the fee is given on that call, before any appointment is confirmed.`,
+People mostly call for a fever, pain, an infection, feeling faint, a [child with a fever at night](/en/fievre-enfant-nuit/casablanca) or an older person who can no longer go out. An [ECG](/en/ecg-domicile/casablanca) and a [blood test](/en/prise-de-sang-domicile/casablanca) can also be done at home, and a [nurse](/en/soins-infirmiers-a-domicile/casablanca) can come afterwards for the prescribed care.
+
+**A doctor you can check before you open the door**
+
+Every doctor is named on the [Our doctors](/en/nos-medecins) page, with their specialty, the languages they speak and their registration number at the Ordre National des Médecins. Ask for the name on the phone: it takes a minute to check.
+
+**In every neighbourhood, depending on the hour**
+
+Casablanca is large, and the hour matters more than the distance. Boulevard Zerktouni, the approaches to the Corniche and the city centre slow down at peak times, as they do on some weekends around the shopping areas and the seafront. At night the same journeys are often faster. The arrival time you are given takes that into account.
+
+An older building with no lift, a residence with a guard, a villa set back from the street: access changes from one neighbourhood to the next. Give the floor, the entry code and a number you can be reached on when you call; that is where the most time is saved. The neighbourhoods listed below each have their own page, with their landmarks.
+
+**When to call 141 or 15 first**
+
+Chest pain, difficulty breathing, loss of consciousness, heavy bleeding, a serious accident: call 141 (SAMU) or 15 (Civil Protection) straight away. A home visit is for what cannot wait until tomorrow, not for what cannot wait ten minutes.`,
     },
     rabat: {
       name: "Rabat",

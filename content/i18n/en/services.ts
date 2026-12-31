@@ -1,4 +1,5 @@
 import type { TranslationPart } from "../types";
+import { ambulanceFleet, enList } from "../../ambulance";
 
 /** English service pages (/en/{service}). */
 export const services: TranslationPart = {
@@ -10,7 +11,9 @@ export const services: TranslationPart = {
         "A 24/7 ambulance, urgent calls and nights included, for someone whose condition does not allow an ordinary vehicle — to a hospital or clinic emergency department, between two facilities, or home again. Requests are made by phone, and the waiting time is given before departure.",
       body: `Our ambulance runs 24/7, urgent calls included: day or night, at weekends and on public holidays, one call is enough for a vehicle to leave, and the waiting time is given on the phone according to the hour and the destination.
 
-It carries someone who cannot travel in an ordinary vehicle, whether the journey is pressing or planned: a patient who has to get to a hospital or clinic emergency department, an older person who has fallen and cannot get up, an urgent transfer between two facilities, but also a test at a set time, a return home after a hospital stay, or a transfer to a clinic with equipment the first one does not have. The journey is by road, within Morocco.
+Our ${ambulanceFleet.vehicles} ambulances leave from two bases, central Casablanca and Dar Bouazza. They cover trips within the city as well as long distances: Rabat, Marrakech, Agadir or Mohammed V airport. On board, a trained crew; a nurse can travel with the patient, and one of our doctors can make the journey on request. Equipment of the medicalised ambulance: ${enList(ambulanceFleet.medicalised.en)}.
+
+The ambulance carries someone who cannot travel in an ordinary vehicle, whether the journey is pressing or planned: a patient who has to get to a hospital or clinic emergency department, an older person who has fallen and cannot get up, an urgent transfer between two facilities, but also a test at a set time, a return home after a hospital stay, or a transfer to a clinic with equipment the first one does not have. The journey is by road, within Morocco.
 
 Only one situation calls for the public emergency services first: a life-threatening emergency. If someone is no longer breathing normally, has lost consciousness, is bleeding heavily or has just had a serious accident, call 141 (SAMU) or 15 (Civil Protection) straight away: their teams have the resuscitation equipment and the priority on the road that are needed.
 
@@ -24,7 +27,7 @@ For scheduled transport — a test at a set time, a discharge from hospital that
 
 **How much does a private ambulance cost?**
 
-There is no single fee, and a price given without knowing the journey would mean nothing. What a medical transport costs depends on a few specific things, which are exactly what you are asked on the phone: the distance between the starting point and the destination, the type of transport — patient sitting or lying down, standard or medically equipped — the equipment needed during the journey, such as oxygen or an infusion already running, and the access conditions at both ends, which change how the transport is organised.
+Within Casablanca, a trip starts at ${ambulanceFleet.fromPrice.amountMad} MAD. Beyond that there is no single fee, and a price given without knowing the journey would mean nothing. What a medical transport costs depends on a few specific things, which are exactly what you are asked on the phone: the distance between the starting point and the destination, the type of transport — patient sitting or lying down, standard or medically equipped — the equipment needed during the journey, such as oxygen or an infusion already running, and the access conditions at both ends, which change how the transport is organised.
 
 Once those are known, the fee is given before departure, so that nothing is discovered on arrival. If a return journey is planned — after a test, for example — ask for the outward and return amounts together, before you confirm.`,
     },
@@ -33,9 +36,15 @@ Once those are known, the fee is given before departure, so that nothing is disc
       shortDescription: "A nurse at your home: injections, dressings, infusions and nursing follow-up.",
       intro:
         "A nurse can come to your home to carry out the care your doctor has prescribed, without you having to go to a practice or a clinic. That is particularly useful for care repeated over several days, or for someone who finds travelling difficult.",
-      body: `Home nursing care covers the everyday procedures a nurse carries out on a doctor's prescription: injections, setting up and monitoring an infusion, dressings and changes of dressings, taking vital signs, help with keeping to a treatment. The nurse works from the prescription written by the doctor — they do not prescribe themselves and do not change a treatment that is under way.
+      body: `**What does a nurse do at home?**
+
+Home nursing care covers the everyday procedures a nurse carries out on a doctor's prescription: injections, setting up and monitoring an infusion, dressings and changes of dressings, taking vital signs, help with keeping to a treatment. The nurse works from the prescription written by the doctor — they do not prescribe themselves and do not change a treatment that is under way.
+
+**Who is it for?**
 
 This kind of care is above all for situations where travelling is the real obstacle: an older person with reduced mobility, a patient convalescing after a hospital stay, someone laid up by a fracture or an operation, or simply a treatment that needs a daily visit for several days. Having the nurse come then avoids a repeated round trip which, over a week of care, becomes a disproportionate burden.
+
+**Arranging the visits**
 
 How it works is simple. You call and say what care has been prescribed and where you are; the prescription is needed, because it determines what is to be done. The nurse confirms the visit and comes with the necessary equipment. At each visit they write down what was done, which keeps things continuous if several visits are planned or if another professional takes over.
 
@@ -43,7 +52,11 @@ A few things prepared in advance make the visit smoother. The prescription shoul
 
 When several visits are planned, the time is agreed at the first one so that it fits the household's routine rather than disrupting it. That matters for long treatments: care booked at an inconvenient hour ends up being missed, and irregularity is precisely what a home visit is supposed to prevent.
 
+**What the nurse does not replace**
+
 Home care does not replace the medical consultation that prescribed it, nor follow-up by the regular doctor. If the person's condition changes during the course of care, it is the doctor who should be asked to reassess the situation — the nurse can flag it, but the medical decision is the doctor's.
+
+**The fee**
 
 The fee depends on the procedures prescribed and the number of visits; it is given on the phone before anything is done, as it is for home consultations. In a life-threatening emergency this service is not the right answer: contact the emergency services directly.`,
     },

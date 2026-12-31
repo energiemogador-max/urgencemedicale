@@ -1,18 +1,43 @@
 import type { TranslationPart } from "../types";
+import { ambulanceFleet, enList } from "../../ambulance";
 
 /** English service x city pages (/en/{service}/{city}). */
 export const serviceCities: TranslationPart = {
   serviceCities: {
     "soins-infirmiers-a-domicile/casablanca": {
       intro:
-        "A nurse comes to your home in Casablanca to carry out the care your doctor has prescribed. In a city where crossing the conurbation for a daily dressing costs more time than the dressing itself, that is often the simplest answer.",
-      body: `Casablanca is the largest of the cities this service covers, and that is exactly what makes home care useful here. A treatment that needs a daily injection for a week means seven round trips; depending on whether you live in Ain Sebaâ, Sidi Maarouf or Hay Hassani, each one can take an hour at peak times. The nurse who comes to you removes that journey.
+        "A home nurse in Casablanca for an injection, a dressing or an infusion, on prescription. The nurse comes at the agreed time, once or every day. The fee is given on the phone, before the first visit.",
+      body: `**What a nurse does at your home**
 
-The care carried out is what the prescription says: injections, setting up and monitoring an infusion, changing dressings, taking vital signs, supporting a patient in keeping to a treatment. The nurse applies the doctor's prescription; they do not change it.
+The nurse carries out what the prescription says, without changing any of it:
 
-How densely Casablanca is built matters for the visit. Many buildings have an entry code or a guard, and some older central districts have no lift. Giving the floor, the access code and a number you can be reached on when you call avoids losing time at the door, which counts all the more when several visits are planned in the week.
+- injections, a single one or a series over several days;
+- infusions: setting up, then monitoring;
+- dressings after an operation or for a wound to follow, changed as often as prescribed;
+- vital signs: blood pressure, temperature, oxygen saturation;
+- support with a treatment, so that it is taken as the doctor intended.
 
-For patients leaving hospital in one of the city's facilities, home care provides continuity between discharge and recovery, without a return to the facility for every dressing. The fee depends on the procedures prescribed and the number of visits, and is given before the first one.`,
+No prescription yet? A [doctor can come to your home in Casablanca](/en/medecin-a-domicile/casablanca) first, examine the person and write one. For lab work, see [blood tests at home](/en/prise-de-sang-domicile/casablanca).
+
+**Injections, dressings, infusions: what to plan for**
+
+A daily injection for a week means seven round trips. Depending on whether you live in Ain Sebaâ, Sidi Maarouf or Hay Hassani, each one can take an hour at peak times: the nurse who comes to you removes that journey.
+
+A dressing after an operation is mostly about regularity. Keep the discharge prescription or the surgical report to hand: the nurse works from it, and flags anything that needs the doctor's opinion.
+
+An infusion has to be prepared. The prescribed product and equipment must be available, the time agreed, and the person settled comfortably for the whole duration. Describe the prescription on the phone: you are told what to get ready before the first visit.
+
+**In every neighbourhood of Casablanca**
+
+The nurse travels across the whole city, from the centre to the furthest districts. Access matters when visits are organised: many buildings have an entry code or a guard, and some older central districts have no lift. Giving the floor, the code and a number you can be reached on when you call avoids losing time at the door, especially when several visits are planned in the week. Around the city, the same service exists in [Bouskoura](/en/soins-infirmiers-a-domicile/bouskoura), [Dar Bouazza](/en/soins-infirmiers-a-domicile/dar-bouazza) and [Mohammedia](/en/soins-infirmiers-a-domicile/mohammedia).
+
+**After a hospital stay**
+
+For a patient leaving a clinic or hospital in the city, home care bridges the gap between discharge and recovery, without a return to the facility for every dressing. [Medical follow-up after hospital](/en/suivi-post-hospitalisation) can be added to it.
+
+**What a home nurse costs in Casablanca**
+
+There is no single price: it depends on the care prescribed and the number of visits. Call with the prescription in front of you: the amount is given on the phone, before the first visit, and you confirm knowing it.`,
     },
     "soins-infirmiers-a-domicile/rabat": {
       intro:
@@ -61,15 +86,38 @@ Many households have moved to the commune recently and do not yet have a regular
 Visits can be arranged at a regular time, which matters for a treatment whose timing is set by the prescription. The price takes account of the procedures to be carried out and the number of visits planned; you are told it before the first one begins.`,
     },
     "ambulance/casablanca": {
-      intro:
-        "An ambulance in Casablanca 24/7, urgent calls and nights included, to or from a health facility, with a vehicle suited to the patient's condition. The waiting time and the fee are given on the phone, before departure.",
-      body: `Medical transport answers a specific need: moving someone who cannot travel in an ordinary vehicle. A patient who has to reach an emergency department in the middle of the night, a discharge from hospital with a patient who cannot sit up, a transfer between two facilities for a test, a planned admission, a return home after an operation — these are journeys where lying down, having a trained attendant and an equipped vehicle change everything.
+      intro: `An ambulance in Casablanca from ${ambulanceFleet.fromPrice.amountMad} MAD, 24/7, for urgent calls or booked trips, to a hospital, a clinic or home. The waiting time and the exact fee are given on the phone, before departure.`,
+      body: `**A private ambulance in Casablanca, at any hour**
+
+Medical transport answers a specific need: moving someone who cannot travel in an ordinary vehicle. A patient who has to reach an emergency department in the middle of the night, a discharge from hospital with a patient who cannot sit up, a transfer between two facilities for a test, a planned admission, a return home after an operation — these are journeys where lying down, having a trained attendant and an equipped vehicle change everything.
+
+**Standard or medicalised ambulance**
+
+On board, a trained crew. A nurse can travel with the patient, and one of our doctors can ride along on request, for a medicalised transport. Equipment of the medicalised ambulance: ${enList(ambulanceFleet.medicalised.en)}. The fee for a medicalised transport is given on the phone, before departure.
+
+**In every neighbourhood of Casablanca**
+
+Our ${ambulanceFleet.vehicles} ambulances leave from two bases, central Casablanca and Dar Bouazza, and travel across the whole city: in the east, Sidi Bernoussi, Ain Sebaâ, Sidi Moumen, Hay Mohammadi, Roches Noires, Moulay Rachid and Ben M'Sick; in the centre, Maarif, Gauthier, Racine, Bourgogne, Belvédère, Derb Sultan, Sidi Belyout and Mers Sultan; in the south and west, Anfa, Ain Diab, Oasis, Californie, Hay Hassani, Ain Chock, Sidi Othmane, Sidi Maarouf and Beauséjour. Outside the city, the same ambulance serves [Bouskoura](/en/ambulance/bouskoura), [Dar Bouazza](/en/ambulance/dar-bouazza) and [Mohammedia](/en/ambulance/mohammedia).
 
 Casablanca sets its own constraints. The conurbation stretches over tens of kilometres and a journey between Ain Sebaâ and Sidi Maarouf is nothing like the same distance elsewhere in duration. At peak times the route matters as much as the distance, which is why the exact destination is asked for when you call rather than at departure.
 
+**Access to the home: say it when you call**
+
 Access to the home is the other variable. Many buildings in the centre and the older districts have no lift, or one too narrow for a stretcher. Some streets do not allow a vehicle to park at the door. Saying which floor, whether there is a lift, and whether the patient can come down sitting or must be carried, means the right vehicle and team are sent first time.
 
+**What you are asked on the phone**
+
 The useful details when you call are always the same: the full address with the floor, the destination facility, whether the patient can sit up, whether they are on oxygen or have an infusion running, and a number you can be reached on.
+
+**Long distances and the airport**
+
+The ambulance does not stop at the city limits. It also covers transfers to Rabat, Marrakech, Agadir or another city in Morocco, and trips to Mohammed V airport, for a patient catching a flight or arriving in Casablanca. For a long journey, give the arrival address and the time the patient is expected there when you call: the departure is set around both, and the fee is given before leaving.
+
+**How much does an ambulance cost in Casablanca?**
+
+Within Casablanca, an ambulance trip starts at ${ambulanceFleet.fromPrice.amountMad} MAD. The exact fee depends on the distance, whether the patient travels sitting or lying down, the equipment needed during the journey and the access conditions at both addresses. It is given on the phone, before departure, and does not change on arrival.
+
+**In an emergency, day or night**
 
 For an urgent transport, the ambulance leaves at any hour, day or night. Only one situation calls for the emergency services first: a life-threatening one — chest pain, difficulty breathing, loss of consciousness, heavy bleeding, the aftermath of a serious accident. Then call 141 (SAMU) or 15 (Civil Protection) straight away: they have resuscitation equipment and priority on the road.`,
     },

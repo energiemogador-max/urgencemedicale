@@ -68,7 +68,7 @@ Un transfert entre deux villes avec une surveillance pendant le trajet : la dist
 
 **Méfiez-vous d'un prix flou**
 
-Un prix annoncé « à partir de » sans connaître le trajet, ou un supplément découvert à l'arrivée, sont des signaux à prendre au sérieux. Un service sérieux vous donne un montant pour le trajet exact, avec ce qu'il comprend, avant de confirmer le départ.
+Un prix « à partir de » n'est qu'un point de départ, le nôtre compris. Ce qui compte, c'est le montant pour votre trajet exact, avec ce qu'il comprend, donné avant que vous ne confirmiez. Un service qui refuse de l'annoncer, ou un supplément découvert à l'arrivée, sont des signaux à prendre au sérieux.
 
 **Payer le juste prix**
 

@@ -37,3 +37,10 @@ export const pricing: Pricing = {
     },
   ],
 };
+
+/** The day and weekend rate, the "from" price quoted inside texts. Fails the build rather than print a blank. */
+export const dayPriceMad: string = (() => {
+  const tier = pricing.tiers.find((t) => t.slug === "jour-weekend");
+  if (!tier) throw new Error("content/pricing.ts: the day rate (jour-weekend) is missing");
+  return tier.amountMad;
+})();

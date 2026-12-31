@@ -31,8 +31,7 @@ export const SERVICE_CITY_DRAFTS: Partial<Record<string, { intro: string; body: 
    * file may state, the Casablanca starting price (content/ambulance.ts).
    */
   "ambulance:casablanca": {
-    intro:
-      "Une ambulance à Casablanca 24h/24, y compris en urgence et la nuit, vers ou depuis un établissement de santé, avec un véhicule adapté à l'état du patient. Le délai et le tarif vous sont annoncés au téléphone, avant le départ.",
+    intro: `Une ambulance à Casablanca dès ${ambulanceFleet.fromPrice.amountMad} MAD, 24h/24, en urgence ou sur rendez-vous, vers un hôpital, une clinique ou le domicile. Le délai et le prix exact vous sont annoncés au téléphone, avant le départ.`,
     body: `**Une ambulance privée à Casablanca, à toute heure**
 
 Le transport sanitaire répond à un besoin précis : déplacer une personne qui ne peut pas prendre un véhicule ordinaire. Un patient à conduire aux urgences en pleine nuit, une sortie d'hospitalisation avec un patient qui ne tient pas assis, un transfert entre deux établissements pour un examen, une admission programmée, un retour à domicile après une intervention — ce sont des trajets où la position allongée, la présence d'un accompagnant formé et un véhicule équipé changent tout.
@@ -80,16 +79,47 @@ Les transferts entre Rabat et Casablanca sont fréquents, notamment vers des str
 
 En urgence, l'ambulance part à toute heure. Devant une détresse vitale, en revanche, appelez immédiatement le 141 (SAMU) ou le 15 (Protection civile), qui disposent des moyens de réanimation.`,
   },
+  /*
+   * Sectioned on 2026-12-31. "infirmier à domicile casablanca" was at position
+   * 69 (Search Console), and the rivals above us answer injection, pansement
+   * and perfusion one by one. They stay sections of this page, not pages of
+   * their own (see content/services.ts). Every act and every piece of advice
+   * below was already on the service page or in the nursing guide.
+   */
   "soins-infirmiers-a-domicile:casablanca": {
     intro:
-      "Un infirmier se déplace à votre domicile à Casablanca pour réaliser les soins prescrits par votre médecin. Dans une ville où traverser l'agglomération pour un pansement quotidien coûte plus de temps que le soin lui-même, c'est souvent la solution la plus simple.",
-    body: `Casablanca est la plus étendue des villes couvertes par ce service, et c'est précisément ce qui rend les soins à domicile utiles ici. Un traitement qui demande une injection quotidienne pendant une semaine représente sept allers-retours ; selon que l'on habite Ain Sebaâ, Sidi Maarouf ou Hay Hassani, chacun peut prendre une heure aux heures de pointe. L'infirmier qui se déplace supprime ce trajet.
+      "Un infirmier à domicile à Casablanca pour une injection, un pansement ou une perfusion, sur ordonnance. Il passe chez vous à l'heure convenue, une seule fois ou tous les jours. Le tarif vous est annoncé au téléphone, avant le premier passage.",
+    body: `**Les soins qu'un infirmier fait chez vous**
 
-Les soins réalisés sont ceux que porte l'ordonnance : injections, pose et surveillance de perfusion, réfection de pansements, prise de constantes, suivi de l'observance d'un traitement. L'infirmier applique la prescription du médecin, il ne la modifie pas.
+Il réalise ce que porte l'ordonnance, sans rien y changer :
 
-La densité du bâti casablancais compte dans l'organisation du passage. Beaucoup d'immeubles fonctionnent avec un digicode ou un gardien, et certains quartiers anciens du centre n'ont pas d'ascenseur. Donner l'étage, le code d'accès et un numéro joignable au moment de l'appel évite de perdre du temps devant la porte, ce qui compte d'autant plus quand plusieurs passages sont prévus dans la semaine.
+- injection, une seule ou une série sur plusieurs jours ;
+- perfusion : la pose, puis la surveillance ;
+- pansement après une opération ou pour une plaie à suivre, refait au rythme prescrit ;
+- prise de constantes : tension, température, saturation ;
+- suivi d'un traitement, pour qu'il soit pris comme le médecin l'a prévu.
 
-Pour les patients qui sortent d'une hospitalisation dans l'une des structures de l'agglomération, les soins à domicile assurent la continuité entre la sortie et le rétablissement, sans imposer un retour en établissement pour chaque pansement. Le tarif dépend des actes prescrits et du nombre de passages, et vous est communiqué avant la première intervention.`,
+Pas encore d'ordonnance ? Un [médecin à domicile à Casablanca](/medecin-a-domicile/casablanca) peut venir d'abord, examiner la personne et la rédiger. Pour une analyse, voyez la [prise de sang à domicile](/prise-de-sang-domicile/casablanca).
+
+**Injection, pansement, perfusion : ce qu'il faut prévoir**
+
+Une injection quotidienne pendant une semaine représente sept allers-retours. Selon que l'on habite Ain Sebaâ, Sidi Maarouf ou Hay Hassani, chacun peut prendre une heure aux heures de pointe : l'infirmier qui se déplace supprime ce trajet.
+
+Un pansement après une opération demande surtout de la régularité. Gardez à portée de main l'ordonnance de sortie ou le compte-rendu opératoire : l'infirmier s'y réfère, et il signale ce qui mérite l'avis du médecin.
+
+Une perfusion se prépare. Le produit et le matériel prescrits doivent être disponibles, l'horaire convenu, et la personne installée confortablement pour toute la durée. Décrivez l'ordonnance au téléphone : on vous dit ce qu'il faut réunir avant le premier passage.
+
+**Dans tous les quartiers de Casablanca**
+
+L'infirmier se déplace dans toute la ville, du centre aux quartiers les plus éloignés. L'accès compte dans l'organisation : beaucoup d'immeubles fonctionnent avec un digicode ou un gardien, et certains quartiers anciens du centre n'ont pas d'ascenseur. L'étage, le code et un numéro joignable, donnés dès l'appel, évitent de perdre du temps devant la porte, surtout quand plusieurs passages sont prévus dans la semaine. Autour de la ville, le même service existe à [Bouskoura](/soins-infirmiers-a-domicile/bouskoura), [Dar Bouazza](/soins-infirmiers-a-domicile/dar-bouazza) et [Mohammedia](/soins-infirmiers-a-domicile/mohammedia).
+
+**Après une hospitalisation**
+
+Pour un patient qui sort d'une clinique ou d'un hôpital de l'agglomération, les soins à domicile font le lien entre la sortie et le rétablissement, sans retour en établissement pour chaque pansement. Un [suivi médical après l'hospitalisation](/suivi-post-hospitalisation) peut s'y ajouter.
+
+**Le tarif d'un infirmier à domicile à Casablanca**
+
+Il n'y a pas de prix unique : il dépend des soins prescrits et du nombre de passages. Appelez avec l'ordonnance sous les yeux : le montant vous est annoncé au téléphone, avant le premier passage, et vous confirmez en le connaissant.`,
   },
   "soins-infirmiers-a-domicile:rabat": {
     intro:

@@ -121,10 +121,15 @@ export function Hero({
         />
       </picture>
 
-      {/* Phones: the photo band fades into navy before the type starts. */}
+      {/*
+        Phones: the photo band fades into navy before the type starts. Two
+        pixels taller than the photo: at the same height, rounding on some
+        screens left the photo's last row uncovered, a thin line drawn across
+        the headline.
+      */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 -z-10 h-72 bg-gradient-to-b from-primary/25 via-primary/60 to-primary sm:h-80 lg:hidden"
+        className="absolute inset-x-0 top-0 -z-10 h-[calc(18rem+2px)] bg-gradient-to-b from-primary/25 via-primary/60 to-primary sm:h-[calc(20rem+2px)] lg:hidden"
       />
       {/* Desktop: solid navy under the type, fading over the photo's left edge. */}
       <div

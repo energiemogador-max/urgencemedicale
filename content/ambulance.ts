@@ -46,6 +46,14 @@ export const ambulanceFleet = {
   },
 } as const;
 
+/** The same list for running text in English ("a, b and c") and Arabic ("a، b وc"). */
+export function enList(items: readonly string[]): string {
+  return items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+}
+export function arList(items: readonly string[]): string {
+  return items.length < 2 ? items.join("") : `${items.slice(0, -1).join("، ")} و${items[items.length - 1]}`;
+}
+
 /** "a, b et c": a French list for running text. */
 export function frList(items: readonly string[]): string {
   return items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} et ${items[items.length - 1]}`;

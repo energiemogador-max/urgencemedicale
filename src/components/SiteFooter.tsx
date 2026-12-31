@@ -145,7 +145,7 @@ export function SiteFooter({
           {/*
             Specialties and services share a column rather than the footer
             going to five: five columns at max-w-5xl leaves each too narrow
-            for names like "Soins infirmiers à domicile".
+            for names like "Ambulance et transport médicalisé".
           */}
           <div className="space-y-8">
             <section>

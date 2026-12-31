@@ -51,7 +51,7 @@ export function cityHubMetadata(citySlug: string, locale: Locale = "fr"): Metada
   const price = `${a.content.pricing.tiers[0]?.amountMad} ${t.currency}`;
   const range = t.range(a.content.business.defaultResponseTimeMinutes);
   return pageMetadata({
-    title: t.meta.cityHub(city.name),
+    title: t.meta.cityHub(city.name, price),
     description: t.meta.cityDescription(city.name, range, price, everyDoctorSpeaks("Anglais")),
     path: paths.cityHub(city.slug),
     locale,

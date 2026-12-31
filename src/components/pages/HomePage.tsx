@@ -86,11 +86,17 @@ const TEXT: Record<Locale, HomeText> = {
     metaTitle: "Médecin à domicile 24h/24 Casablanca, Rabat",
     metaDescription: (r, p) =>
       `Besoin d'un SOS médecin à Casablanca ou Rabat ? Un médecin inscrit à l'Ordre vient chez vous en ${r} min, 24h/24, dès ${p}.`,
-    heroTitle: ["L'urgence", "médicale"],
+    /*
+     * Says "médecin à domicile", the words people type: the headline read
+     * "L'urgence médicale à domicile" and never named a doctor (2026-12-31).
+     * "Urgence médicale" opens the lead instead, because the brand searches
+     * ("urgence médicale", position 4.9) are the ones that click.
+     */
+    heroTitle: ["Médecin", "à domicile"],
     heroTailOnOwnLine: true,
-    heroAccent: "à domicile,",
+    heroAccent: "en urgence,",
     heroLead: (c) =>
-      `Un médecin inscrit à l'Ordre National des Médecins se déplace chez vous à ${c}. Le tarif applicable vous est annoncé au téléphone avant que vous ne confirmiez la visite.`,
+      `Urgence médicale, de jour comme de nuit : un médecin inscrit à l'Ordre National des Médecins vient chez vous à ${c}. Le tarif applicable vous est annoncé au téléphone avant que vous ne confirmiez la visite.`,
     citySeparator: ", ",
     imageAlt: "Médecin en blouse blanche avec un stéthoscope",
     featDoctors: "Médecins",
@@ -99,7 +105,7 @@ const TEXT: Record<Locale, HomeText> = {
     featLanguages: "Langues",
     featSpoken: (n) => `${n} parlées`,
     dayNight: (d, n, c) => `Jour ${d} · nuit ${n} ${c}`,
-    quick: ["Urgences médicales", "Consultation à domicile", "Soins infirmiers", "Suivi personnalisé"],
+    quick: ["Urgences médicales", "Médecin à domicile Casablanca", "Infirmier à domicile", "Ambulance Casablanca"],
     stepsTitle: "Comment ça se passe",
     stepsLead: "Trois étapes, sans salle d'attente et sans mauvaise surprise sur le tarif.",
     steps: [
@@ -151,7 +157,7 @@ const TEXT: Record<Locale, HomeText> = {
     featLanguages: "Languages",
     featSpoken: (n) => `${n} spoken`,
     dayNight: (d, n, c) => `Day ${d} · night ${n} ${c}`,
-    quick: ["Medical emergencies", "Home consultation", "Nursing care", "Ongoing follow-up"],
+    quick: ["Medical emergencies", "Home doctor in Casablanca", "Home nurse", "Ambulance in Casablanca"],
     stepsTitle: "How a visit works",
     stepsLead: "Three steps, no waiting room and no surprise on the fee.",
     steps: [
@@ -187,9 +193,9 @@ const TEXT: Record<Locale, HomeText> = {
     metaTitle: "طبيب في المنزل بالدار البيضاء والرباط 24/7",
     metaDescription: (r, p) =>
       `هل تحتاج إلى طبيب في المنزل بالدار البيضاء أو الرباط؟ يأتي إلى منزلك طبيب مسجل في الهيئة خلال ${r} دقيقة، 24/7، ابتداءً من ${p}.`,
-    heroTitle: ["الرعاية الطبية", "العاجلة"],
-    heroTailOnOwnLine: false,
-    heroAccent: "في منزلك،",
+    heroTitle: "طبيب في المنزل",
+    heroTailOnOwnLine: true,
+    heroAccent: "للحالات المستعجلة،",
     heroLead: (c) =>
       `يتنقل إلى منزلك طبيب مسجل في الهيئة الوطنية للطبيبات والأطباء، في ${c}. ونخبرك بالسعر المطبق عبر الهاتف قبل أن تؤكد الزيارة.`,
     citySeparator: "، ",
@@ -200,7 +206,7 @@ const TEXT: Record<Locale, HomeText> = {
     featLanguages: "اللغات",
     featSpoken: (n) => `${n} لغات`,
     dayNight: (d, n, c) => `النهار ${d} · الليل ${n} ${c}`,
-    quick: ["المستعجلات الطبية", "استشارة في المنزل", "العلاجات التمريضية", "التتبع الطبي"],
+    quick: ["المستعجلات الطبية", "طبيب في المنزل بالدار البيضاء", "ممرض في المنزل", "إسعاف الدار البيضاء"],
     stepsTitle: "كيف تجري الزيارة",
     stepsLead: "ثلاث خطوات، بلا قاعة انتظار وبلا مفاجأة في السعر.",
     steps: [
@@ -248,7 +254,7 @@ const QUICK_ICONS = [
   "M13 2 4 14h7l-1 8 9-12h-7l1-8Z",
   "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z",
   "M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11Z",
-  "M8 3v4M16 3v4M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm4 9 2 2 4-4",
+  "M5 17H3V7a1 1 0 0 1 1-1h10v11H9M14 10h4l3 3.5V17h-2M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM8.5 8.5v4M6.5 10.5h4",
 ];
 
 export function HomePage({ locale = "fr" }: { locale?: Locale }) {
@@ -266,11 +272,17 @@ export function HomePage({ locale = "fr" }: { locale?: Locale }) {
   const day = pricing.tiers[0]?.amountMad ?? "";
   const night = pricing.tiers[1]?.amountMad ?? "";
 
+  /*
+   * The first links under the headline go to the pages that must bring calls,
+   * labelled with the words people search. The two Casablanca pages are named
+   * with their city, so nobody in Rabat is sent there by surprise; the other
+   * cities have their own section below.
+   */
   const quick = [
     paths.specialtyHub("urgentiste"),
-    paths.specialtyHub("generaliste"),
+    paths.cityHub("casablanca"),
     paths.service("soins-infirmiers-a-domicile"),
-    paths.service("suivi-medical-personnalise"),
+    paths.serviceCity("ambulance", "casablanca"),
   ].map((href, i) => ({ href: L(href), label: x.quick[i], d: QUICK_ICONS[i] }));
 
   return (

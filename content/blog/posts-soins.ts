@@ -365,13 +365,14 @@ Dites-le au moment de l'appel, avec l'ordonnance de chacun : le passage peut êt
     links: [
       { href: "/prise-de-sang-domicile", label: "Prise de sang à domicile" },
       { href: "/prise-de-sang-domicile/casablanca", label: "Prise de sang à domicile à Casablanca" },
-      { href: "/soins-infirmiers-a-domicile", label: "Soins infirmiers à domicile" },
+      { href: "/soins-infirmiers-a-domicile", label: "Infirmier à domicile" },
     ],
   },
   {
     slug: "soins-infirmiers-a-domicile-ordonnance",
-    title: "Infirmier à domicile : quels soins, quelle ordonnance, comment s'organiser",
-    metaTitle: "Infirmier à domicile : soins et ordonnance",
+    title: "Soins infirmiers à domicile : quels soins, quelle ordonnance, comment s'organiser",
+    // Not "Infirmier à domicile": that search belongs to /soins-infirmiers-a-domicile and its city pages (2026-12-31).
+    metaTitle: "Soins infirmiers : faut-il une ordonnance ?",
     description:
       "Injections, perfusions, pansements, constantes : les soins infirmiers possibles à domicile, l'ordonnance, et l'organisation des passages.",
     published: "2026-10-07",
@@ -455,7 +456,7 @@ Il n'y a pas de tarif unique : il dépend des soins prescrits, de leur fréquenc
       },
     ],
     links: [
-      { href: "/soins-infirmiers-a-domicile", label: "Soins infirmiers à domicile" },
+      { href: "/soins-infirmiers-a-domicile", label: "Infirmier à domicile" },
       { href: "/soins-infirmiers-a-domicile/casablanca", label: "Infirmier à domicile à Casablanca" },
       { href: "/suivi-medical-personnalise", label: "Suivi médical personnalisé" },
     ],

@@ -9,7 +9,8 @@ import { FaqBlock } from "@/components/FaqBlock";
 import { Breadcrumbs, CardLink, LinkGrid, Section } from "@/components/ui";
 import { PageHero } from "@/components/PageHero";
 import { AmbulanceVisuals } from "@/components/AmbulanceVisuals";
-import { AmbulanceFleet } from "@/components/AmbulanceFleet";
+import { AmbulanceFleet, ambulanceHeroFacts } from "@/components/AmbulanceFleet";
+import { ambulanceFleet } from "@content/ambulance";
 import { api } from "@/lib/locale-content";
 import { paths } from "@/lib/urls";
 import { faqs } from "@/lib/faqs";
@@ -36,6 +37,9 @@ export function ServiceCityPage({
   const { content, getTrustBlockProps } = api(locale);
   const t = dict(locale);
   const L = (p: string) => localizedPath(p, locale);
+  const isAmbulance = service.slug === "ambulance";
+  /* The one published ambulance price is for trips inside this one city. */
+  const hasAmbulancePrice = isAmbulance && city.slug === ambulanceFleet.fromPrice.citySlug;
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-10">
@@ -65,16 +69,20 @@ export function ServiceCityPage({
         phoneDisplay={content.business.phoneDisplay}
         phoneHref={content.business.phoneHref}
         whatsappHref={toWhatsAppHref(content.business.whatsappNumber)}
-        facts={[
-          { label: t.facts.zone, value: city.name },
-          { label: t.facts.availability, value: t.hours247 },
-          { label: t.facts.fee, value: t.facts.feeBeforeIntervention },
-        ]}
+        facts={
+          isAmbulance
+            ? ambulanceHeroFacts(locale, hasAmbulancePrice)
+            : [
+                { label: t.facts.zone, value: city.name },
+                { label: t.facts.availability, value: t.hours247 },
+                { label: t.facts.fee, value: t.facts.feeBeforeIntervention },
+              ]
+        }
       />
       <TrustBlock locale={locale} {...getTrustBlockProps()} responseTimeMinutes={undefined} />
-      {service.slug === "ambulance" && (
+      {isAmbulance && (
         <>
-          <AmbulanceFleet locale={locale} />
+          <AmbulanceFleet locale={locale} heroShows={hasAmbulancePrice ? "price-crew-fleet" : "crew-fleet"} />
           <AmbulanceVisuals locale={locale} />
         </>
       )}

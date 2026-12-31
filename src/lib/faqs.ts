@@ -4,7 +4,7 @@ import { EMERGENCY_NUMBERS } from "@/lib/emergency";
 import { api } from "@/lib/locale-content";
 import type { Locale } from "@/lib/i18n";
 import { dict } from "@/lib/dictionaries";
-import { ambulanceFleet } from "@content/ambulance";
+import { ambulanceFleet, arList, enList, frList } from "@content/ambulance";
 
 /**
  * FAQ answers are assembled from values that already exist in the content
@@ -127,13 +127,38 @@ const FR: FaqText = {
    * positions 62-70 with no page answering them. The answer states what the
    * price depends on and when it is given. Its one amount is the Casablanca
    * starting price the operator set on 2026-12-31 (content/ambulance.ts).
+   *
+   * Nursing gets it too, with no amount: the operator has not published one,
+   * so the answer says what it depends on and when it is given.
    */
   serviceExtra: {
+    "soins-infirmiers-a-domicile": [
+      {
+        question: "Combien coûte un infirmier à domicile ?",
+        answer:
+          "Cela dépend des soins prescrits et du nombre de passages : une injection unique et un pansement à refaire plusieurs jours de suite n'ont pas le même tarif. Dites au téléphone ce que porte l'ordonnance : le montant vous est annoncé avant le premier passage, et rien ne commence sans votre accord.",
+      },
+      {
+        question: "L'infirmier peut-il venir tous les jours ?",
+        answer:
+          "Oui, selon ce que prévoit l'ordonnance. Les horaires de passage sont convenus dès le premier appel, à heure régulière quand le traitement le demande.",
+      },
+    ],
     ambulance: [
       {
         question: "Combien coûte une ambulance privée ?",
         answer:
           `Dans Casablanca, un transport commence à ${ambulanceFleet.fromPrice.amountMad} MAD. Au-delà, il n'y a pas de tarif unique : le montant dépend de la distance, du type de transport (patient assis ou allongé, transport simple ou médicalisé), du matériel nécessaire pendant le trajet et des conditions d'accès au départ et à l'arrivée. Il vous est annoncé au téléphone avant le départ.`,
+      },
+      {
+        question: "Qui accompagne le patient dans l'ambulance ?",
+        answer:
+          `Un ambulancier formé. Un infirmier peut accompagner le patient, et l'un de nos médecins peut monter à bord sur demande. L'ambulance médicalisée est équipée ainsi : ${frList(ambulanceFleet.medicalised.fr)}.`,
+      },
+      {
+        question: "L'ambulance fait-elle de longs trajets, ou l'aéroport ?",
+        answer:
+          "Oui : Rabat, Marrakech, Agadir ou une autre ville du Maroc, et l'aéroport Mohammed V. Donnez l'adresse d'arrivée et l'heure à laquelle le patient y est attendu ; le tarif vous est annoncé avant de partir.",
       },
     ],
   },
@@ -223,11 +248,33 @@ const EN: FaqText = {
     },
   }),
   serviceExtra: {
+    "soins-infirmiers-a-domicile": [
+      {
+        question: "How much does a home nurse cost?",
+        answer:
+          "It depends on the care prescribed and the number of visits: a single injection and a dressing to change several days in a row do not cost the same. Read us the prescription on the phone: the amount is given before the first visit, and nothing starts without your agreement.",
+      },
+      {
+        question: "Can the nurse come every day?",
+        answer:
+          "Yes, according to what the prescription says. Visit times are agreed on the first call, at a regular hour when the treatment requires it.",
+      },
+    ],
     ambulance: [
       {
         question: "How much does a private ambulance cost?",
         answer:
           `Within Casablanca, a trip starts at ${ambulanceFleet.fromPrice.amountMad} MAD. Beyond that there is no single fee: the amount depends on the distance, the type of transport (patient sitting or lying down, standard or medically equipped), the equipment needed during the journey and the access conditions at both ends. It is quoted on the phone before departure.`,
+      },
+      {
+        question: "Who travels with the patient in the ambulance?",
+        answer:
+          `A trained crew. A nurse can travel with the patient, and one of our doctors can ride along on request. The medicalised ambulance carries: ${enList(ambulanceFleet.medicalised.en)}.`,
+      },
+      {
+        question: "Does the ambulance do long trips, or the airport?",
+        answer:
+          "Yes: Rabat, Marrakech, Agadir or another city in Morocco, and Mohammed V airport. Give the arrival address and the time the patient is expected there; the fee is quoted before leaving.",
       },
     ],
   },
@@ -317,11 +364,33 @@ const AR: FaqText = {
     },
   }),
   serviceExtra: {
+    "soins-infirmiers-a-domicile": [
+      {
+        question: "كم تكلف زيارة ممرض في المنزل؟",
+        answer:
+          "يتوقف ذلك على العلاجات الموصوفة وعدد الزيارات: فحقنة واحدة وضماد يُجدَّد عدة أيام متتالية ليس لهما السعر نفسه. اقرأ لنا الوصفة عبر الهاتف: يُعلن لك المبلغ قبل الزيارة الأولى، ولا يبدأ شيء دون موافقتك.",
+      },
+      {
+        question: "هل يمكن للممرض أن يأتي كل يوم؟",
+        answer:
+          "نعم، حسب ما تنص عليه الوصفة. ويُتفق على أوقات الزيارة منذ المكالمة الأولى، في ساعة قارة حين يتطلب العلاج ذلك.",
+      },
+    ],
     ambulance: [
       {
         question: "كم تكلف سيارة إسعاف خاصة؟",
         answer:
           `داخل الدار البيضاء، يبدأ النقل من ${ambulanceFleet.fromPrice.amountMad} درهم. وفي ما عدا ذلك لا يوجد سعر موحد: يتوقف المبلغ على المسافة، ونوع النقل (مريض جالس أو ممدد، نقل عادي أو مجهز طبيًا)، والمعدات اللازمة أثناء الرحلة، وظروف الوصول عند الانطلاق والوصول. ونعلنه لك عبر الهاتف قبل الانطلاق.`,
+      },
+      {
+        question: "من يرافق المريض في سيارة الإسعاف؟",
+        answer:
+          `مسعف مدرب. ويمكن لممرض أن يرافق المريض، كما يمكن لأحد أطبائنا أن يصعد معه عند الطلب. وتتوفر سيارة الإسعاف المجهزة طبيًا على: ${arList(ambulanceFleet.medicalised.ar)}.`,
+      },
+      {
+        question: "هل تقوم سيارة الإسعاف برحلات طويلة، أو نحو المطار؟",
+        answer:
+          "نعم: الرباط أو مراكش أو أكادير أو مدينة أخرى بالمغرب، ومطار محمد الخامس. أعطنا عنوان الوصول والساعة التي يُنتظر فيها المريض هناك؛ ويُعلن لك السعر قبل المغادرة.",
       },
     ],
   },

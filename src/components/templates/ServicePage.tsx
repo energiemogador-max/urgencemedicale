@@ -9,7 +9,7 @@ import { FaqBlock } from "@/components/FaqBlock";
 import { Breadcrumbs, CardLink, Section } from "@/components/ui";
 import { PageHero } from "@/components/PageHero";
 import { AmbulanceVisuals } from "@/components/AmbulanceVisuals";
-import { AmbulanceFleet } from "@/components/AmbulanceFleet";
+import { AmbulanceFleet, ambulanceHeroFacts } from "@/components/AmbulanceFleet";
 import { api } from "@/lib/locale-content";
 import { paths } from "@/lib/urls";
 import { faqs } from "@/lib/faqs";
@@ -32,6 +32,7 @@ export function ServicePage({
   const { content, getTrustBlockProps } = api(locale);
   const t = dict(locale);
   const L = (p: string) => localizedPath(p, locale);
+  const isAmbulance = service.slug === "ambulance";
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-10">
@@ -52,19 +53,23 @@ export function ServicePage({
         phoneDisplay={content.business.phoneDisplay}
         phoneHref={content.business.phoneHref}
         whatsappHref={toWhatsAppHref(content.business.whatsappNumber)}
-        facts={[
-          { label: t.facts.availability, value: t.hours247 },
-          { label: t.facts.request, value: t.facts.byPhone },
-          { label: t.facts.fee, value: t.facts.feeBeforeIntervention },
-        ]}
+        facts={
+          isAmbulance
+            ? ambulanceHeroFacts(locale, true)
+            : [
+                { label: t.facts.availability, value: t.hours247 },
+                { label: t.facts.request, value: t.facts.byPhone },
+                { label: t.facts.fee, value: t.facts.feeBeforeIntervention },
+              ]
+        }
       />
       {/* No response time here: that is the doctor's commitment, not this service's. */}
       <TrustBlock locale={locale} {...getTrustBlockProps()} responseTimeMinutes={undefined} />
       {/* Medical transport and evacuation use the same vehicles as the ambulance. */}
-      {(service.slug === "ambulance" || service.slug === "transport-medicalise" || service.slug === "evacuation-sanitaire") && (
-        <AmbulanceFleet locale={locale} />
+      {(isAmbulance || service.slug === "transport-medicalise" || service.slug === "evacuation-sanitaire") && (
+        <AmbulanceFleet locale={locale} heroShows={isAmbulance ? "price-crew-fleet" : "none"} />
       )}
-      {service.slug === "ambulance" && <AmbulanceVisuals locale={locale} />}
+      {isAmbulance && <AmbulanceVisuals locale={locale} />}
 
       <div className="mt-8">
         <Prose text={service.body} />

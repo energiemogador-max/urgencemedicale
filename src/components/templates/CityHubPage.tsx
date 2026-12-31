@@ -8,6 +8,7 @@ import { Prose } from "@/components/Prose";
 import { FaqBlock } from "@/components/FaqBlock";
 import { Breadcrumbs, CardLink, LinkGrid, Section } from "@/components/ui";
 import { PageHero } from "@/components/PageHero";
+import { PriceBoard } from "@/components/PriceBoard";
 import { api } from "@/lib/locale-content";
 import { paths } from "@/lib/urls";
 import { faqs } from "@/lib/faqs";
@@ -93,6 +94,20 @@ export function CityHubPage({
         ]}
       />
       <TrustBlock locale={locale} {...getTrustBlockProps()} />
+
+      {/*
+        The price before the text: it is what people compare from one site to
+        the next (2026-12-31).
+      */}
+      <Section title={t.city.priceTitle(city.name)} lead={t.city.priceLead}>
+        <PriceBoard
+          locale={locale}
+          pricing={content.pricing}
+          phoneDisplay={content.business.phoneDisplay}
+          phoneHref={content.business.phoneHref}
+          tap="tarifs"
+        />
+      </Section>
 
       <div className="mt-8">
         <Prose text={city.body} />

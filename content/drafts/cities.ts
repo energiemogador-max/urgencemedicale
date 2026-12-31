@@ -1,4 +1,6 @@
 import type { City } from "../schema";
+import { business } from "../business";
+import { dayPriceMad } from "../pricing";
 
 /**
  * Real prose for city hub pages (/medecin-a-domicile/{city}). Each entry
@@ -8,22 +10,43 @@ import type { City } from "../schema";
  * response-time numbers — those stay placeholders elsewhere in the content
  * layer). Key by city slug; a missing entry just stays a `todo(...)`
  * placeholder in content/geo.ts.
+ *
+ * Casablanca was rewritten on 2026-12-31: seen often on Google and hardly ever
+ * opened, it began with the city's size and its port. It now answers what a caller asks (how, what, who,
+ * how fast) before describing the city. Its delay and price are read from
+ * content/business.ts and content/pricing.ts, so they cannot drift.
  */
 export const CITY_DRAFTS: Record<string, Pick<City, "intro" | "body">> = {
   casablanca: {
-    intro:
-      "À Casablanca, un médecin peut se déplacer à votre domicile 24h/24 et 7j/7, du centre-ville jusqu'aux quartiers les plus éloignés. Casablanca est la plus grande ville du Maroc et son centre économique, avec des distances et une circulation qui varient beaucoup d'un secteur à l'autre : le médecin en tient compte pour estimer son délai d'arrivée avant que vous ne confirmiez la visite.",
-    body: `Capitale économique du Maroc et ville portuaire, Casablanca s'étend sur une surface considérable, du port et du centre historique jusqu'à des quartiers résidentiels éloignés comme Californie, Sidi Maarouf ou les communes périphériques du sud. Cette taille se traduit par une grande diversité de profils de logement — immeubles denses du centre-ville, résidences fermées à digicode, villas en périphérie — et par des temps de trajet qui peuvent varier fortement selon l'heure et le quartier concerné.
+    intro: `Un médecin à domicile à Casablanca, 24h/24 et 7j/7, dès ${dayPriceMad} MAD. Il arrive en ${business.defaultResponseTimeMinutes} minutes, examine, soigne et rédige l'ordonnance sur place. Le délai et le tarif vous sont confirmés au téléphone, avant que vous ne validiez la visite.`,
+    body: `**Comment faire venir un médecin chez vous à Casablanca**
 
-La ville doit une partie de son essor au XXe siècle à son port, l'un des plus actifs d'Afrique du Nord, qui a structuré le développement industriel et commercial de tout le pays. Cette histoire portuaire et industrielle explique en partie la coexistence, dans une même ville, de quartiers d'affaires modernes, de zones industrielles et de secteurs résidentiels très divers, du centre-ville aux communes périphériques.
+Un appel suffit, de jour comme de nuit. Vous donnez l'adresse, l'étage et ce qui ne va pas. On vous répond tout de suite sur le délai et sur le tarif, et vous confirmez ou non. Le médecin vous rappelle ensuite avant d'arriver, pour le code de la porte ou le gardien.
 
-La circulation est un facteur réel à prendre en compte pour une visite à domicile. Les grands axes comme le boulevard Zerktouni, les abords de la Corniche ou le centre-ville connaissent des ralentissements en heures de pointe, en semaine comme certains week-ends autour des zones commerçantes et du front de mer. Le médecin intègre cette réalité dans son estimation de délai, et les trajets de nuit, généralement plus fluides, sont souvent plus rapides que ceux effectués en pleine journée.
+Il n'est pas nécessaire d'être déjà patient : chaque visite est une consultation complète, avec un compte-rendu à remettre à votre médecin traitant si vous en avez un.
 
-Casablanca compte un grand nombre de quartiers aux caractères très différents les uns des autres, du centre-ville historique aux zones résidentielles récentes du sud de la ville. Certains d'entre eux — comme Maarif — disposent de leur propre page, avec des repères locaux et des précisions d'accès propres au quartier. Si votre quartier fait partie de cette liste, vous y trouverez un niveau de détail supplémentaire ; sinon, ce qui est décrit ici pour l'ensemble de la ville s'applique à votre adresse.
+**Ce que le médecin fait sur place**
 
-Le service couvre l'ensemble de Casablanca, que vous habitiez un quartier central bien desservi ou une zone résidentielle plus excentrée. Il s'adresse à toute personne qui a besoin d'un médecin sans pouvoir ou sans vouloir se déplacer, à n'importe quelle heure du jour ou de la nuit.
+- un examen clinique complet, avec vos traitements et vos derniers résultats sous les yeux ;
+- un traitement ou une ordonnance, selon ce qu'il constate ;
+- un [certificat médical](/certificat-medical) après l'examen, si votre état le justifie ;
+- une orientation vers un spécialiste, un examen ou un service hospitalier quand la maison ne suffit pas.
 
-Quel que soit le quartier de Casablanca où vous résidez, le médecin qui vient chez vous est inscrit à l'Ordre National des Médecins. Un appel avant son arrivée permet de confirmer l'adresse et l'accès à l'immeuble ou à la résidence, et le tarif est annoncé dès cet appel, avant toute confirmation de rendez-vous.`,
+On l'appelle surtout pour une fièvre, une douleur, une infection, un malaise, un [enfant fiévreux la nuit](/fievre-enfant-nuit/casablanca) ou une personne âgée qui ne peut plus sortir. Un [ECG](/ecg-domicile/casablanca) et une [prise de sang](/prise-de-sang-domicile/casablanca) se font aussi à domicile, et un [infirmier](/soins-infirmiers-a-domicile/casablanca) peut passer ensuite pour les soins prescrits.
+
+**Un médecin que vous pouvez vérifier avant d'ouvrir**
+
+Chaque médecin est nommé sur la page [Nos médecins](/nos-medecins), avec sa spécialité, les langues qu'il parle et son numéro d'inscription à l'Ordre National des Médecins. Demandez son nom au téléphone : il se vérifie en une minute.
+
+**Dans tous les quartiers, selon l'heure**
+
+Casablanca est grande, et l'heure y compte plus que la distance. Le boulevard Zerktouni, les abords de la Corniche et le centre-ville ralentissent aux heures de pointe, comme certains week-ends autour des zones commerçantes et du front de mer. La nuit, les mêmes trajets sont souvent plus rapides. Le délai qu'on vous annonce en tient compte.
+
+Immeuble ancien sans ascenseur, résidence à gardien, villa en retrait de la rue : l'accès change d'un quartier à l'autre. Donnez l'étage, le code d'entrée et un numéro joignable dès l'appel, c'est là que se gagne le plus de temps. Les quartiers listés plus bas ont chacun leur page, avec leurs repères.
+
+**Quand appeler d'abord le 141 ou le 15**
+
+Douleur dans la poitrine, difficulté à respirer, perte de connaissance, saignement important, accident grave : appelez tout de suite le 141 (SAMU) ou le 15 (Protection civile). Une visite à domicile est faite pour ce qui ne peut pas attendre le lendemain, pas pour ce qui ne peut pas attendre dix minutes.`,
   },
 
   rabat: {

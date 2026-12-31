@@ -170,6 +170,9 @@ export interface Dict {
     specialtiesTitle: (city: string) => string;
     servicesTitle: (city: string) => string;
     situationsTitle: (city: string) => string;
+    /** Heading and lead of the price block on every city hub. */
+    priceTitle: (city: string) => string;
+    priceLead: string;
   };
 
   quartier: {
@@ -205,7 +208,7 @@ export interface Dict {
     citySpecialty: (name: string, city: string) => string;
     situationCity: (title: string, city: string) => string;
     serviceCity: (name: string, city: string) => string;
-    cityHub: (city: string) => string;
+    cityHub: (city: string, price: string) => string;
     /**
      * `englishSpoken` is true only when every doctor lists English: the caller
      * cannot choose which doctor comes, so the page may promise it only then.
@@ -389,6 +392,8 @@ const fr: Dict = {
     specialtiesTitle: (c) => `Spécialités disponibles à ${c}`,
     servicesTitle: (c) => `Services à domicile à ${c}`,
     situationsTitle: (c) => `Motifs de consultation à ${c}`,
+    priceTitle: (c) => `Combien coûte un médecin à domicile à ${c} ?`,
+    priceLead: "Déplacement, examen complet, ordonnance et certificat compris.",
   },
   quartier: {
     // "Médecin généraliste" like the page title since 2026-11-12: the
@@ -423,7 +428,13 @@ const fr: Dict = {
     citySpecialty: (n, c) => `${n} à domicile à ${c}`,
     situationCity: (t, c) => `${t} à ${c}`,
     serviceCity: (n, c) => `${n} à ${c}`,
-    cityHub: (c) => `Médecin à domicile ${c} 24h/24`,
+    /*
+     * The price since 2026-12-31, instead of "24h/24", which every similar
+     * site says: the page was seen on Google and hardly ever opened. The hours
+     * stay in the description. English and Arabic keep the old wording, to
+     * compare.
+     */
+    cityHub: (c, p) => `Médecin à domicile ${c} dès ${p}`,
     /*
      * "SOS médecin" is used here the way the Moroccan public uses it — for any
      * doctor who comes to the home urgently — and never as a claim to be the
@@ -449,7 +460,10 @@ const fr: Dict = {
       "soins-infirmiers-a-domicile": (c) =>
         `Infirmier à domicile à ${c} : un infirmier vient chez vous pour les injections, perfusions et pansements prescrits. Tarif annoncé à l'avance.`,
     },
-    serviceTitle: { ambulance: "Ambulance privée en urgence 24h/24" },
+    serviceTitle: {
+      ambulance: "Ambulance privée en urgence 24h/24",
+      "soins-infirmiers-a-domicile": "Infirmier à domicile : injection, pansement",
+    },
     serviceHero: { ambulance: "Ambulance privée 24h/24, y compris en urgence" },
     serviceDescription: {
       ambulance:
@@ -462,6 +476,7 @@ const fr: Dict = {
     },
     serviceCityTitle: {
       ambulance: (c, p) => (p ? `Ambulance ${c} dès ${p}, 24h/24 et en urgence` : `Ambulance ${c} 24h/24, privée et en urgence`),
+      "soins-infirmiers-a-domicile": (c) => `Infirmier à domicile ${c} 7j/7`,
     },
     serviceCityHero: { ambulance: "Ambulance privée 24h/24 et en urgence à" },
     /*
@@ -619,6 +634,8 @@ const en: Dict = {
     specialtiesTitle: (c) => `Specialties available in ${c}`,
     servicesTitle: (c) => `Home services in ${c}`,
     situationsTitle: (c) => `Common reasons to call a doctor in ${c}`,
+    priceTitle: (c) => `How much does a home doctor cost in ${c}?`,
+    priceLead: "Travel, full examination, prescription and certificate included.",
   },
   quartier: {
     heroTitle: (q) => `Doctor at home in ${q},`,
@@ -820,6 +837,8 @@ const ar: Dict = {
     specialtiesTitle: (c) => `التخصصات المتوفرة في ${c}`,
     servicesTitle: (c) => `الخدمات المنزلية في ${c}`,
     situationsTitle: (c) => `دواعي طلب الطبيب في ${c}`,
+    priceTitle: (c) => `كم تكلف زيارة الطبيب المنزلية في ${c}؟`,
+    priceLead: "يشمل السعر التنقل والفحص الكامل والوصفة والشهادة.",
   },
   quartier: {
     heroTitle: (q) => `طبيب في المنزل في ${q}،`,
@@ -871,7 +890,10 @@ const ar: Dict = {
       "soins-infirmiers-a-domicile": (c) =>
         `ممرض في المنزل في ${c}: يأتي ممرض إلى منزلك للحقن والمحاليل الوريدية والضمادات الموصوفة. ونعلن السعر مسبقًا.`,
     },
-    serviceTitle: { ambulance: "إسعاف خاص على مدار الساعة، حتى في الحالات المستعجلة" },
+    serviceTitle: {
+      ambulance: "إسعاف خاص على مدار الساعة، حتى في الحالات المستعجلة",
+      "soins-infirmiers-a-domicile": "ممرض في المنزل: حقن، ضمادات، محاليل",
+    },
     serviceHero: { ambulance: "إسعاف خاص على مدار الساعة، حتى في الحالات المستعجلة" },
     serviceDescription: {
       ambulance:

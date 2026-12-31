@@ -65,14 +65,25 @@ Une fois ces éléments connus, le tarif vous est annoncé avant le départ, pou
   },
   {
     slug: "soins-infirmiers-a-domicile",
-    name: "Soins infirmiers à domicile",
-    shortDescription: "Infirmier à domicile : injections, pansements, perfusions et suivi infirmier réalisés chez vous.",
+    /*
+     * Named after what people type. Search Console (3 months to 2026-12-28):
+     * "infirmier à domicile casablanca" sat at position 69 while the title and
+     * H1 said "Soins infirmiers à domicile", which nobody searched for.
+     */
+    name: "Infirmier à domicile",
+    shortDescription: "Soins infirmiers chez vous, sur ordonnance : injections, pansements, perfusions et suivi.",
     geoMultiplied: true,
     intro:
       "Un infirmier peut se déplacer à votre domicile pour réaliser les soins prescrits par votre médecin, sans vous rendre en cabinet ou en clinique. C'est particulièrement utile pour des soins répétés sur plusieurs jours, ou pour une personne dont les déplacements sont difficiles.",
-    body: `Les soins infirmiers à domicile couvrent les actes courants qu'un infirmier réalise sur prescription médicale : injections, pose et surveillance de perfusion, pansements et réfection de pansements, prise de constantes, aide à l'observance d'un traitement. L'infirmier intervient sur la base de l'ordonnance établie par le médecin — il ne prescrit pas lui-même et ne modifie pas un traitement en cours.
+    body: `**Quels soins un infirmier fait-il à domicile ?**
+
+Les soins infirmiers à domicile couvrent les actes courants qu'un infirmier réalise sur prescription médicale : injections, pose et surveillance de perfusion, pansements et réfection de pansements, prise de constantes, aide à l'observance d'un traitement. L'infirmier intervient sur la base de l'ordonnance établie par le médecin — il ne prescrit pas lui-même et ne modifie pas un traitement en cours.
+
+**Pour qui ?**
 
 Ce mode de prise en charge s'adresse en priorité aux situations où le déplacement est le vrai obstacle : une personne âgée dont la mobilité est réduite, un patient en convalescence après une hospitalisation, une personne immobilisée par une fracture ou une intervention, ou simplement un traitement qui demande un passage quotidien pendant plusieurs jours. Faire venir l'infirmier évite alors un aller-retour répété qui, sur une semaine de soins, représente une contrainte disproportionnée.
+
+**Comment ça se passe**
 
 Le déroulement est simple. Vous appelez en indiquant la nature des soins prescrits et l'adresse ; l'ordonnance est nécessaire, puisque c'est elle qui détermine les actes à réaliser. L'infirmier vous confirme son passage et se déplace avec le matériel requis. À chaque intervention, il note ce qui a été fait, ce qui permet d'assurer la continuité si plusieurs passages sont prévus ou si un autre professionnel prend le relais.
 
@@ -80,7 +91,11 @@ Quelques éléments préparés à l'avance rendent le passage plus fluide. L'ord
 
 Lorsque plusieurs passages sont prévus, l'horaire est convenu dès le premier afin qu'il s'inscrive dans le rythme du foyer plutôt que de le bousculer. C'est un point qui compte pour les traitements longs : un soin fixé à une heure qui ne convient pas finit par être manqué, et l'irrégularité est précisément ce que le passage à domicile est censé éviter.
 
+**Ce que l'infirmier ne remplace pas**
+
 Les soins à domicile ne remplacent pas la consultation médicale qui les a prescrits, ni le suivi par le médecin traitant. Si l'état de la personne évolue pendant la période de soins, c'est au médecin d'être sollicité pour réévaluer la situation — l'infirmier peut le signaler, mais la décision médicale lui revient.
+
+**Le tarif**
 
 Le tarif dépend des actes prescrits et du nombre de passages ; il vous est communiqué au téléphone avant toute intervention, comme pour les consultations à domicile. En cas d'urgence vitale, ce service n'est pas la bonne réponse : il faut contacter directement les secours.`,
   },
