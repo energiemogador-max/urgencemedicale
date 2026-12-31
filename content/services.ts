@@ -1,6 +1,6 @@
 import { GEO_MULTIPLIED_SERVICE_SLUGS } from "./schema";
 import type { Service } from "./schema";
-import { ambulanceFleet } from "./ambulance";
+import { ambulanceFleet, frList } from "./ambulance";
 
 /**
  * The non-consultation services the operator confirmed they offer.
@@ -43,7 +43,7 @@ const SERVICE_ENTRIES: Service[] = [
       "Une ambulance 24h/24 et 7j/7, y compris en urgence et la nuit, pour une personne dont l'état ne permet pas un véhicule ordinaire : vers les urgences d'un hôpital ou d'une clinique, entre deux établissements, ou pour un retour au domicile. La demande se fait par téléphone, et le délai vous est annoncé avant le départ.",
     body: `Notre ambulance roule 24h/24 et 7j/7, y compris en urgence : de jour comme de nuit, le week-end et les jours fériés, un appel suffit pour qu'un véhicule parte, et le délai vous est annoncé au téléphone selon l'heure et la destination.
 
-Nos ${ambulanceFleet.vehicles} ambulances partent de deux bases, le centre-ville de Casablanca et Dar Bouazza. Elles assurent les trajets dans l'agglomération comme les longues distances : Rabat, Marrakech, Agadir ou l'aéroport Mohammed V. À bord, un ambulancier formé ; un infirmier peut accompagner le patient, et l'un de nos médecins peut faire le trajet sur demande.
+Nos ${ambulanceFleet.vehicles} ambulances partent de deux bases, le centre-ville de Casablanca et Dar Bouazza. Elles assurent les trajets dans l'agglomération comme les longues distances : Rabat, Marrakech, Agadir ou l'aéroport Mohammed V. À bord, un ambulancier formé ; un infirmier peut accompagner le patient, et l'un de nos médecins peut faire le trajet sur demande. Équipement de l'ambulance médicalisée : ${frList(ambulanceFleet.medicalised.fr)}.
 
 L'ambulance transporte une personne qui ne peut pas prendre un véhicule ordinaire, que le trajet soit pressant ou prévu : un patient à conduire aux urgences d'un hôpital ou d'une clinique, une personne âgée qui a chuté et ne peut plus se relever, un transfert urgent entre deux établissements, mais aussi un examen à heure fixe, un retour au domicile après une hospitalisation, ou le transfert vers une clinique qui dispose d'un plateau technique dont la première ne dispose pas. Le trajet se fait par la route, à l'intérieur du territoire marocain.
 
@@ -132,6 +132,8 @@ Ce mode de prise en charge ne remplace pas les services d'urgence, et il ne conv
       "L'évacuation sanitaire consiste à transférer un patient par la route, d'une ville à une autre ou entre deux établissements de santé. Le transfert, adapté à l'état du patient, se réserve par téléphone.",
     body: `Une évacuation sanitaire répond à un besoin précis : un patient doit être déplacé sur une distance que son état ne lui permet pas de parcourir dans un véhicule ordinaire. Les motifs les plus courants sont le transfert vers un établissement disposant d'un plateau technique ou d'une spécialité absente sur place, le rapprochement d'un patient de sa famille dans une autre ville, et le retour au domicile après une prise en charge loin de chez soi.
 
+Le transport se fait avec nos ambulances : un ambulancier formé, un infirmier qui peut accompagner le patient et, sur demande, l'un de nos médecins. Équipement de l'ambulance médicalisée : ${frList(ambulanceFleet.medicalised.fr)}. Nos ${ambulanceFleet.vehicles} véhicules partent du centre-ville de Casablanca et de Dar Bouazza.
+
 Ces transferts se font par la route, à l'intérieur du territoire marocain. C'est une précision utile, car les distances entre les grandes villes marocaines sont réelles : un trajet entre Casablanca et Marrakech, Fès ou Tanger représente plusieurs heures de route, et cette durée fait partie des éléments à prendre en compte pour un patient fragile. Elle influe sur l'heure de départ retenue, sur l'organisation des pauses, et sur ce qu'il faut prévoir pour le confort de la personne pendant le trajet.
 
 Au moment de l'appel, plusieurs informations sont demandées : l'adresse ou l'établissement de départ, la destination exacte, l'état général de la personne à transférer, sa capacité à se déplacer seule ou non, et les contraintes d'accès aux deux extrémités du trajet. Un étage sans ascenseur, un couloir étroit ou un portail à faire ouvrir changent l'organisation, et il vaut mieux le savoir avant le départ que le découvrir sur place.
@@ -150,6 +152,8 @@ Pour un transfert programmé, réservez à l'avance : cela laisse le temps d'org
     intro:
       "Le transport médicalisé permet d'acheminer un patient vers un établissement de santé, ou de le ramener à son domicile. Il se réserve par téléphone, en précisant l'état de la personne, la destination, et les conditions adaptées nécessaires.",
     body: `Le transport médicalisé répond à un besoin distinct de la consultation à domicile : il ne s'agit pas de faire venir un médecin, mais de déplacer un patient qui ne peut pas être transporté dans un véhicule ordinaire. Les motifs les plus fréquents sont le trajet vers un examen ou une intervention programmée, le retour au domicile après une hospitalisation, et le transfert entre deux établissements.
+
+Le transport se fait avec nos ambulances : un ambulancier formé, un infirmier qui peut accompagner le patient et, sur demande, l'un de nos médecins. Équipement de l'ambulance médicalisée : ${frList(ambulanceFleet.medicalised.fr)}. Nos ${ambulanceFleet.vehicles} véhicules partent du centre-ville de Casablanca et de Dar Bouazza.
 
 Au moment de l'appel, plusieurs éléments sont demandés : l'adresse de départ et la destination, l'état général de la personne à transporter, si elle peut se déplacer seule ou non, et s'il existe des contraintes d'accès au domicile — un étage sans ascenseur, un couloir étroit, un portail à faire ouvrir. Ces informations déterminent la manière dont le transport est organisé, et les donner précisément dès l'appel évite des difficultés à l'arrivée.
 

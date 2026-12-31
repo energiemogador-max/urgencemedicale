@@ -454,6 +454,11 @@ const fr: Dict = {
     serviceDescription: {
       ambulance:
         "Ambulance privée 24h/24, y compris en urgence : patient assis ou allongé, vers l'hôpital ou entre deux cliniques. Délai et tarif annoncés au téléphone.",
+      // Search Console (3 months to 2026-12-28): "transport medicalise" at position 4.5, no click, on a snippet that said what the service is and nothing about the vehicle.
+      "transport-medicalise":
+        "Transport médicalisé 24h/24 : infirmier à bord, médecin sur demande, oxygène, défibrillateur et moniteur cardiaque. Tarif annoncé avant le départ.",
+      "evacuation-sanitaire":
+        "Évacuation sanitaire par la route vers Rabat, Marrakech ou Agadir : ambulance médicalisée, infirmier à bord, médecin sur demande. Tarif annoncé à l'avance.",
     },
     serviceCityTitle: {
       ambulance: (c, p) => (p ? `Ambulance ${c} dès ${p}, 24h/24 et en urgence` : `Ambulance ${c} 24h/24, privée et en urgence`),

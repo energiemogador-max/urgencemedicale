@@ -60,12 +60,11 @@ export function ServicePage({
       />
       {/* No response time here: that is the doctor's commitment, not this service's. */}
       <TrustBlock locale={locale} {...getTrustBlockProps()} responseTimeMinutes={undefined} />
-      {service.slug === "ambulance" && (
-        <>
-          <AmbulanceFleet locale={locale} />
-          <AmbulanceVisuals locale={locale} />
-        </>
+      {/* Medical transport and evacuation use the same vehicles as the ambulance. */}
+      {(service.slug === "ambulance" || service.slug === "transport-medicalise" || service.slug === "evacuation-sanitaire") && (
+        <AmbulanceFleet locale={locale} />
       )}
+      {service.slug === "ambulance" && <AmbulanceVisuals locale={locale} />}
 
       <div className="mt-8">
         <Prose text={service.body} />

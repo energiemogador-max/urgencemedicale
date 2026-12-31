@@ -1,5 +1,5 @@
 import type { CitySlug, ServiceSlug } from "../schema";
-import { ambulanceFleet } from "../ambulance";
+import { ambulanceFleet, frList } from "../ambulance";
 
 /**
  * Real prose for service x city spoke pages. Same rules as every other
@@ -37,7 +37,9 @@ export const SERVICE_CITY_DRAFTS: Partial<Record<string, { intro: string; body: 
 
 Le transport sanitaire répond à un besoin précis : déplacer une personne qui ne peut pas prendre un véhicule ordinaire. Un patient à conduire aux urgences en pleine nuit, une sortie d'hospitalisation avec un patient qui ne tient pas assis, un transfert entre deux établissements pour un examen, une admission programmée, un retour à domicile après une intervention — ce sont des trajets où la position allongée, la présence d'un accompagnant formé et un véhicule équipé changent tout.
 
-À bord, un ambulancier formé. Un infirmier peut accompagner le patient pendant le trajet, et l'un de nos médecins peut monter avec lui sur demande, pour un transport médicalisé.
+**Ambulance simple ou médicalisée**
+
+À bord, un ambulancier formé. Un infirmier peut accompagner le patient pendant le trajet, et l'un de nos médecins peut monter avec lui sur demande, pour un transport médicalisé. Équipement de l'ambulance médicalisée : ${frList(ambulanceFleet.medicalised.fr)}. Le tarif d'un transport médicalisé vous est annoncé au téléphone, avant le départ.
 
 **Dans tous les quartiers de Casablanca**
 
