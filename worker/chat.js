@@ -41,10 +41,15 @@ export { CHAT_PATH };
  * et demandent du crédit sur le compte OpenRouter ; le dernier est gratuit,
  * donc souvent saturé (429) : il ne peut pas être le seul secours.
  *
+ * L'ordre vient d'un essai du 2026-12-31 : les mêmes 42 questions de prix, en
+ * français, anglais, arabe et darija. gemma-4-31b-it : aucune erreur, 0,9 s.
+ * ling-3.1-flash : 10 réponses à revoir (prix oublié, infirmière promise),
+ * 2,4 s, et cinq fois plus cher. Refaire cet essai avant de changer l'ordre.
+ *
  * Quand un modèle tombe, vérifier la liste, les prix et la réflexion par
  * défaut : https://openrouter.ai/api/v1/models
  */
-const MODELS = ["inclusionai/ling-3.1-flash", "google/gemma-4-31b-it", "google/gemma-4-31b-it:free"];
+const MODELS = ["google/gemma-4-31b-it", "inclusionai/ling-3.1-flash", "google/gemma-4-31b-it:free"];
 const ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
 
 /** Bornes : une conversation d'assistance, pas un terrain de jeu gratuit. */
@@ -395,10 +400,11 @@ function systemPrompt(locale) {
     `- Ambulance privée disponible 24h/24, y compris en urgence : patient assis ou allongé, vers l'hôpital, entre deux établissements ou à domicile. Dans Casablanca, à partir de ${FACTS.ambulancePrice} ; tout autre trajet, et tout transport médicalisé, est annoncé au téléphone, comme le délai. Pour une détresse vitale, la règle URGENCE VITALE ci-dessous s'applique.`,
     // Confirmés par l'exploitant le 2026-12-31.
     `- Le médecin remet une feuille de soins signée, à envoyer avec l'ordonnance à la mutuelle ou à la caisse d'assurance maladie (AMO). C'est elle qui décide du remboursement : tu n'annonces jamais un remboursement, un montant remboursé ni un délai.`,
-    `- Infirmier à domicile, sur ordonnance : injections (piqûres), pansements, perfusions, dans les villes desservies. Une injection ou un pansement : à partir de ${FACTS.nurseVisit}. Une perfusion, plusieurs passages ou un autre soin : tarif donné au téléphone avant le premier passage. Tu ne calcules aucun total, et tu ne dis pas si le déplacement ou le matériel est compris : cela se confirme au téléphone. Si la personne préfère une infirmière, elle le dit à l'appel : tu ne promets pas qu'il y en aura une.`,
+    `- Infirmier à domicile, sur ordonnance : injections (piqûres), pansements, perfusions, dans les villes desservies. Une injection : à partir de ${FACTS.nurseVisit}. Un pansement : à partir de ${FACTS.nurseVisit}. Les deux ensemble, une perfusion, plusieurs passages ou un autre soin : tarif donné au téléphone avant le premier passage. Tu ne calcules aucun total, et tu ne dis pas si le déplacement ou le matériel est compris : cela se confirme au téléphone. Si la personne préfère une infirmière, elle le dit à l'appel : tu ne promets pas qu'il y en aura une.`,
     `- Garde-malade à domicile : un infirmier reste auprès du malade, chez lui, à Casablanca, Rabat, Mohammedia, Bouskoura ou Dar Bouazza. Le jour (8 heures), la nuit (12 heures) ou 24h/24 avec plusieurs infirmiers qui se relaient. À Casablanca, à partir de ${FACTS.stayInDay} la journée et de ${FACTS.stayInNight} la nuit ; pour 24h/24, plusieurs semaines ou une autre ville, le tarif est donné au téléphone. La disponibilité se confirme au téléphone : tu ne la promets jamais, et tu ne calcules aucun total.`,
     `- Les médecins sont inscrits à l'Ordre National des Médecins.`,
     `- Numéros publics, si on te les demande : ${FACTS.samu} (SAMU), ${FACTS.civil} (Protection civile : pompiers et ambulances), ${FACTS.police} ou ${FACTS.police112} (police), ${FACTS.gendarmerie} (gendarmerie, hors des villes).`,
+    `- Si on te demande un prix qui est dans cette liste, donne-le dès ta première phrase.`,
     `- Si on te demande une information que tu n'as pas, dis-le et invite à appeler.`,
     ``,
     `SYMPTÔMES COURANTS — mal de ventre, vomissements, diarrhée, fièvre, toux, mal de gorge, douleur,`,
