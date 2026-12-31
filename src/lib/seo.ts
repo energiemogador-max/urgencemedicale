@@ -3,6 +3,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { business } from "@content/business";
 import { DEFAULT_LOCALE, HREFLANG, LOCALES, isTranslated, localizedPath, type Locale } from "@/lib/i18n";
 import { dict } from "@/lib/dictionaries";
+import { phoneInArabic } from "@/lib/phone";
 
 const PHONE_DISPLAY = business.phoneDisplay;
 
@@ -66,8 +67,8 @@ function clampDescription(text: string): string {
  * When even the shortened form would overflow the ~60 chars Google renders,
  * the page title alone wins: the keywords matter more than the number.
  */
-function clampTitle(title: string): Metadata["title"] {
-  const suffix = ` | ${PHONE_DISPLAY}`;
+function clampTitle(title: string, locale: Locale): Metadata["title"] {
+  const suffix = ` | ${locale === "ar" ? phoneInArabic(PHONE_DISPLAY, ".") : PHONE_DISPLAY}`;
   return title.length + suffix.length > TITLE_MAX
     ? { absolute: title }
     : { absolute: `${title}${suffix}` };
@@ -134,7 +135,7 @@ export function pageMetadata({
   const desc = clampDescription(description);
 
   return {
-    title: clampTitle(title),
+    title: clampTitle(title, locale),
     description: desc,
     alternates: {
       canonical,

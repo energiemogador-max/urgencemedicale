@@ -11,7 +11,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { Prose, frenchSpacing } from "@/components/Prose";
 import { FaqBlock } from "@/components/FaqBlock";
 import { CallBanner } from "@/components/CallBanner";
-import { PageHero } from "@/components/PageHero";
+import { PageHero, type HeroFact } from "@/components/PageHero";
+import { ambulanceHeroFacts } from "@/components/AmbulanceFleet";
+import { stayInNurseHeroFacts } from "@/lib/stay-in-nurse-facts";
 import { Breadcrumbs, CardLink, Section } from "@/components/ui";
 import { buildBreadcrumbList } from "@/lib/schema-org/breadcrumbs";
 import { buildArticle } from "@/lib/schema-org/article";
@@ -81,8 +83,26 @@ export function blogPostMetadata(post: BlogPost): Metadata {
   return pageMetadata({ title: post.metaTitle, description: post.description, path: paths.blogPost(post.slug) });
 }
 
-export function BlogPostPage({ post }: { post: BlogPost }) {
+/**
+ * The three facts in the hero follow the service the guide leads to first.
+ * Until 2026-12-31 every guide showed the doctor's arrival time and fee, the
+ * one on ambulance prices included.
+ */
+function guideFacts(post: BlogPost): HeroFact[] {
   const { business, pricing } = content;
+  const service = post.links[0]?.href;
+  if (service === paths.service("garde-malade-a-domicile")) return stayInNurseHeroFacts("fr");
+  if (service === paths.service("ambulance")) return ambulanceHeroFacts("fr", true);
+  if (service === paths.service("evacuation-sanitaire")) return ambulanceHeroFacts("fr", false);
+  return [
+    { label: "Arrivée du médecin", value: `${business.defaultResponseTimeMinutes} min` },
+    { label: "Consultation", value: `dès ${pricing.tiers[0]?.amountMad} ${pricing.currency}` },
+    { label: "Disponibilité", value: "24h/24" },
+  ];
+}
+
+export function BlogPostPage({ post }: { post: BlogPost }) {
+  const { business } = content;
   const others = postsByDate.filter((p) => p.slug !== post.slug && p.category === post.category).slice(0, 4);
   const { samu, protectionCivile } = EMERGENCY_NUMBERS;
 
@@ -111,11 +131,7 @@ export function BlogPostPage({ post }: { post: BlogPost }) {
         phoneDisplay={business.phoneDisplay}
         phoneHref={business.phoneHref}
         whatsappHref={toWhatsAppHref(business.whatsappNumber)}
-        facts={[
-          { label: "Arrivée du médecin", value: `${business.defaultResponseTimeMinutes} min` },
-          { label: "Consultation", value: `dès ${pricing.tiers[0]?.amountMad} ${pricing.currency}` },
-          { label: "Disponibilité", value: "24h/24" },
-        ]}
+        facts={guideFacts(post)}
       />
 
       <p className="mt-6 text-sm text-ink-muted">

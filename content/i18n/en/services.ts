@@ -1,5 +1,6 @@
 import type { TranslationPart } from "../types";
 import { ambulanceFleet, enList } from "../../ambulance";
+import { stayInNurse } from "../../stay-in-nurse";
 
 /** English service pages (/en/{service}). */
 export const services: TranslationPart = {
@@ -64,12 +65,30 @@ The fee depends on the procedures prescribed and the number of visits; it is giv
     },
     "garde-malade-a-domicile": {
       name: "Stay-in home nurse",
-      shortDescription: "A nurse stays with your relative, at home, for the time agreed.",
-      intro:
-        "A nurse stays with your relative at home in Casablanca, instead of coming and going. The nurse watches over them, carries out the prescribed care and tells the doctor what changes. The hours and the fee are agreed with you on the phone, before anything starts.",
+      shortDescription: "A nurse stays with your relative at home: by day, by night or 24/7.",
+      intro: `A nurse stays with your relative at home, instead of coming and going: by day, by night, or 24/7 with nurses taking turns. The nurse watches over them, carries out the prescribed care and tells the doctor if something changes. In Casablanca, from ${stayInNurse.day.amountMad} MAD for a day of ${stayInNurse.day.hours} hours and ${stayInNurse.night.amountMad} MAD for a night of ${stayInNurse.night.hours} hours.`,
       body: `**A nurse who stays, not a short visit**
 
 A [home nurse](/en/soins-infirmiers-a-domicile) comes for a specific procedure, then leaves. A stay-in nurse, known in Morocco as a garde-malade, remains: they are in the home for the whole time agreed, close to the patient. With us, that person is a nurse. You can sleep, work or go out without leaving your relative alone.
+
+**By day, by night or 24/7**
+
+- By day: ${stayInNurse.day.hours} hours, while the family is at work.
+- By night: ${stayInNurse.night.hours} hours, so the house can sleep while a nurse keeps watch.
+- Day and night: several nurses take turns, because one person cannot stay alert for 24 hours in a row.
+
+One night after an operation, a few days, several weeks: tell us how long you need. Call as soon as you know the date, above all for day-and-night care, because the shifts have to be arranged in advance. We confirm on the phone that a nurse is available.
+
+**The fee**
+
+In Casablanca, a nurse who stays costs from:
+
+- ${stayInNurse.day.amountMad} MAD for a day of ${stayInNurse.day.hours} hours;
+- ${stayInNurse.night.amountMad} MAD for a night of ${stayInNurse.night.hours} hours.
+
+The exact amount depends on the care needed, the hours and how long it lasts. For day-and-night care, several weeks or another city, it is worked out with you on the phone. Either way you know it before the first day, and nothing starts without your agreement. Ask for the total over the whole period, not only for one day: that is the figure that matters to a family.
+
+You will find cheaper carers. Before comparing, ask who is coming: in Morocco a garde-malade is often a home helper, who keeps the person company and helps with meals but gives no injections, infusions or dressings. With us, it is a nurse.
 
 **Who is it for?**
 
@@ -93,9 +112,9 @@ The nurse follows the prescription and does not change it. If the patient's cond
 
 Washing, meals, help getting up: tell us on the phone what your relative needs from day to day. You are told what is included before anything starts.
 
-**How to arrange a stay-in nurse in Casablanca**
+**How to arrange a stay-in nurse in Casablanca, Rabat or Mohammedia**
 
-Everything is settled on the phone. Have ready:
+A nurse can stay at your home in Casablanca, Rabat, Mohammedia, Bouskoura and Dar Bouazza. Everything is settled on the phone. Have ready:
 
 - the patient's age and what has changed recently;
 - what they can still do alone: getting up, walking, eating, going to the toilet;
@@ -103,7 +122,7 @@ Everything is settled on the phone. Have ready:
 - the hours you want, and for how long;
 - the address, the floor and how to get in.
 
-You are then told whether a nurse can be there at the hours you want, and for what fee. Nothing starts without your agreement. In Rabat, Mohammedia, Bouskoura or Dar Bouazza, call as well: you are told whether a nurse can stay at your home.
+You are then told whether a nurse is available at the hours you want, and for what fee.
 
 **Getting the home ready**
 
@@ -118,10 +137,6 @@ Take a moment to talk about the person too: their habits, what worries them, the
 - Heavier care over several days or weeks, decided and followed by a doctor: [hospital-at-home](/en/hospitalisation-a-domicile).
 
 You can move from one to another. After an operation, for example, someone staying for the first days often gives way to short visits once the patient is better.
-
-**The fee**
-
-It depends on the number of hours, the care needed and how long it lasts. It is given on the phone before the first day, and you decide knowing the amount. Ask for the total over the whole period, not only for one day: that is the figure that matters to a family.
 
 **What a stay-in nurse does not replace**
 

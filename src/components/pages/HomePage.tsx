@@ -18,6 +18,7 @@ import { CardLink, LinkGrid, Section } from "@/components/ui";
 import { paths } from "@/lib/urls";
 import { faqs } from "@/lib/faqs";
 import { localizedPath, type Locale } from "@/lib/i18n";
+import { inlineList } from "@/lib/lists";
 import { dict } from "@/lib/dictionaries";
 import { buildMedicalBusiness } from "@/lib/schema-org/business";
 import { buildBreadcrumbList } from "@/lib/schema-org/breadcrumbs";
@@ -45,7 +46,6 @@ interface HomeText {
   heroTailOnOwnLine: boolean;
   heroAccent: string;
   heroLead: (cities: string) => string;
-  citySeparator: string;
   imageAlt: string;
   featDoctors: string;
   featNamed: (n: number) => string;
@@ -98,7 +98,6 @@ const TEXT: Record<Locale, HomeText> = {
     heroAccent: "en urgence,",
     heroLead: (c) =>
       `Urgence médicale, besoin d'un SOS médecin ? De jour comme de nuit, un médecin inscrit à l'Ordre National des Médecins vient chez vous à ${c}. Le tarif applicable vous est annoncé au téléphone avant que vous ne confirmiez la visite.`,
-    citySeparator: ", ",
     imageAlt: "Médecin en blouse blanche avec un stéthoscope",
     featDoctors: "Médecins",
     featNamed: (n) => `${n} nommés`,
@@ -151,7 +150,6 @@ const TEXT: Record<Locale, HomeText> = {
     heroAccent: "at home,",
     heroLead: (c) =>
       `A doctor registered with the Ordre National des Médecins comes to you in ${c}. The fee that applies is quoted on the phone before you confirm the visit.`,
-    citySeparator: ", ",
     imageAlt: "Doctor in a white coat with a stethoscope",
     featDoctors: "Doctors",
     featNamed: (n) => `${n} named`,
@@ -201,7 +199,6 @@ const TEXT: Record<Locale, HomeText> = {
     heroAccent: "للحالات المستعجلة،",
     heroLead: (c) =>
       `يتنقل إلى منزلك طبيب مسجل في الهيئة الوطنية للطبيبات والأطباء، في ${c}. ونخبرك بالسعر المطبق عبر الهاتف قبل أن تؤكد الزيارة.`,
-    citySeparator: "، ",
     imageAlt: "طبيب بمعطف أبيض وسماعة طبية",
     featDoctors: "الأطباء",
     featNamed: (n) => `${n} بأسمائهم`,
@@ -300,7 +297,7 @@ export function HomePage({ locale = "fr" }: { locale?: Locale }) {
           tailOnOwnLine={x.heroTailOnOwnLine}
           titleAccent={x.heroAccent}
           titleTail={t.hours247}
-          lead={x.heroLead(cities.map((c) => c.name).join(x.citySeparator))}
+          lead={x.heroLead(inlineList[locale](cities.map((c) => c.name)))}
           image={{
             src: "/images/doctor-640.webp",
             srcSet: "/images/doctor-640.webp 640w, /images/doctor-1000.webp 1000w",

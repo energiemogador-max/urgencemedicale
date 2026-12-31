@@ -14,8 +14,13 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { JsonLd } from "@/components/JsonLd";
 import { Prose } from "@/components/Prose";
 import { FaqBlock } from "@/components/FaqBlock";
-import { Breadcrumbs, FactPill, Lead, Section } from "@/components/ui";
-import { toWhatsAppHref } from "@/lib/phone";
+import { Breadcrumbs, CardLink, FactPill, Lead, Section } from "@/components/ui";
+import { phoneInArabic, toWhatsAppHref } from "@/lib/phone";
+import { inlineList } from "@/lib/lists";
+import { frenchSpacing } from "@/components/Prose";
+import { ambulanceFleet } from "@content/ambulance";
+import { business as businessFacts } from "@content/business";
+import { stayInNurse } from "@content/stay-in-nurse";
 import { faqs } from "@/lib/faqs";
 import { EMERGENCY_NUMBERS, EMERGENCY_SOURCES } from "@/lib/emergency";
 import { buildOffers } from "@/lib/schema-org/offers";
@@ -62,7 +67,13 @@ function Crumbs({ locale, label, path }: { locale: Locale; label: string; path: 
  * people here say "prix" with the city ("médecin à domicile casablanca prix").
  * The result now answers in the title itself: both prices, from the pricing
  * data, so they can never disagree with the page.
+ *
+ * `others`: the starting prices published elsewhere on the site (ambulance,
+ * garde-malade), which this page did not mention until 2026-12-31. Each amount
+ * comes from its own content file and is for Casablanca only.
  */
+type FromPrice = (mad: string) => string;
+
 const TARIFS = {
   fr: {
     title: "Tarifs",
@@ -80,6 +91,30 @@ const TARIFS = {
       "Une feuille de soins signée, pour votre mutuelle ou votre caisse (AMO)",
     ],
     available: (h: string) => `Service disponible ${h}, week-ends et jours fériés compris.`,
+    othersTitle: "Ambulance, garde-malade, infirmier : nos prix de départ",
+    othersLead: "Prix de départ à Casablanca. Le montant exact vous est donné au téléphone, avant de commencer.",
+    others: (from: FromPrice) => [
+      {
+        path: paths.serviceCity("ambulance", "casablanca"),
+        title: `Ambulance dans Casablanca : ${from(ambulanceFleet.fromPrice.amountMad)}`,
+        text: `24h/24, y compris en urgence. À bord : ${ambulanceFleet.crew.fr}.`,
+      },
+      {
+        path: paths.service("garde-malade-a-domicile"),
+        title: `Garde-malade, journée de ${stayInNurse.day.hours} h : ${from(stayInNurse.day.amountMad)}`,
+        text: "Un infirmier reste auprès de votre proche, chez vous.",
+      },
+      {
+        path: paths.service("garde-malade-a-domicile"),
+        title: `Garde-malade, nuit de ${stayInNurse.night.hours} h : ${from(stayInNurse.night.amountMad)}`,
+        text: "Un infirmier veille pendant que la maison dort.",
+      },
+      {
+        path: paths.serviceCity("soins-infirmiers-a-domicile", "casablanca"),
+        title: "Infirmier à domicile : selon l'ordonnance",
+        text: "Injection, perfusion ou pansement : le montant est annoncé avant le premier passage.",
+      },
+    ],
     banner: "Ce tarif vous convient ?",
   },
   en: {
@@ -98,6 +133,30 @@ const TARIFS = {
       "A signed feuille de soins, the claim form for your health insurer",
     ],
     available: (h: string) => `Service available ${h}, weekends and public holidays included.`,
+    othersTitle: "Ambulance, stay-in nurse, home nurse: our starting fees",
+    othersLead: "Starting fees in Casablanca. The exact amount is given on the phone, before anything starts.",
+    others: (from: FromPrice) => [
+      {
+        path: paths.serviceCity("ambulance", "casablanca"),
+        title: `Ambulance within Casablanca: ${from(ambulanceFleet.fromPrice.amountMad)}`,
+        text: `24/7, urgent calls included. On board: ${ambulanceFleet.crew.en}.`,
+      },
+      {
+        path: paths.service("garde-malade-a-domicile"),
+        title: `Stay-in nurse, ${stayInNurse.day.hours}-hour day: ${from(stayInNurse.day.amountMad)}`,
+        text: "A nurse stays with your relative, at home.",
+      },
+      {
+        path: paths.service("garde-malade-a-domicile"),
+        title: `Stay-in nurse, ${stayInNurse.night.hours}-hour night: ${from(stayInNurse.night.amountMad)}`,
+        text: "A nurse keeps watch while the house sleeps.",
+      },
+      {
+        path: paths.serviceCity("soins-infirmiers-a-domicile", "casablanca"),
+        title: "Home nurse: depends on the prescription",
+        text: "Injection, infusion or dressing: the amount is given before the first visit.",
+      },
+    ],
     banner: "Does this fee work for you?",
   },
   ar: {
@@ -116,6 +175,30 @@ const TARIFS = {
       "ورقة علاجات موقّعة، للتعاضدية أو لصندوق التأمين الصحي (AMO)",
     ],
     available: (h: string) => `الخدمة متاحة ${h}، بما في ذلك نهاية الأسبوع وأيام العطل.`,
+    othersTitle: "الإسعاف، ومرافقة المريض، والممرض: أسعارنا الابتدائية",
+    othersLead: "أسعار ابتدائية في الدار البيضاء. يُعطى لك المبلغ الدقيق عبر الهاتف، قبل البدء.",
+    others: (from: FromPrice) => [
+      {
+        path: paths.serviceCity("ambulance", "casablanca"),
+        title: `سيارة إسعاف داخل الدار البيضاء: ${from(ambulanceFleet.fromPrice.amountMad)}`,
+        text: `على مدار الساعة، وحتى في الحالات المستعجلة. على متنها: ${ambulanceFleet.crew.ar}.`,
+      },
+      {
+        path: paths.service("garde-malade-a-domicile"),
+        title: `مرافقة المريض، نهار من ${stayInNurse.day.hours} ساعات: ${from(stayInNurse.day.amountMad)}`,
+        text: "ممرض يبقى بجانب قريبك، في منزلك.",
+      },
+      {
+        path: paths.service("garde-malade-a-domicile"),
+        title: `مرافقة المريض، ليلة من ${stayInNurse.night.hours} ساعة: ${from(stayInNurse.night.amountMad)}`,
+        text: "ممرض يسهر بينما ينام أهل البيت.",
+      },
+      {
+        path: paths.serviceCity("soins-infirmiers-a-domicile", "casablanca"),
+        title: "ممرض في المنزل: حسب الوصفة",
+        text: "حقنة أو محلول وريدي أو ضماد: يُعلن المبلغ قبل الزيارة الأولى.",
+      },
+    ],
     banner: "هل يناسبك هذا السعر؟",
   },
 };
@@ -157,6 +240,15 @@ export function TarifsPage({ locale = "fr" }: { locale?: Locale }) {
           ))}
         </ul>
         <p className="mt-4 text-sm text-ink-muted">{x.available(t.hoursProse)}</p>
+      </Section>
+
+      <Section title={x.othersTitle} lead={x.othersLead}>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {/* No-break spaces: the price stays in one piece when the title wraps. */}
+          {x.others((mad) => t.facts.fromPrice(mad, t.currency).replace(/ /g, "\u00a0")).map((o) => (
+            <CardLink key={o.title} href={localizedPath(o.path, locale)} title={o.title} description={o.text} />
+          ))}
+        </div>
       </Section>
 
       <RelatedGuides locale={locale} path={paths.tarifs()} />
@@ -321,7 +413,10 @@ export function contactMetadata(locale: Locale = "fr"): Metadata {
   const x = CONTACT[locale];
   return pageMetadata({
     title: x.metaTitle,
-    description: x.description(content.business.phoneDisplay, dict(locale).range(content.business.defaultResponseTimeMinutes)),
+    description: x.description(
+      locale === "ar" ? phoneInArabic(content.business.phoneDisplay, ".") : content.business.phoneDisplay,
+      dict(locale).range(content.business.defaultResponseTimeMinutes)
+    ),
     path: paths.contact(),
     locale,
   });
@@ -484,18 +579,39 @@ export function ReserverPage({ locale = "fr" }: { locale?: Locale }) {
  * life-threatening situation somewhere else.
  *
  * DESIGN RULES: the large tappable tiles are the PUBLIC numbers, not ours;
- * our number appears only in a separate section further down. Every tile
+ * our number appears only in separate sections below them. Every tile
  * carries data-tap="secours", which the visitor tracker ignores. No medical
  * advice: the only symptoms named are the ones that route to the emergency
  * services. Every number comes from src/lib/emergency.ts, sources listed.
+ *
+ * AMBULANCE (2026-12-31): many of the searches that show this page ask for an
+ * ambulance number ("numéro ambulance maroc", "رقم الإسعاف"), and the page never
+ * said that we run ambulances. The `ambulance` section does, right after the
+ * tiles, and always in this order: a life in danger goes to 15 or 141, and
+ * only the rest to a private ambulance. `numbers` answers the other common
+ * searches one number at a time ("112 maroc", "141 maroc").
  */
 const n = EMERGENCY_NUMBERS;
+const PHONE = businessFacts.phoneDisplay;
+const AMBULANCE_FROM = ambulanceFleet.fromPrice.amountMad;
 
 interface EmergencyText {
   crumb: string;
   title: string;
+  /** Google's title: 60 characters at most, with "ambulance" and "police" in it. */
+  metaTitle: string;
   description: string;
   lead: string;
+  ambulance: {
+    title: string;
+    /** A life in danger: the public numbers, always first. */
+    publicFirst: { strong: string; text: string };
+    privateCase: { strong: string; text: string };
+    ours: (cities: string) => string;
+    link: string;
+  };
+  numbersTitle: string;
+  numbers: { title: string; text: string }[];
   labels: { samu: string; civil: string; police: string; gendarmerie: string; antiPoison: string };
   roles: [string, string, string, string, string, string];
   whichTitle: string;
@@ -508,15 +624,52 @@ interface EmergencyText {
   garde: string;
   faq: { question: string; answer: string }[];
   sourcesLead: string;
-  citySeparator: string;
 }
 
 const EMERGENCY: Record<Locale, EmergencyText> = {
   fr: {
     crumb: "Numéros d'urgence au Maroc",
-    title: "Numéros d'urgence au Maroc",
-    description: `SAMU ${n.samu.number}, Protection civile ${n.protectionCivile.number}, Police ${n.police.number} ou ${n.police112.number}, Gendarmerie ${n.gendarmerie.number}, Centre Anti-Poison ${n.antiPoison.display} : quel numéro appeler, et quand.`,
-    lead: "Les numéros publics à composer en cas d'urgence, joignables à toute heure. Ce site est un service privé de médecin à domicile : il ne les remplace pas.",
+    title: "Numéros d'urgence au Maroc : ambulance, police, pompiers",
+    metaTitle: `Numéros d'urgence Maroc : ambulance ${n.protectionCivile.number}, ${n.samu.number}, police ${n.police.number}, ${n.police112.number}`,
+    description: `Ambulance et urgence vitale : ${n.protectionCivile.number} ou ${n.samu.number}. Police : ${n.police.number} ou ${n.police112.number}. Gendarmerie : ${n.gendarmerie.number}. Ambulance privée à Casablanca 24h/24, dès ${AMBULANCE_FROM} MAD : ${PHONE}.`,
+    lead: `Malade ou blessé : ${n.samu.number} (SAMU) ou ${n.protectionCivile.number} (Protection civile, pompiers et ambulances). Police : ${n.police.number} ou ${n.police112.number}. Hors des villes : ${n.gendarmerie.number} (Gendarmerie royale). Ces numéros publics répondent à toute heure. Ce site est un service privé, il ne les remplace pas.`,
+    ambulance: {
+      title: "Numéro d'ambulance au Maroc : publique ou privée ?",
+      publicFirst: {
+        strong: "La vie de quelqu'un est en danger",
+        text: ` : composez tout de suite le ${n.protectionCivile.number} (Protection civile) ou le ${n.samu.number} (SAMU). Ce sont les secours publics.`,
+      },
+      privateCase: {
+        strong: "Un malade à transporter, même en urgence, sans danger immédiat pour sa vie",
+        text: " : une ambulance privée peut venir le chercher, pour l'hôpital ou la clinique, entre deux établissements ou pour rentrer à la maison.",
+      },
+      ours: (c) =>
+        `Nos ${ambulanceFleet.vehicles} ambulances se déplacent 24h/24 à ${c}. Dans Casablanca, un transport commence à ${AMBULANCE_FROM} MAD. À bord : ${ambulanceFleet.crew.fr}. Appelez : on vous donne le délai et le prix avant le départ.`,
+      link: "Ambulance à Casablanca : prix, équipage, équipement",
+    },
+    numbersTitle: "À quoi sert chaque numéro",
+    numbers: [
+      {
+        title: `Le ${n.police112.number} au Maroc : la police`,
+        text: `En Europe, le 112 sert à toutes les urgences. Au Maroc, chaque service a son numéro, et le ${n.police112.number} est indiqué pour la police, comme le ${n.police.number}. Pour un malade ou un blessé, composez le ${n.samu.number} ou le ${n.protectionCivile.number}.`,
+      },
+      {
+        title: `Le ${n.samu.number} : le SAMU`,
+        text: "Le numéro national et gratuit des urgences médicales, mis en service à partir de 2013. C'est celui d'une personne qui respire mal, qui a perdu connaissance ou qui a une douleur violente dans la poitrine.",
+      },
+      {
+        title: `Le ${n.protectionCivile.number} : la Protection civile`,
+        text: `Les pompiers et leurs ambulances, pour un accident, un incendie ou un blessé. Les gouvernements britannique et canadien indiquent le ${n.protectionCivile.alternate} : essayez-le si le ${n.protectionCivile.number} ne passe pas depuis votre téléphone.`,
+      },
+      {
+        title: `Le ${n.police.number} : la police, en ville`,
+        text: `Pour un vol, une agression ou un danger. Les gouvernements britannique et canadien indiquent le ${n.police.alternate} : essayez-le si le ${n.police.number} ne passe pas.`,
+      },
+      {
+        title: `Le ${n.gendarmerie.number} : la Gendarmerie royale, hors des villes`,
+        text: "Sur la route, dans un village ou à la campagne, c'est elle qu'il faut appeler.",
+      },
+    ],
     labels: {
       samu: "SAMU",
       civil: "Protection civile",
@@ -526,10 +679,10 @@ const EMERGENCY: Record<Locale, EmergencyText> = {
     },
     roles: [
       "Urgences médicales",
-      "Pompiers, ambulance",
-      `Également joignable au ${n.police112.number}`,
+      `Pompiers, ambulance (aussi indiqué\u00a0:\u00a0${n.protectionCivile.alternate})`,
+      `En ville (aussi indiqué\u00a0:\u00a0${n.police.alternate})`,
       `Autre numéro de la police, avec le ${n.police.number}`,
-      "Gendarmerie royale",
+      "Hors des villes",
       "Intoxications — un médecin répond 24h/24, 7j/7",
     ],
     whichTitle: "Lequel appeler ?",
@@ -565,12 +718,24 @@ const EMERGENCY: Record<Locale, EmergencyText> = {
     garde: "Médecin de garde à domicile",
     faq: [
       {
+        question: "Quel est le numéro d'une ambulance au Maroc ?",
+        answer: `Si la vie de la personne est en danger, le ${n.protectionCivile.number} (Protection civile) ou le ${n.samu.number} (SAMU). Pour une ambulance privée à Casablanca et dans les villes voisines, le ${PHONE}, 24h/24, à partir de ${AMBULANCE_FROM} MAD dans Casablanca.`,
+      },
+      {
+        question: "Le 112 fonctionne-t-il au Maroc ?",
+        answer: `Oui, il est indiqué pour joindre la police, comme le ${n.police.number}. Mais ce n'est pas un numéro unique comme en Europe : pour un malade ou un blessé, composez le ${n.samu.number} ou le ${n.protectionCivile.number}.`,
+      },
+      {
+        question: "Quel est le numéro des pompiers au Maroc ?",
+        answer: `Le ${n.protectionCivile.number}, celui de la Protection civile. Les gouvernements britannique et canadien indiquent aussi le ${n.protectionCivile.alternate}.`,
+      },
+      {
         question: "Quel est le numéro du SAMU au Maroc ?",
         answer: `Le ${n.samu.number}. La Protection civile, qui regroupe pompiers et ambulances, répond au ${n.protectionCivile.number}.`,
       },
       {
         question: "Quel est le numéro de la police au Maroc ?",
-        answer: `Le ${n.police.number} ou le ${n.police112.number}. La Gendarmerie royale répond au ${n.gendarmerie.number}.`,
+        answer: `Le ${n.police.number} ou le ${n.police112.number} ; le ${n.police.alternate} est aussi indiqué. Hors des villes, la Gendarmerie royale répond au ${n.gendarmerie.number}.`,
       },
       {
         question: "Un médecin à domicile peut-il remplacer le SAMU ?",
@@ -581,14 +746,51 @@ const EMERGENCY: Record<Locale, EmergencyText> = {
         answer: `Le Centre Anti-Poison et de Pharmacovigilance du Maroc, au ${n.antiPoison.display} ou au ${n.antiPoison.alternate.display}, joignable vingt-quatre heures sur vingt-quatre et sept jours sur sept. Si la personne a perdu connaissance ou respire mal, appelez d'abord le ${n.samu.number} ou le ${n.protectionCivile.number}.`,
       },
     ],
-    sourcesLead: "Numéros vérifiés le 16 septembre 2026 auprès des sources suivantes :",
-    citySeparator: ", ",
+    sourcesLead: "Numéros vérifiés le 31 décembre 2026 auprès des sources suivantes :",
   },
   en: {
     crumb: "Emergency numbers in Morocco",
-    title: "Emergency numbers in Morocco",
-    description: `SAMU ${n.samu.number}, Civil Protection ${n.protectionCivile.number}, Police ${n.police.number} or ${n.police112.number}, Gendarmerie ${n.gendarmerie.number}, Poison Control ${n.antiPoison.display}: which number to call, and when.`,
-    lead: "The public numbers to dial in an emergency, answered at any hour. This site is a private home-doctor service: it does not replace them.",
+    title: "Emergency numbers in Morocco: ambulance, police, fire",
+    metaTitle: `Morocco emergency numbers: ambulance ${n.protectionCivile.number}, ${n.samu.number}, police ${n.police.number}, ${n.police112.number}`,
+    description: `Ambulance and life-threatening emergencies: ${n.protectionCivile.number} or ${n.samu.number}. Police: ${n.police.number} or ${n.police112.number}. Gendarmerie: ${n.gendarmerie.number}. Private ambulance in Casablanca, from ${AMBULANCE_FROM} MAD: ${PHONE}.`,
+    lead: `Ill or injured: ${n.samu.number} (SAMU) or ${n.protectionCivile.number} (Civil Protection, fire brigade and ambulances). Police: ${n.police.number} or ${n.police112.number}. Outside towns: ${n.gendarmerie.number} (Royal Gendarmerie). These public numbers are answered at any hour. This site is a private service and does not replace them.`,
+    ambulance: {
+      title: "Ambulance number in Morocco: public or private?",
+      publicFirst: {
+        strong: "Someone's life is in danger",
+        text: `: call ${n.protectionCivile.number} (Civil Protection) or ${n.samu.number} (SAMU) straight away. These are the public emergency services.`,
+      },
+      privateCase: {
+        strong: "A patient who has to be moved, even urgently, with no immediate danger to life",
+        text: ": a private ambulance can come for them, to a hospital or clinic, between two facilities, or back home.",
+      },
+      ours: (c) =>
+        `Our ${ambulanceFleet.vehicles} ambulances run 24/7 in ${c}. Within Casablanca, a trip starts at ${AMBULANCE_FROM} MAD. On board: ${ambulanceFleet.crew.en}. Call us: you get the waiting time and the fee before departure.`,
+      link: "Ambulance in Casablanca: fee, crew, equipment",
+    },
+    numbersTitle: "What each number is for",
+    numbers: [
+      {
+        title: `${n.police112.number} in Morocco: the police`,
+        text: `In Europe, 112 covers every emergency. In Morocco each service has its own number, and ${n.police112.number} is given for the police, like ${n.police.number}. For someone ill or injured, call ${n.samu.number} or ${n.protectionCivile.number}.`,
+      },
+      {
+        title: `${n.samu.number}: the SAMU`,
+        text: "The free national number for medical emergencies, brought into service from 2013. It is the one for a person who is breathing badly, has lost consciousness or has severe chest pain.",
+      },
+      {
+        title: `${n.protectionCivile.number}: the Civil Protection`,
+        text: `The fire brigade and its ambulances, for an accident, a fire or an injury. The British and Canadian governments give ${n.protectionCivile.alternate}: try it if ${n.protectionCivile.number} does not connect from your phone.`,
+      },
+      {
+        title: `${n.police.number}: the police, in towns`,
+        text: `For a theft, an assault or a danger. The British and Canadian governments give ${n.police.alternate}: try it if ${n.police.number} does not connect.`,
+      },
+      {
+        title: `${n.gendarmerie.number}: the Royal Gendarmerie, outside towns`,
+        text: "On the road, in a village or in the countryside, this is the one to call.",
+      },
+    ],
     labels: {
       samu: "SAMU",
       civil: "Civil Protection",
@@ -598,10 +800,10 @@ const EMERGENCY: Record<Locale, EmergencyText> = {
     },
     roles: [
       "Medical emergencies",
-      "Fire brigade, ambulance",
-      `Also reachable on ${n.police112.number}`,
+      `Fire brigade, ambulance (also given: ${n.protectionCivile.alternate})`,
+      `In towns (also given: ${n.police.alternate})`,
       `The other police number, with ${n.police.number}`,
-      "Royal Gendarmerie",
+      "Outside towns",
       "Poisoning — a doctor answers 24/7",
     ],
     whichTitle: "Which one to call?",
@@ -637,12 +839,24 @@ const EMERGENCY: Record<Locale, EmergencyText> = {
     garde: "On-call doctor at home",
     faq: [
       {
+        question: "What is the ambulance number in Morocco?",
+        answer: `If the person's life is in danger, ${n.protectionCivile.number} (Civil Protection) or ${n.samu.number} (SAMU). For a private ambulance in Casablanca and the nearby cities, ${PHONE}, 24/7, from ${AMBULANCE_FROM} MAD within Casablanca.`,
+      },
+      {
+        question: "Does 112 work in Morocco?",
+        answer: `Yes, it is given for the police, like ${n.police.number}. But it is not a single number for everything, as it is in Europe: for someone ill or injured, call ${n.samu.number} or ${n.protectionCivile.number}.`,
+      },
+      {
+        question: "What is the fire brigade number in Morocco?",
+        answer: `${n.protectionCivile.number}, the Civil Protection. The British and Canadian governments also give ${n.protectionCivile.alternate}.`,
+      },
+      {
         question: "What is the SAMU number in Morocco?",
         answer: `${n.samu.number}. The Civil Protection, which runs the fire brigade and ambulances, answers on ${n.protectionCivile.number}.`,
       },
       {
         question: "What is the police number in Morocco?",
-        answer: `${n.police.number} or ${n.police112.number}. The Royal Gendarmerie answers on ${n.gendarmerie.number}.`,
+        answer: `${n.police.number} or ${n.police112.number}; ${n.police.alternate} is also given. Outside towns, the Royal Gendarmerie answers on ${n.gendarmerie.number}.`,
       },
       {
         question: "Can a home doctor replace the SAMU?",
@@ -653,14 +867,51 @@ const EMERGENCY: Record<Locale, EmergencyText> = {
         answer: `The Moroccan Poison Control and Pharmacovigilance Centre, on ${n.antiPoison.display} or ${n.antiPoison.alternate.display}, 24 hours a day, 7 days a week. If the person has lost consciousness or is breathing badly, call ${n.samu.number} or ${n.protectionCivile.number} first.`,
       },
     ],
-    sourcesLead: "Numbers checked on 16 September 2026 against the following sources:",
-    citySeparator: ", ",
+    sourcesLead: "Numbers checked on 31 December 2026 against the following sources:",
   },
   ar: {
     crumb: "أرقام الطوارئ في المغرب",
-    title: "أرقام الطوارئ في المغرب",
-    description: `الإسعاف الطبي SAMU ${n.samu.number}، الوقاية المدنية ${n.protectionCivile.number}، الشرطة ${n.police.number} أو ${n.police112.number}، الدرك ${n.gendarmerie.number}، مركز محاربة التسمم ${n.antiPoison.display}: بأي رقم تتصل، ومتى.`,
-    lead: "الأرقام العمومية التي يُتصل بها في حالة الطوارئ، وهي متاحة في أي ساعة. هذا الموقع خدمة خاصة للطبيب في المنزل: وهو لا يعوضها.",
+    title: "أرقام الطوارئ في المغرب: رقم الإسعاف والشرطة والوقاية المدنية",
+    metaTitle: `أرقام الطوارئ بالمغرب: رقم الإسعاف ${n.protectionCivile.number} و${n.samu.number}، الشرطة ${n.police.number} و${n.police112.number}`,
+    description: `رقم الإسعاف في المغرب: ${n.protectionCivile.number} أو ${n.samu.number} إذا كانت الحياة في خطر. الشرطة: ${n.police.number} أو ${n.police112.number}. الدرك: ${n.gendarmerie.number}. إسعاف خاص في الدار البيضاء ابتداءً من ${AMBULANCE_FROM} درهم: ${phoneInArabic(PHONE, ".")}.`,
+    lead: `مريض أو مصاب: ${n.samu.number} (الإسعاف الطبي SAMU) أو ${n.protectionCivile.number} (الوقاية المدنية، الإطفاء والإسعاف). الشرطة: ${n.police.number} أو ${n.police112.number}. خارج المدن: ${n.gendarmerie.number} (الدرك الملكي). هذه الأرقام العمومية متاحة في أي ساعة. هذا الموقع خدمة خاصة ولا يعوضها.`,
+    ambulance: {
+      title: "رقم الإسعاف في المغرب: العمومي أم الخاص؟",
+      publicFirst: {
+        strong: "حياة شخص في خطر",
+        text: `: اتصل فورًا بالرقم ${n.protectionCivile.number} (الوقاية المدنية) أو ${n.samu.number} (الإسعاف الطبي SAMU). فهذه هي مصالح الإسعاف العمومية.`,
+      },
+      privateCase: {
+        strong: "مريض يحتاج إلى نقل، ولو بشكل مستعجل، دون خطر مباشر على حياته",
+        text: ": يمكن لسيارة إسعاف خاصة أن تأتي إليه، نحو المستشفى أو المصحة، أو بين مؤسستين، أو للعودة إلى المنزل.",
+      },
+      ours: (c) =>
+        `تتنقل سيارات الإسعاف لدينا، وعددها ${ambulanceFleet.vehicles}، على مدار الساعة في ${c}. وداخل الدار البيضاء، يبدأ النقل من ${AMBULANCE_FROM} درهم. وعلى متنها: ${ambulanceFleet.crew.ar}. اتصل بنا: نخبرك بالمدة والسعر قبل الانطلاق.`,
+      link: "سيارة إسعاف في الدار البيضاء: السعر والطاقم والتجهيزات",
+    },
+    numbersTitle: "متى تتصل بكل رقم",
+    numbers: [
+      {
+        title: `الرقم ${n.police112.number} في المغرب: الشرطة`,
+        text: `في أوروبا، يُستعمل الرقم 112 لكل حالات الطوارئ. أما في المغرب فلكل مصلحة رقمها، ويُذكر الرقم ${n.police112.number} للشرطة، مثل ${n.police.number}. ولمريض أو مصاب، اتصل بالرقم ${n.samu.number} أو ${n.protectionCivile.number}.`,
+      },
+      {
+        title: `الرقم ${n.samu.number}: الإسعاف الطبي SAMU`,
+        text: "هو الرقم الوطني والمجاني للمستعجلات الطبية، وقد بدأ العمل به سنة 2013. وهو رقم من يتنفس بصعوبة، أو فقد وعيه، أو يشكو من ألم شديد في الصدر.",
+      },
+      {
+        title: `الرقم ${n.protectionCivile.number}: الوقاية المدنية`,
+        text: `رجال الإطفاء وسيارات إسعافهم، في حالة حادث أو حريق أو إصابة. وتذكر الحكومتان البريطانية والكندية الرقم ${n.protectionCivile.alternate}: جرّبه إذا لم يشتغل الرقم ${n.protectionCivile.number} من هاتفك.`,
+      },
+      {
+        title: `الرقم ${n.police.number}: الشرطة، داخل المدن`,
+        text: `في حالة سرقة أو اعتداء أو خطر. وتذكر الحكومتان البريطانية والكندية الرقم ${n.police.alternate}: جرّبه إذا لم يشتغل الرقم ${n.police.number}.`,
+      },
+      {
+        title: `الرقم ${n.gendarmerie.number}: الدرك الملكي، خارج المدن`,
+        text: "على الطريق، أو في قرية، أو في البادية، فالدرك هو من يجب الاتصال به.",
+      },
+    ],
     labels: {
       samu: "الإسعاف الطبي SAMU",
       civil: "الوقاية المدنية",
@@ -670,10 +921,10 @@ const EMERGENCY: Record<Locale, EmergencyText> = {
     },
     roles: [
       "المستعجلات الطبية",
-      "الإطفاء، الإسعاف",
-      `يمكن الاتصال بها أيضًا على ${n.police112.number}`,
+      `الإطفاء، الإسعاف (يُذكر أيضًا: ${n.protectionCivile.alternate})`,
+      `داخل المدن (يُذكر أيضًا: ${n.police.alternate})`,
       `الرقم الآخر للشرطة، إلى جانب ${n.police.number}`,
-      "الدرك الملكي",
+      "خارج المدن",
       "حالات التسمم — يجيب طبيب على مدار الساعة",
     ],
     whichTitle: "بأي رقم تتصل؟",
@@ -688,7 +939,7 @@ const EMERGENCY: Record<Locale, EmergencyText> = {
       },
       {
         strong: "حالة تسمم",
-        text: ` — مادة منزلية، أو دواء، أو نبتة، أو استنشاق غاز: يجيب المركز المغربي لمحاربة التسمم واليقظة الدوائية على الرقمين ${n.antiPoison.display} و${n.antiPoison.alternate.display}، على مدار الساعة وطوال أيام الأسبوع، مع طبيب على الخط. وإذا فقد الشخص وعيه أو كان يتنفس بصعوبة، فيجب الاتصال بمصالح الإسعاف أولًا.`,
+        text: ` — مادة منزلية، أو دواء، أو نبتة، أو استنشاق غاز: يجيب المركز المغربي لمحاربة التسمم واليقظة الدوائية على الرقمين ${phoneInArabic(n.antiPoison.display)} و${phoneInArabic(n.antiPoison.alternate.display)}، على مدار الساعة وطوال أيام الأسبوع، مع طبيب على الخط. وإذا فقد الشخص وعيه أو كان يتنفس بصعوبة، فيجب الاتصال بمصالح الإسعاف أولًا.`,
       },
       {
         strong: "كل ما لا يمكنه الانتظار إلى الغد دون أن يهدد الحياة",
@@ -708,12 +959,24 @@ const EMERGENCY: Record<Locale, EmergencyText> = {
     garde: "طبيب المداومة في المنزل",
     faq: [
       {
+        question: "ما هو رقم الإسعاف في المغرب؟",
+        answer: `إذا كانت حياة الشخص في خطر، فالرقم ${n.protectionCivile.number} (الوقاية المدنية) أو ${n.samu.number} (الإسعاف الطبي SAMU). ولسيارة إسعاف خاصة في الدار البيضاء والمدن المجاورة، الرقم ${phoneInArabic(PHONE)}، على مدار الساعة، ابتداءً من ${AMBULANCE_FROM} درهم داخل الدار البيضاء.`,
+      },
+      {
+        question: "هل يشتغل الرقم 112 في المغرب؟",
+        answer: `نعم، ويُذكر للاتصال بالشرطة، مثل ${n.police.number}. لكنه ليس رقمًا موحدًا لكل الحالات كما في أوروبا: لمريض أو مصاب، اتصل بالرقم ${n.samu.number} أو ${n.protectionCivile.number}.`,
+      },
+      {
+        question: "ما هو رقم المطافئ في المغرب؟",
+        answer: `الرقم ${n.protectionCivile.number}، وهو رقم الوقاية المدنية. وتذكر الحكومتان البريطانية والكندية أيضًا الرقم ${n.protectionCivile.alternate}.`,
+      },
+      {
         question: "ما هو رقم الإسعاف الطبي SAMU في المغرب؟",
         answer: `الرقم ${n.samu.number}. وتجيب الوقاية المدنية، التي تضم الإطفاء والإسعاف، على الرقم ${n.protectionCivile.number}.`,
       },
       {
         question: "ما هو رقم الشرطة في المغرب؟",
-        answer: `الرقم ${n.police.number} أو ${n.police112.number}. ويجيب الدرك الملكي على الرقم ${n.gendarmerie.number}.`,
+        answer: `الرقم ${n.police.number} أو ${n.police112.number}، ويُذكر أيضًا الرقم ${n.police.alternate}. وخارج المدن، يجيب الدرك الملكي على الرقم ${n.gendarmerie.number}.`,
       },
       {
         question: "هل يمكن للطبيب في المنزل أن يعوض الإسعاف الطبي SAMU؟",
@@ -721,21 +984,17 @@ const EMERGENCY: Record<Locale, EmergencyText> = {
       },
       {
         question: "بمن أتصل في حالة التسمم؟",
-        answer: `بالمركز المغربي لمحاربة التسمم واليقظة الدوائية، على الرقم ${n.antiPoison.display} أو ${n.antiPoison.alternate.display}، على مدار الساعة وطوال أيام الأسبوع. وإذا فقد الشخص وعيه أو كان يتنفس بصعوبة، فاتصل أولًا بالرقم ${n.samu.number} أو ${n.protectionCivile.number}.`,
+        answer: `بالمركز المغربي لمحاربة التسمم واليقظة الدوائية، على الرقم ${phoneInArabic(n.antiPoison.display)} أو ${phoneInArabic(n.antiPoison.alternate.display)}، على مدار الساعة وطوال أيام الأسبوع. وإذا فقد الشخص وعيه أو كان يتنفس بصعوبة، فاتصل أولًا بالرقم ${n.samu.number} أو ${n.protectionCivile.number}.`,
       },
     ],
-    sourcesLead: "تم التحقق من الأرقام بتاريخ 16 شتنبر 2026 لدى المصادر التالية:",
-    citySeparator: "، ",
+    sourcesLead: "تم التحقق من الأرقام بتاريخ 31 دجنبر 2026 لدى المصادر التالية:",
   },
 };
 
 export function numerosUrgenceMetadata(locale: Locale = "fr"): Metadata {
   const x = EMERGENCY[locale];
   return pageMetadata({
-    title:
-      locale === "fr"
-        ? `Numéros d'urgence au Maroc : ${n.samu.number}, ${n.protectionCivile.number}, ${n.police.number}, ${n.police112.number}`
-        : `${x.title}: ${n.samu.number}, ${n.protectionCivile.number}, ${n.police.number}, ${n.police112.number}`,
+    title: x.metaTitle,
     description: x.description,
     path: paths.numerosUrgence(),
     locale,
@@ -746,6 +1005,8 @@ export function NumerosUrgencePage({ locale = "fr" }: { locale?: Locale }) {
   const { content, t, L } = common(locale);
   const x = EMERGENCY[locale];
   const { business, cities, pricing } = content;
+  const cityNames = inlineList[locale](cities.map((c) => c.name));
+  const linkClass = "font-semibold text-primary underline underline-offset-2";
   const tiles = [
     { entry: n.samu, label: x.labels.samu },
     { entry: n.protectionCivile, label: x.labels.civil },
@@ -759,7 +1020,7 @@ export function NumerosUrgencePage({ locale = "fr" }: { locale?: Locale }) {
     <main className="mx-auto max-w-5xl px-4 py-10">
       <Crumbs locale={locale} label={x.crumb} path={paths.numerosUrgence()} />
       <h1 className="mt-2 text-3xl font-bold text-ink">{x.title}</h1>
-      <Lead>{x.lead}</Lead>
+      <Lead>{locale === "fr" ? frenchSpacing(x.lead) : x.lead}</Lead>
 
       <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {tiles.map(({ entry, label, role }) => (
@@ -769,7 +1030,7 @@ export function NumerosUrgencePage({ locale = "fr" }: { locale?: Locale }) {
               data-tap="secours"
               className="flex h-full flex-col rounded-xl border-2 border-primary bg-surface px-5 py-4 no-underline transition-colors hover:bg-primary-tint"
             >
-              <span className="text-4xl font-black tabular-nums tracking-tight text-primary" dir="ltr">
+              <span className="self-start text-4xl font-black tabular-nums tracking-tight text-primary" dir="ltr">
                 {entry.display}
               </span>
               <span className="mt-1 font-bold text-ink">{label}</span>
@@ -778,6 +1039,42 @@ export function NumerosUrgencePage({ locale = "fr" }: { locale?: Locale }) {
           </li>
         ))}
       </ul>
+
+      <Section title={x.ambulance.title} tone="panel">
+        <div className="grid max-w-[68ch] gap-4 text-ink">
+          {[x.ambulance.publicFirst, x.ambulance.privateCase].map((c) => (
+            <p key={c.strong}>
+              <strong>{c.strong}</strong>
+              {c.text}
+            </p>
+          ))}
+          <p>{x.ambulance.ours(cityNames)}</p>
+        </div>
+        <div className="mt-4 max-w-sm">
+          <CallButton
+            locale={locale}
+            phoneDisplay={business.phoneDisplay}
+            phoneHref={business.phoneHref}
+            tap="numeros-urgence-ambulance"
+          />
+        </div>
+        <p className="mt-4 text-sm">
+          <Link href={L(paths.serviceCity("ambulance", "casablanca"))} prefetch={false} className={linkClass}>
+            {x.ambulance.link}
+          </Link>
+        </p>
+      </Section>
+
+      <Section title={x.numbersTitle}>
+        <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+          {x.numbers.map((entry) => (
+            <div key={entry.title}>
+              <h3 className="text-lg font-bold text-ink">{entry.title}</h3>
+              <p className="mt-1 text-ink-muted">{entry.text}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
 
       <Section title={x.whichTitle}>
         <div className="grid max-w-[68ch] gap-4 text-ink">
@@ -802,7 +1099,7 @@ export function NumerosUrgencePage({ locale = "fr" }: { locale?: Locale }) {
         <p className="max-w-[68ch] text-ink">
           {x.rest(
             business.legalName,
-            cities.map((c) => c.name).join(x.citySeparator),
+            cityNames,
             t.hoursProse,
             pricing.tiers[0]?.amountMad ?? "",
             pricing.tiers[1]?.amountMad ?? "",
@@ -813,11 +1110,11 @@ export function NumerosUrgencePage({ locale = "fr" }: { locale?: Locale }) {
           <CallButton locale={locale} phoneDisplay={business.phoneDisplay} phoneHref={business.phoneHref} tap="numeros-urgence" />
         </div>
         <p className="mt-4 text-sm">
-          <Link href={L(paths.tarifs())} prefetch={false}>
+          <Link href={L(paths.tarifs())} prefetch={false} className={linkClass}>
             {x.seePrices}
           </Link>{" "}
           ·{" "}
-          <Link href={L(paths.situation("medecin-de-garde"))} prefetch={false}>
+          <Link href={L(paths.situation("medecin-de-garde"))} prefetch={false} className={linkClass}>
             {x.garde}
           </Link>
         </p>
@@ -831,8 +1128,8 @@ export function NumerosUrgencePage({ locale = "fr" }: { locale?: Locale }) {
         <p className="text-sm text-ink-muted">{x.sourcesLead}</p>
         <ul className="mt-2 grid gap-1 text-sm" dir="auto">
           {EMERGENCY_SOURCES.map((s) => (
-            <li key={s.url} lang="fr">
-              <a href={s.url} target="_blank" rel="noopener noreferrer">
+            <li key={s.url} lang={s.lang ?? "fr"}>
+              <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
                 {s.label}
               </a>
             </li>

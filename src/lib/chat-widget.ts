@@ -80,7 +80,9 @@ try{
     }
     var p = document.createElement('p');
     p.style.whiteSpace = 'pre-wrap';
-    p.textContent = text; // never innerHTML: a reply is untrusted text, not markup.
+    // never innerHTML: a reply is untrusted text, not markup. The no-break space
+    // keeps the groups of a phone number in order in Arabic (src/lib/phone.ts).
+    p.textContent = text.replace(/(\\d) (?=\\d)/g, '$1\\u00a0');
     b.appendChild(p);
     wrap.appendChild(b);
     log.appendChild(wrap);

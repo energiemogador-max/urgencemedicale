@@ -1,4 +1,6 @@
 import type { BlogPost } from "./types";
+import { ambulanceFleet } from "../ambulance";
+import { stayInNurse } from "../stay-in-nurse";
 
 /**
  * Care and tests at home, and what they cost. Queries behind them (Search
@@ -7,9 +9,18 @@ import type { BlogPost } from "./types";
  * casablanca", "ou faire un electrocardiogramme", "infirmier à domicile
  * casablanca", "soins infirmiers à domicile", "prise de sang".
  *
- * Only the consultation fee is published (500 / 700 MAD); for every other act
- * the guides say what the page says: the fee is quoted before confirmation.
+ * Published prices: the consultation (500 / 700 MAD) and, for Casablanca only,
+ * the starting prices of an ambulance (content/ambulance.ts) and of a
+ * garde-malade (content/stay-in-nurse.ts). For every other act the guides say
+ * what the page says: the fee is quoted before confirmation.
  */
+
+const { day, night } = stayInNurse;
+
+/** "1 400": the starting price of several days or nights, thousands kept on one line. */
+const total = (count: number, amountMad: string): string =>
+  String(count * Number(amountMad)).replace(/(\d)(?=\d{3}$)/, "$1\u00a0");
+
 export const SOINS_POSTS: BlogPost[] = [
   {
     slug: "pediatre-a-domicile-comment-ca-marche",
@@ -98,6 +109,7 @@ Si une ordonnance a été rédigée en soirée ou la nuit, la [pharmacie de gard
     description:
       "500 dirhams le jour, 700 la nuit : ce que comprend le prix d'un médecin à domicile, et pourquoi il doit être annoncé avant la visite.",
     published: "2026-10-07",
+    updated: "2026-12-31",
     category: "pratique",
     intro:
       "Chez nous, une consultation de médecin à domicile coûte 500 dirhams en journée et le week-end, et 700 dirhams la nuit et les jours fériés. Ces montants sont publiés, et le tarif applicable vous est confirmé au téléphone avant que vous ne validiez la visite. Ce guide explique ce que comprend ce prix, ce qui le fait changer, et ce qu'il faut demander à n'importe quel service avant d'accepter qu'un médecin se déplace.",
@@ -116,7 +128,9 @@ Le médecin vous remet aussi une feuille de soins signée. Envoyez-la avec l'ord
 
 **Ce qui n'est pas compris**
 
-Les médicaments, achetés en pharmacie avec l'ordonnance. Les examens complémentaires, s'ils sont prescrits : analyses, imagerie. Certains actes réalisés à domicile ont leur propre tarif, annoncé avant la visite : un [électrocardiogramme](/ecg-domicile), une [prise de sang](/prise-de-sang-domicile), des [soins infirmiers](/soins-infirmiers-a-domicile), un [transport en ambulance](/ambulance). Pour ceux-là, il n'y a pas de prix unique publié, parce qu'ils dépendent de ce qui est demandé : le montant vous est donné au téléphone avant confirmation.
+Les médicaments, achetés en pharmacie avec l'ordonnance. Les examens complémentaires, s'ils sont prescrits : analyses, imagerie. Certains actes réalisés à domicile ont leur propre tarif, annoncé avant la visite : un [électrocardiogramme](/ecg-domicile), une [prise de sang](/prise-de-sang-domicile), des [soins infirmiers](/soins-infirmiers-a-domicile). Pour ceux-là, il n'y a pas de prix unique publié, parce qu'ils dépendent de ce qui est prescrit : le montant vous est donné au téléphone avant confirmation.
+
+Deux autres services ont un prix de départ à Casablanca : un [transport en ambulance](/ambulance/casablanca), à partir de ${ambulanceFleet.fromPrice.amountMad} dirhams, et la présence d'un infirmier [garde-malade](/garde-malade-a-domicile), à partir de ${day.amountMad} dirhams la journée et ${night.amountMad} dirhams la nuit.
 
 **Pourquoi publier les prix ?**
 
@@ -384,6 +398,7 @@ Dites-le au moment de l'appel, avec l'ordonnance de chacun : le passage peut êt
     description:
       "Injections, perfusions, pansements, constantes : les soins infirmiers possibles à domicile, l'ordonnance, et l'organisation des passages.",
     published: "2026-10-07",
+    updated: "2026-12-31",
     category: "soins-examens",
     intro:
       "Un infirmier peut venir chez vous réaliser les soins prescrits par votre médecin : injections, perfusions, pansements, prise de constantes. Ces soins se font sur ordonnance, qui en fixe la nature et la fréquence. C'est ce qui permet de suivre un traitement de plusieurs jours sans faire l'aller-retour au cabinet ou à la clinique pour chaque soin.",
@@ -436,7 +451,7 @@ Une perfusion à domicile se prépare : le produit et le matériel prescrits doi
 
 Entre deux passages, c'est souvent la famille qui voit la personne au quotidien. Notez ce qui vous semble inhabituel — fièvre, douleur, plaie qui change, fatigue — et dites-le à l'infirmier au passage suivant. Si quelque chose vous inquiète sans attendre, appelez : un médecin peut se déplacer.
 
-Quand la famille ne peut pas rester, ou qu'elle est épuisée, un infirmier peut rester auprès de la personne au lieu de passer : c'est notre service de [garde-malade à domicile](/garde-malade-a-domicile).
+Quand la famille ne peut pas rester, ou qu'elle est épuisée, un infirmier peut rester auprès de la personne au lieu de passer : c'est notre service de [garde-malade à domicile](/garde-malade-a-domicile), à partir de ${day.amountMad} dirhams la journée et ${night.amountMad} dirhams la nuit à Casablanca.
 
 **Les questions à poser avant le premier soin**
 
@@ -470,6 +485,119 @@ Il n'y a pas de tarif unique : il dépend des soins prescrits, de leur fréquenc
       { href: "/soins-infirmiers-a-domicile/casablanca", label: "Infirmier à domicile à Casablanca" },
       { href: "/garde-malade-a-domicile", label: "Garde-malade à domicile" },
       { href: "/suivi-medical-personnalise", label: "Suivi médical personnalisé" },
+    ],
+  },
+  /*
+   * Other people's prices, read on 2026-12-31 on five Moroccan sites (three for
+   * a helper, one agency for an aide-soignante, one for a nurse by the hour).
+   * Read them again before changing a figure here, and change the date with it.
+   * Reimbursement: La Vie éco, July 2023. Family as employer: law 19-12, as
+   * quoted by Le360 on 2020-09-04.
+   */
+  {
+    slug: "prix-garde-malade-a-domicile-maroc",
+    title: "Combien coûte un garde-malade à domicile au Maroc ?",
+    metaTitle: "Prix d'un garde-malade à domicile au Maroc",
+    description: `De 160 à 600 dirhams pour une aide à domicile, dès ${day.amountMad} pour un infirmier : les prix d'un garde-malade au Maroc, le jour, la nuit ou au mois.`,
+    published: "2026-12-31",
+    category: "soins-examens",
+    intro: `Au Maroc, une journée ou une nuit de garde-malade s'affiche entre 160 et 600 dirhams quand c'est une aide à domicile qui vient. Chez nous, c'est un infirmier qui reste : à partir de ${day.amountMad} dirhams la journée de ${day.hours} heures et ${night.amountMad} dirhams la nuit de ${night.hours} heures, à Casablanca. Voici comment comparer, et comment savoir de qui votre proche a besoin.`,
+    body: `**Les prix affichés au Maroc**
+
+Nous avons relevé les prix publiés par cinq sites marocains le 31 décembre 2026 :
+
+- une aide à domicile, qui n'est pas présentée comme infirmière : de 160 à 600 dirhams la journée ou la nuit ;
+- une aide-soignante envoyée par une société : de 1 200 à 2 500 dirhams la journée de 12 heures, de 1 400 à 2 800 dirhams la nuit ;
+- un infirmier payé à l'heure, à Casablanca : de 150 à 180 dirhams de l'heure ;
+- une présence 24h/24 pendant un mois : de 4 500 à 18 000 dirhams.
+
+Ce sont des prix affichés en ligne, pas des devis. Ils changent, et le montant final dépend de votre demande.
+
+**Nos prix, avec un infirmier**
+
+À Casablanca, un infirmier reste auprès de votre proche à partir de :
+
+- ${day.amountMad} dirhams pour une journée de ${day.hours} heures ;
+- ${night.amountMad} dirhams pour une nuit de ${night.hours} heures.
+
+Cela revient à environ 60 dirhams de l'heure. C'est moins que le tarif horaire d'un infirmier cité plus haut, parce qu'une longue présence se compte à la journée ou à la nuit, pas à l'heure.
+
+Ce sont des prix de départ. Le montant exact dépend des soins prescrits, des horaires et de la durée, et vous le connaissez avant le premier jour. Pour une présence jour et nuit, pour plusieurs semaines, ou à Rabat, Mohammedia, Bouskoura et Dar Bouazza, il se calcule avec vous au téléphone. Le détail du service est sur la page [Garde-malade à domicile](/garde-malade-a-domicile).
+
+**Trois exemples à Casablanca**
+
+- Deux nuits après une opération : à partir de ${total(2, night.amountMad)} dirhams.
+- Cinq journées, pendant que la famille travaille : à partir de ${total(5, day.amountMad)} dirhams.
+- Une semaine de nuits : à partir de ${total(7, night.amountMad)} dirhams.
+
+**Pourquoi de tels écarts ?**
+
+- Qui vient. Une aide à domicile tient compagnie, aide aux repas et aux gestes du quotidien. Un infirmier a un diplôme et fait les soins prescrits : injections, perfusions, pansements, constantes.
+- Combien d'heures. Une « journée » dure 8 heures chez l'un et 12 chez l'autre. Divisez le prix par le nombre d'heures avant de comparer.
+- Ce que vous payez. Certains sites vous mettent en relation avec une personne, et vous lui versez un salaire. D'autres, comme nous, envoient quelqu'un pour une durée convenue : vous payez un service.
+
+**Si vous embauchez la personne vous-même**
+
+Une famille qui paie une garde-malade tous les mois devient son employeur. La loi 19-12 sur le travail domestique cite la garde d'un proche âgé, malade ou handicapé parmi ces emplois. Il faut un contrat écrit et une déclaration à la CNSS. Ajoutez donc les cotisations au salaire annoncé, et prévoyez qui viendra pendant le jour de repos.
+
+**Aide à domicile ou infirmier : de qui avez-vous besoin ?**
+
+- Votre proche a surtout besoin de compagnie, d'un repas et de quelqu'un près de lui : une aide à domicile suffit, et elle coûte moins cher.
+- Il a des soins prescrits, il sort de l'hôpital, ou son état doit être surveillé : prenez un infirmier qui reste.
+- Il n'a besoin que d'un soin par jour, une injection ou un pansement : ne payez pas une présence. Un [infirmier qui passe](/soins-infirmiers-a-domicile/casablanca) suffit.
+- Les soins sont lourds et décidés par un médecin pour plusieurs semaines : demandez une [hospitalisation à domicile](/hospitalisation-a-domicile).
+
+Vous hésitez ? Racontez-nous une journée de votre proche au téléphone. Nous vous disons si un infirmier est utile ou non.
+
+**Faut-il quelqu'un 24h/24 ?**
+
+Pour une présence jour et nuit, une seule personne ne suffit pas : personne ne reste attentif 24 heures de suite. Chez nous, plusieurs infirmiers se relaient. Avant de demander du 24h/24, regardez quelles heures la famille ne peut pas couvrir. Un infirmier la nuit, avec la famille le jour, coûte bien moins cher. Et quand la personne va mieux, on réduit : quelques nuits, puis de simples passages.
+
+**Les questions à poser avant d'accepter**
+
+- Qui vient exactement, et avec quel diplôme ?
+- De quelle heure à quelle heure ?
+- La nuit, cette personne reste-t-elle éveillée ?
+- Qui la remplace si elle est malade ?
+- Y a-t-il un supplément le week-end, un jour férié ou en dernière minute ?
+- Que fait-elle si l'état du malade change, et qui appelle-t-elle ?
+- Quel est le total pour toute la période ?
+
+Demandez le prix et les horaires par écrit. Un message WhatsApp suffit.
+
+**Le garde-malade est-il remboursé ?**
+
+En juillet 2023, le journal La Vie éco écrivait que l'assurance maladie ne rembourse pas cette présence à domicile, et que seules quelques assurances privées en couvrent une partie. Appelez votre caisse ou votre mutuelle avant de commencer. Si un médecin vient examiner votre proche, il vous remet une feuille de soins signée, à leur envoyer : voir le [prix d'un médecin à domicile](/conseils/prix-medecin-a-domicile-maroc).
+
+**Ce qu'un garde-malade ne remplace pas**
+
+Ni un médecin, ni les secours. Douleur dans la poitrine, difficulté à respirer, perte de connaissance, saignement important : appelez le 141 (SAMU) ou le 15 (Protection civile), même si un infirmier est déjà sur place.`,
+    faq: [
+      {
+        question: "Quel est le prix d'un garde-malade pour une nuit ?",
+        answer: `De 160 à 500 dirhams pour une aide à domicile, d'après les prix affichés en ligne le 31 décembre 2026. Chez nous, un infirmier reste ${night.hours} heures, à partir de ${night.amountMad} dirhams la nuit à Casablanca.`,
+      },
+      {
+        question: "Combien coûte un garde-malade par mois au Maroc ?",
+        answer:
+          "Pour une présence 24h/24, les prix affichés vont de 4 500 à 18 000 dirhams par mois. L'écart vient de la personne envoyée et de ce que vous payez, un salaire ou un service. Chez nous, le montant se calcule avec vous au téléphone.",
+      },
+      {
+        question: "Quelle est la différence entre un garde-malade et un infirmier ?",
+        answer:
+          "« Garde-malade » dit ce que fait la personne : elle reste auprès du malade. « Infirmier » est un métier, avec un diplôme, qui permet de faire les soins prescrits. Chez nous, le garde-malade est un infirmier.",
+      },
+      {
+        question: "L'assurance maladie rembourse-t-elle un garde-malade ?",
+        answer:
+          "Non, d'après La Vie éco en juillet 2023 : seules quelques assurances privées en couvrent une partie. Demandez à votre caisse ou à votre mutuelle avant de commencer.",
+      },
+    ],
+    links: [
+      { href: "/garde-malade-a-domicile", label: "Garde-malade à domicile" },
+      { href: "/soins-infirmiers-a-domicile/casablanca", label: "Infirmier à domicile à Casablanca" },
+      { href: "/hospitalisation-a-domicile", label: "Hospitalisation à domicile" },
+      { href: "/tarifs", label: "Nos tarifs" },
     ],
   },
 ];

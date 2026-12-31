@@ -5,6 +5,8 @@ import { api } from "@/lib/locale-content";
 import type { Locale } from "@/lib/i18n";
 import { dict } from "@/lib/dictionaries";
 import { ambulanceFleet, arList, enList, frList } from "@content/ambulance";
+import { stayInNurse } from "@content/stay-in-nurse";
+import { phoneInArabic } from "@/lib/phone";
 
 /**
  * FAQ answers are assembled from values that already exist in the content
@@ -140,9 +142,10 @@ const FR: FaqText = {
    * price depends on and when it is given. Its one amount is the Casablanca
    * starting price the operator set on 2026-12-31 (content/ambulance.ts).
    *
-   * Nursing and garde-malade get it too, with no amount: the operator has
-   * not published one, so the answer says what it depends on and when it is
-   * given.
+   * Garde-malade gets it with its two starting prices
+   * (content/stay-in-nurse.ts). Nursing gets it with no amount: the operator
+   * has not published one, so the answer says what it depends on and when it
+   * is given.
    */
   serviceExtra: {
     "soins-infirmiers-a-domicile": [
@@ -161,7 +164,17 @@ const FR: FaqText = {
       {
         question: "Combien coûte un garde-malade à domicile ?",
         answer:
-          "Il n'y a pas de prix unique : le tarif dépend du nombre d'heures, des soins à faire et de la durée. Il vous est annoncé au téléphone avant le premier jour, et rien ne commence sans votre accord.",
+          `À Casablanca, à partir de ${stayInNurse.day.amountMad} MAD pour une journée de ${stayInNurse.day.hours} heures et de ${stayInNurse.night.amountMad} MAD pour une nuit de ${stayInNurse.night.hours} heures, avec un infirmier. Pour une présence jour et nuit, plusieurs semaines ou une autre ville, le montant est calculé avec vous au téléphone. Vous le connaissez avant le premier jour, et rien ne commence sans votre accord.`,
+      },
+      {
+        question: "Un garde-malade peut-il rester la nuit, ou 24h/24 ?",
+        answer:
+          `Oui. La nuit, un infirmier reste ${stayInNurse.night.hours} heures auprès de la personne. Pour une présence 24h/24, plusieurs infirmiers se relaient. Dites-le dès l'appel, car les relais s'organisent à l'avance : nous vous confirmons la disponibilité au téléphone.`,
+      },
+      {
+        question: "Dans quelles villes un infirmier peut-il rester à domicile ?",
+        answer:
+          "À Casablanca, Rabat, Mohammedia, Bouskoura et Dar Bouazza. Les prix de départ affichés valent pour Casablanca ; ailleurs, le montant vous est donné au téléphone.",
       },
       {
         question: "Faut-il une ordonnance pour un garde-malade ?",
@@ -299,7 +312,17 @@ const EN: FaqText = {
       {
         question: "How much does a stay-in home nurse cost?",
         answer:
-          "There is no single price: the fee depends on the number of hours, the care needed and how long it lasts. It is given on the phone before the first day, and nothing starts without your agreement.",
+          `In Casablanca, from ${stayInNurse.day.amountMad} MAD for a day of ${stayInNurse.day.hours} hours and from ${stayInNurse.night.amountMad} MAD for a night of ${stayInNurse.night.hours} hours, with a nurse. For day-and-night care, several weeks or another city, the amount is worked out with you on the phone. You know it before the first day, and nothing starts without your agreement.`,
+      },
+      {
+        question: "Can a nurse stay overnight, or 24/7?",
+        answer:
+          `Yes. At night, a nurse stays ${stayInNurse.night.hours} hours with the person. For 24/7 care, several nurses take turns. Say so when you call, because the shifts are arranged in advance: we confirm availability on the phone.`,
+      },
+      {
+        question: "In which cities can a nurse stay at home?",
+        answer:
+          "In Casablanca, Rabat, Mohammedia, Bouskoura and Dar Bouazza. The starting prices shown are for Casablanca; elsewhere, the amount is given on the phone.",
       },
       {
         question: "Do I need a prescription for a stay-in nurse?",
@@ -437,7 +460,17 @@ const AR: FaqText = {
       {
         question: "كم تكلف مرافقة المريض في المنزل؟",
         answer:
-          "لا يوجد سعر موحد: يتوقف على عدد الساعات والعلاجات المطلوبة والمدة. ويُعلن لك عبر الهاتف قبل اليوم الأول، ولا يبدأ شيء دون موافقتك.",
+          `في الدار البيضاء، ابتداءً من ${stayInNurse.day.amountMad} درهم لنهار من ${stayInNurse.day.hours} ساعات، ومن ${stayInNurse.night.amountMad} درهم لليلة من ${stayInNurse.night.hours} ساعة، مع ممرض. أما الحضور ليلًا ونهارًا، أو لعدة أسابيع، أو في مدينة أخرى، فيُحسب مبلغه معك عبر الهاتف. وتعرفه قبل اليوم الأول، ولا يبدأ شيء دون موافقتك.`,
+      },
+      {
+        question: "هل يمكن أن يبقى الممرض ليلًا، أو على مدار الساعة؟",
+        answer:
+          `نعم. في الليل، يبقى ممرض ${stayInNurse.night.hours} ساعة بجانب الشخص. أما الحضور على مدار الساعة فيتناوب عليه عدة ممرضين. أخبرنا بذلك منذ الاتصال، لأن التناوب يُنظَّم مسبقًا: ونؤكد لك التوفر عبر الهاتف.`,
+      },
+      {
+        question: "في أي مدن يمكن أن يبقى ممرض في المنزل؟",
+        answer:
+          "في الدار البيضاء والرباط والمحمدية وبوسكورة ودار بوعزة. أسعار الانطلاق المعلنة تخص الدار البيضاء؛ وفي غيرها، يُعلن لك المبلغ عبر الهاتف.",
       },
       {
         question: "هل تلزم وصفة طبية لمرافقة المريض؟",
@@ -490,6 +523,8 @@ export function faqs(locale: Locale = "fr") {
 
   const sos = (): FaqEntry => x.sos(content.business.legalName);
 
+  const phone = locale === "ar" ? phoneInArabic(content.business.phoneDisplay) : content.business.phoneDisplay;
+
   return {
     /** For pages with no topic of their own (/tarifs, /a-propos, /reserver). */
     generalFaqs: (): FaqEntry[] => [...common(), x.claimForm],
@@ -508,7 +543,7 @@ export function faqs(locale: Locale = "fr") {
      * destination and a time, and a follow-up is agreed as a schedule.
      */
     serviceFaqs: (service: Service): FaqEntry[] => [
-      x.serviceRequest(service.name, content.business.phoneDisplay),
+      x.serviceRequest(service.name, phone),
       x.serviceSpecific(x.secours)[service.slug],
       ...(x.serviceExtra[service.slug] ?? []),
       ...common(),

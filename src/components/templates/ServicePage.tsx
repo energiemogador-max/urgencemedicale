@@ -10,6 +10,7 @@ import { Breadcrumbs, CardLink, Section } from "@/components/ui";
 import { PageHero } from "@/components/PageHero";
 import { AmbulanceVisuals } from "@/components/AmbulanceVisuals";
 import { AmbulanceFleet, ambulanceHeroFacts } from "@/components/AmbulanceFleet";
+import { stayInNurseHeroFacts } from "@/lib/stay-in-nurse-facts";
 import { api } from "@/lib/locale-content";
 import { paths } from "@/lib/urls";
 import { faqs } from "@/lib/faqs";
@@ -33,6 +34,7 @@ export function ServicePage({
   const t = dict(locale);
   const L = (p: string) => localizedPath(p, locale);
   const isAmbulance = service.slug === "ambulance";
+  const isStayInNurse = service.slug === "garde-malade-a-domicile";
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-10">
@@ -56,14 +58,13 @@ export function ServicePage({
         facts={
           isAmbulance
             ? ambulanceHeroFacts(locale, true)
-            : [
-                // Garde-malade: who stays, not "24h/24" — its hours are agreed on the phone.
-                service.slug === "garde-malade-a-domicile"
-                  ? { label: t.facts.presence, value: t.facts.nurseStays }
-                  : { label: t.facts.availability, value: t.hours247 },
-                { label: t.facts.request, value: t.facts.byPhone },
-                { label: t.facts.fee, value: t.facts.feeBeforeIntervention },
-              ]
+            : isStayInNurse
+              ? stayInNurseHeroFacts(locale)
+              : [
+                  { label: t.facts.availability, value: t.hours247 },
+                  { label: t.facts.request, value: t.facts.byPhone },
+                  { label: t.facts.fee, value: t.facts.feeBeforeIntervention },
+                ]
         }
       />
       {/* No response time here: that is the doctor's commitment, not this service's. */}

@@ -101,6 +101,9 @@ const FACTS = {
   nightPrice: "700 MAD",
   nightWindow: "20h00-07h00",
   ambulancePrice: "400 MAD",
+  // content/stay-in-nurse.ts
+  stayInDay: "500 MAD",
+  stayInNight: "700 MAD",
   delay: "10-15 min",
   samu: "141",
   civil: "15",
@@ -298,7 +301,7 @@ function systemPrompt(locale) {
     // Confirmés par l'exploitant le 2026-12-31.
     `- Le médecin remet une feuille de soins signée, à envoyer avec l'ordonnance à la mutuelle ou à la caisse d'assurance maladie (AMO). C'est elle qui décide du remboursement : tu n'annonces jamais un remboursement, un montant remboursé ni un délai.`,
     `- Infirmier à domicile, sur ordonnance : injections, perfusions, pansements. Tarif annoncé au téléphone avant le premier passage.`,
-    `- Garde-malade à domicile à Casablanca : un infirmier reste auprès du malade, chez lui, pendant la durée convenue. Les horaires et le tarif se fixent au téléphone : tu ne promets ni garde de nuit, ni présence 24h/24, ni prix. Pour une autre ville, invite à appeler.`,
+    `- Garde-malade à domicile : un infirmier reste auprès du malade, chez lui, à Casablanca, Rabat, Mohammedia, Bouskoura ou Dar Bouazza. Le jour (8 heures), la nuit (12 heures) ou 24h/24 avec plusieurs infirmiers qui se relaient. À Casablanca, à partir de ${FACTS.stayInDay} la journée et de ${FACTS.stayInNight} la nuit ; pour 24h/24, plusieurs semaines ou une autre ville, le tarif est donné au téléphone. La disponibilité se confirme au téléphone : tu ne la promets jamais, et tu ne calcules aucun total.`,
     `- Les médecins sont inscrits à l'Ordre National des Médecins.`,
     `- Si on te demande une information que tu n'as pas, dis-le et invite à appeler.`,
     ``,

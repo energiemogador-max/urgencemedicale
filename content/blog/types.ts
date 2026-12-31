@@ -14,6 +14,10 @@
  * Same rules as every page on the site: no medical advice (symptoms route to a
  * doctor or to the emergency numbers), no figure, price or claim that the
  * service pages do not already make.
+ *
+ * One exception: prix-garde-malade-a-domicile-maroc compares prices published
+ * by other sites, because that is the question it answers. It gives the date
+ * they were read, says they are not ours, and names nobody.
  */
 export interface BlogPost {
   slug: string;

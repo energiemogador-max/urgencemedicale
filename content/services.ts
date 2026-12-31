@@ -1,6 +1,7 @@
 import { GEO_MULTIPLIED_SERVICE_SLUGS } from "./schema";
 import type { Service } from "./schema";
 import { ambulanceFleet, frList } from "./ambulance";
+import { stayInNurse } from "./stay-in-nurse";
 
 /**
  * The non-consultation services the operator confirmed they offer.
@@ -102,21 +103,38 @@ Les soins à domicile ne remplacent pas la consultation médicale qui les a pres
 Le tarif dépend des actes prescrits et du nombre de passages ; il vous est communiqué au téléphone avant toute intervention, comme pour les consultations à domicile. En cas d'urgence vitale, ce service n'est pas la bonne réponse : il faut contacter directement les secours.`,
   },
   /*
-   * Garde-malade: confirmed by the operator on 2026-12-31, with a nurse who
-   * stays at the patient's home. Not confirmed, so never stated: day, night or
-   * 24-hour shifts, a price, cities other than Casablanca, help with washing
-   * and meals. The page says those are settled on the phone.
+   * Garde-malade: a nurse who stays at the patient's home. Hours, cities and
+   * the Casablanca starting prices are in content/stay-in-nurse.ts, with what
+   * stays unsaid (help with washing and meals, any other amount).
    */
   {
     slug: "garde-malade-a-domicile",
     name: "Garde-malade à domicile",
-    shortDescription: "Un infirmier reste auprès de votre proche, chez vous, pendant la durée convenue.",
+    shortDescription: "Un infirmier reste auprès de votre proche, chez vous : le jour, la nuit ou 24h/24.",
     geoMultiplied: false,
-    intro:
-      "Un infirmier reste auprès de votre proche, chez vous à Casablanca, au lieu de passer et de repartir. Il veille sur lui, fait les soins prescrits et signale au médecin ce qui change. Les horaires et le tarif sont fixés avec vous au téléphone, avant de commencer.",
+    intro: `Un infirmier reste auprès de votre proche, chez vous, au lieu de passer et de repartir : le jour, la nuit ou 24h/24 avec des relais. Il veille sur lui, fait les soins prescrits et prévient le médecin si quelque chose change. À Casablanca, dès ${stayInNurse.day.amountMad} MAD la journée de ${stayInNurse.day.hours} heures et ${stayInNurse.night.amountMad} MAD la nuit de ${stayInNurse.night.hours} heures.`,
     body: `**Un infirmier qui reste, pas un simple passage**
 
 Un [infirmier à domicile](/soins-infirmiers-a-domicile) vient pour un soin précis, puis repart. Le garde-malade, lui, reste : il est présent dans la maison pendant toute la durée convenue, auprès de la personne. Chez nous, c'est un infirmier qui assure cette présence. Vous pouvez dormir, travailler ou sortir sans laisser votre proche seul.
+
+**Le jour, la nuit ou 24h/24**
+
+- La journée : ${stayInNurse.day.hours} heures de présence, pendant que la famille travaille.
+- La nuit : ${stayInNurse.night.hours} heures de présence, pour que la maison dorme pendant qu'un infirmier veille.
+- Jour et nuit : plusieurs infirmiers se relaient, car une seule personne ne peut pas rester attentive 24 heures de suite.
+
+Une nuit après une opération, quelques jours, plusieurs semaines : dites-nous la durée dont vous avez besoin. Appelez dès que vous connaissez la date, surtout pour une présence jour et nuit, car les relais s'organisent à l'avance. Nous vous confirmons au téléphone qu'un infirmier est disponible.
+
+**Le tarif d'un garde-malade**
+
+À Casablanca, la présence d'un infirmier commence à :
+
+- ${stayInNurse.day.amountMad} MAD pour une journée de ${stayInNurse.day.hours} heures ;
+- ${stayInNurse.night.amountMad} MAD pour une nuit de ${stayInNurse.night.hours} heures.
+
+Le montant exact dépend des soins à faire, des horaires et de la durée. Pour une présence jour et nuit, pour plusieurs semaines ou dans une autre ville, il est calculé avec vous au téléphone. Dans tous les cas, vous le connaissez avant le premier jour, et rien ne commence sans votre accord. Demandez le total pour toute la période prévue, pas seulement pour une journée : c'est ce chiffre qui compte pour une famille.
+
+Vous trouverez des gardes-malades moins chers. Avant de comparer, demandez qui vient : c'est souvent une aide à domicile, qui tient compagnie et aide aux repas, mais ne fait ni injection, ni perfusion, ni pansement. Chez nous, c'est un infirmier. Notre guide sur le [prix d'un garde-malade au Maroc](/conseils/prix-garde-malade-a-domicile-maroc) explique ces écarts.
 
 **Pour qui ?**
 
@@ -140,9 +158,9 @@ Il applique l'ordonnance, il ne la change pas. Si l'état de la personne évolue
 
 Toilette, repas, aide pour se lever : dites au téléphone ce dont votre proche a besoin au quotidien. On vous dit ce qui est compris avant de commencer.
 
-**Comment organiser la présence d'un garde-malade à Casablanca**
+**Comment organiser un garde-malade à Casablanca, Rabat ou Mohammedia**
 
-Tout se règle par téléphone. Préparez :
+Un infirmier peut rester chez vous à Casablanca, Rabat, Mohammedia, Bouskoura et Dar Bouazza. Tout se règle par téléphone. Préparez :
 
 - l'âge de la personne et ce qui a changé récemment ;
 - ce qu'elle peut encore faire seule : se lever, marcher, manger, aller aux toilettes ;
@@ -150,7 +168,7 @@ Tout se règle par téléphone. Préparez :
 - les heures souhaitées, et pour combien de temps ;
 - l'adresse, l'étage et les conditions d'accès.
 
-On vous dit alors si un infirmier peut être présent aux heures voulues, et à quel tarif. Rien ne commence sans votre accord. À Rabat, Mohammedia, Bouskoura ou Dar Bouazza, appelez aussi : on vous dit si un infirmier peut rester chez vous.
+On vous dit alors si un infirmier est disponible aux heures voulues, et à quel tarif.
 
 **Préparer la maison**
 
@@ -165,10 +183,6 @@ Prenez aussi le temps de parler de la personne : ses habitudes, ce qui l'inquiè
 - Des soins lourds sur plusieurs jours ou semaines, décidés et suivis par un médecin : une [hospitalisation à domicile](/hospitalisation-a-domicile).
 
 On peut passer de l'une à l'autre. Après une opération, par exemple, une présence les premiers jours laisse souvent la place à de simples passages quand la personne va mieux.
-
-**Le tarif d'un garde-malade**
-
-Il dépend du nombre d'heures, des soins à faire et de la durée. Il vous est annoncé au téléphone, avant le premier jour, et vous décidez en le connaissant. Demandez le montant pour toute la période prévue, pas seulement pour une journée : c'est ce total qui compte pour une famille.
 
 **Ce qu'un garde-malade ne remplace pas**
 

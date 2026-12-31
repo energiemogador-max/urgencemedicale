@@ -461,7 +461,7 @@ export function PharmacieGardePage({ locale = "fr" }: { locale?: Locale }) {
 
       <FaqBlock locale={locale} entries={t.faq.map((f) => ({ question: f.q, answer: f.a }))} />
       <CallBanner locale={locale} label={t.banner} />
-      <p className="sr-only">{a.content.business.phoneDisplay}</p>
+      <p className="sr-only" dir="ltr">{a.content.business.phoneDisplay}</p>
     </main>
   );
 }
